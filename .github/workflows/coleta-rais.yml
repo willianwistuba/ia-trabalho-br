@@ -9,6 +9,8 @@ on:
       anos:
         description: "Anos separados por vírgula"
         default: "2019,2020,2021,2022,2023,2024,2025"
+  push:
+    paths: [".github/disparos/rais.txt"]
   schedule:
     - cron: "41 12 1 * *"   # todo dia 1º, para pegar a RAIS nova quando sair
 
@@ -29,7 +31,7 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then
             lista="$(( $(date +%Y) - 2 )),$(( $(date +%Y) - 1 ))"
           else
-            lista="${{ github.event.inputs.anos }}"
+            lista="${{ github.event.inputs.anos || '2019,2020,2021,2022,2023,2024,2025' }}"
           fi
           echo "anos=$(python3 -c "import json;print(json.dumps('$lista'.replace(' ','').split(',')))")" >> $GITHUB_OUTPUT
       - env: { GH_TOKEN: "${{ github.token }}" }
@@ -63,7 +65,7 @@ jobs:
           n=$(gh release view "$RELEASE" -R "${{ github.repository }}" --json assets -q ".assets[].name" | grep -c "^rais_${{ matrix.ano }}_" || true)
           echo "n=$n" >> $GITHUB_OUTPUT
       - if: steps.ja.outputs.n == '0'
-        run: python scripts/coletar_rais.py --ano ${{ matrix.ano }} --saida saida | tee log_${{ matrix.ano }}.txt
+        run: python scripts/coletar_rais.py --ano ${{ matrix.ano }} --saida saida 2>&1 | tee log_${{ matrix.ano }}.txt
       - if: steps.ja.outputs.n == '0'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
@@ -72,3 +74,10 @@ jobs:
             novo="rais_${{ matrix.ano }}_$(basename "$f")"; mv "$f" "$novo"
             gh release upload "$RELEASE" "$novo" --clobber -R "${{ github.repository }}"; rm "$novo"
           done
+      - name: Guarda o log na release
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ -f log_${{ matrix.ano }}.txt ] || echo "pulado ou falha antes da coleta (n=${{ steps.ja.outputs.n }})" > log_${{ matrix.ano }}.txt
+          cp log_${{ matrix.ano }}.txt log_rais_${{ matrix.ano }}.txt
+          gh release upload "$RELEASE" log_rais_${{ matrix.ano }}.txt --clobber -R "${{ github.repository }}"

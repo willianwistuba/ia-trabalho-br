@@ -17,6 +17,8 @@ on:
       refazer:
         description: "Reprocessar meses que já estão na release (true/false)"
         default: "false"
+  push:
+    paths: [".github/disparos/caged.txt"]   # editar este arquivo dispara a coleta completa
   schedule:
     - cron: "17 11 2,20 * *"   # dias 2 e 20, 08h17 em Brasília
 
@@ -39,7 +41,7 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then
             inicio=$(date -d "$(date +%Y-%m-01) -3 months" +%Y-%m)
           else
-            inicio="${{ github.event.inputs.inicio }}"
+            inicio="${{ github.event.inputs.inicio || '2020-01' }}"
           fi
           fim="${{ github.event.inputs.fim }}"; [ -z "$fim" ] && fim=$(date +%Y-%m)
           anos=$(python3 -c "import json;print(json.dumps([str(a) for a in range(int('$inicio'[:4]), int('$fim'[:4])+1)]))")
@@ -82,7 +84,7 @@ jobs:
           ini="${{ needs.planejar.outputs.inicio }}"; fim="${{ needs.planejar.outputs.fim }}"
           [ "$ano" -gt "${ini:0:4}" ] && ini="$ano-01"
           [ "$ano" -lt "${fim:0:4}" ] && fim="$ano-12"
-          python scripts/coletar_caged.py --inicio "$ini" --fim "$fim" --saida saida | tee log_${ano}.txt
+          python scripts/coletar_caged.py --inicio "$ini" --fim "$fim" --saida saida 2>&1 | tee log_${ano}.txt
       - name: Envia para a release
         if: always()
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -95,6 +97,10 @@ jobs:
             gh release upload "$RELEASE" "caged_${tipo}_${comp}.parquet" --clobber -R "${{ github.repository }}"
             rm "caged_${tipo}_${comp}.parquet"
           done
-      - uses: actions/upload-artifact@v4
+      - name: Guarda o log na release
         if: always()
-        with: { name: "log-caged-${{ matrix.ano }}", path: "log_*.txt" }
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ -f log_${{ matrix.ano }}.txt ] || echo "sem log (falha antes da coleta)" > log_${{ matrix.ano }}.txt
+          cp log_${{ matrix.ano }}.txt log_caged_${{ matrix.ano }}.txt
+          gh release upload "$RELEASE" log_caged_${{ matrix.ano }}.txt --clobber -R "${{ github.repository }}"

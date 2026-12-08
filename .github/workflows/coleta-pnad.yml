@@ -9,6 +9,8 @@ on:
       ano_inicial:
         description: "Primeiro ano"
         default: "2019"
+  push:
+    paths: [".github/disparos/pnad.txt"]
   schedule:
     - cron: "23 13 5 * *"   # todo dia 5
 
