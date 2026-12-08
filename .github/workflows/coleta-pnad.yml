@@ -1,0 +1,45 @@
+name: Coleta PNAD Contínua
+
+# Espelha na release "dados-pnad" os microdados trimestrais da PNAD Contínua (IBGE)
+# e a documentação, para que a análise rode sempre sobre a mesma versão dos arquivos.
+
+on:
+  workflow_dispatch:
+    inputs:
+      ano_inicial:
+        description: "Primeiro ano"
+        default: "2019"
+  schedule:
+    - cron: "23 13 5 * *"   # todo dia 5
+
+permissions:
+  contents: write
+
+env:
+  RELEASE: dados-pnad
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Garante a release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view "$RELEASE" >/dev/null 2>&1 || gh release create "$RELEASE" --title "Microdados PNAD Contínua trimestral" \
+            --notes "Cópia dos microdados trimestrais e da documentação da PNAD Contínua (IBGE), baixados por scripts/baixar_pnadc.sh." --latest=false
+      - name: Baixa só o que falta
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view "$RELEASE" --json assets -q '.assets[].name' > existentes.txt || true
+          mkdir -p data/raw/pnad/microdados data/raw/pnad/documentacao
+          # marcadores vazios evitam baixar de novo o que já está na release
+          while read -r n; do [[ "$n" == PNADC_* ]] && touch "data/raw/pnad/microdados/$n"; done < existentes.txt
+          bash scripts/baixar_pnadc.sh "${{ github.event.inputs.ano_inicial || '2019' }}" data/raw/pnad
+      - name: Envia para a release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for f in data/raw/pnad/microdados/*.zip data/raw/pnad/documentacao/*; do
+            [ -s "$f" ] && gh release upload "$RELEASE" "$f" --clobber
+          done

@@ -1,0 +1,74 @@
+name: Coleta RAIS
+
+# Baixa os microdados públicos de vínculos da RAIS (MTE/PDET), um ano por job,
+# converte para Parquet enxuto e guarda como anexos da release "dados-rais".
+
+on:
+  workflow_dispatch:
+    inputs:
+      anos:
+        description: "Anos separados por vírgula"
+        default: "2019,2020,2021,2022,2023,2024,2025"
+  schedule:
+    - cron: "41 12 1 * *"   # todo dia 1º, para pegar a RAIS nova quando sair
+
+permissions:
+  contents: write
+
+env:
+  RELEASE: dados-rais
+
+jobs:
+  planejar:
+    runs-on: ubuntu-latest
+    outputs:
+      anos: ${{ steps.p.outputs.anos }}
+    steps:
+      - id: p
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            lista="$(( $(date +%Y) - 2 )),$(( $(date +%Y) - 1 ))"
+          else
+            lista="${{ github.event.inputs.anos }}"
+          fi
+          echo "anos=$(python3 -c "import json;print(json.dumps('$lista'.replace(' ','').split(',')))")" >> $GITHUB_OUTPUT
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view "$RELEASE" -R "${{ github.repository }}" >/dev/null 2>&1 || \
+          gh release create "$RELEASE" -R "${{ github.repository }}" --title "Microdados RAIS vínculos (Parquet)" \
+            --notes "Microdados públicos de vínculos da RAIS (MTE/PDET) convertidos para Parquet: rais_AAAA_<arquivo>.parquet. Gerados por scripts/coletar_rais.py." --latest=false
+
+  coletar:
+    needs: planejar
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        ano: ${{ fromJson(needs.planejar.outputs.anos) }}
+    steps:
+      - name: Libera espaço em disco (o arquivo de SP descompactado é grande)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full
+          pip install -q pandas pyarrow
+      - name: Pula o ano se já estiver na release
+        id: ja
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          n=$(gh release view "$RELEASE" -R "${{ github.repository }}" --json assets -q ".assets[].name" | grep -c "^rais_${{ matrix.ano }}_" || true)
+          echo "n=$n" >> $GITHUB_OUTPUT
+      - if: steps.ja.outputs.n == '0'
+        run: python scripts/coletar_rais.py --ano ${{ matrix.ano }} --saida saida | tee log_${{ matrix.ano }}.txt
+      - if: steps.ja.outputs.n == '0'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          shopt -s nullglob
+          for f in saida/${{ matrix.ano }}/*.parquet; do
+            novo="rais_${{ matrix.ano }}_$(basename "$f")"; mv "$f" "$novo"
+            gh release upload "$RELEASE" "$novo" --clobber -R "${{ github.repository }}"; rm "$novo"
+          done

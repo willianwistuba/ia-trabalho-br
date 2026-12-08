@@ -1,0 +1,10 @@
+# microdados: ficam nas releases do repositório, não no git
+data/raw/pnad/microdados/
+dados_caged/
+dados_rais/
+saida/
+*.7z
+*.part
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

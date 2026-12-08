@@ -1,0 +1,100 @@
+name: Coleta Novo CAGED
+
+# Baixa os microdados do Novo CAGED do FTP do PDET/MTE, converte para Parquet enxuto
+# e guarda cada mês como anexo da release "dados-caged" (os arquivos não vão para o git).
+# Rodar manualmente a primeira vez (Actions > Coleta Novo CAGED > Run workflow);
+# depois a agenda busca sozinha os meses novos e as declarações fora do prazo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      inicio:
+        description: "Primeira competência (AAAA-MM)"
+        default: "2020-01"
+      fim:
+        description: "Última competência (AAAA-MM); vazio = mês atual"
+        default: ""
+      refazer:
+        description: "Reprocessar meses que já estão na release (true/false)"
+        default: "false"
+  schedule:
+    - cron: "17 11 2,20 * *"   # dias 2 e 20, 08h17 em Brasília
+
+permissions:
+  contents: write
+
+env:
+  RELEASE: dados-caged
+
+jobs:
+  planejar:
+    runs-on: ubuntu-latest
+    outputs:
+      anos: ${{ steps.p.outputs.anos }}
+      inicio: ${{ steps.p.outputs.inicio }}
+      fim: ${{ steps.p.outputs.fim }}
+    steps:
+      - id: p
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            inicio=$(date -d "$(date +%Y-%m-01) -3 months" +%Y-%m)
+          else
+            inicio="${{ github.event.inputs.inicio }}"
+          fi
+          fim="${{ github.event.inputs.fim }}"; [ -z "$fim" ] && fim=$(date +%Y-%m)
+          anos=$(python3 -c "import json;print(json.dumps([str(a) for a in range(int('$inicio'[:4]), int('$fim'[:4])+1)]))")
+          echo "inicio=$inicio" >> $GITHUB_OUTPUT; echo "fim=$fim" >> $GITHUB_OUTPUT; echo "anos=$anos" >> $GITHUB_OUTPUT
+      - name: Garante a release de dados
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view "$RELEASE" -R "${{ github.repository }}" >/dev/null 2>&1 || \
+          gh release create "$RELEASE" -R "${{ github.repository }}" --title "Microdados Novo CAGED (Parquet)" \
+            --notes "Microdados do Novo CAGED (MTE/PDET) convertidos para Parquet, um arquivo por tipo e competência: caged_mov_AAAAMM, caged_for_AAAAMM, caged_exc_AAAAMM. Gerados por scripts/coletar_caged.py." --latest=false
+
+  coletar:
+    needs: planejar
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        ano: ${{ fromJson(needs.planejar.outputs.anos) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full
+          pip install -q pandas pyarrow
+      - name: Marca os meses já guardados (para não baixar de novo)
+        if: ${{ github.event.inputs.refazer != 'true' }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view "$RELEASE" -R "${{ github.repository }}" --json assets -q '.assets[].name' > existentes.txt || true
+          while read -r n; do
+            [[ "$n" =~ ^caged_(mov|for|exc)_([0-9]{6})\.parquet$ ]] || continue
+            mkdir -p "saida/${BASH_REMATCH[1]}"; touch "saida/${BASH_REMATCH[1]}/${BASH_REMATCH[2]}.parquet"
+          done < existentes.txt
+      - name: Coleta e converte
+        run: |
+          ano=${{ matrix.ano }}
+          ini="${{ needs.planejar.outputs.inicio }}"; fim="${{ needs.planejar.outputs.fim }}"
+          [ "$ano" -gt "${ini:0:4}" ] && ini="$ano-01"
+          [ "$ano" -lt "${fim:0:4}" ] && fim="$ano-12"
+          python scripts/coletar_caged.py --inicio "$ini" --fim "$fim" --saida saida | tee log_${ano}.txt
+      - name: Envia para a release
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          shopt -s nullglob
+          for f in saida/*/*.parquet; do
+            [ -s "$f" ] || continue   # marcadores vazios = já estavam na release
+            tipo=$(basename "$(dirname "$f")"); comp=$(basename "$f" .parquet)
+            cp "$f" "caged_${tipo}_${comp}.parquet"
+            gh release upload "$RELEASE" "caged_${tipo}_${comp}.parquet" --clobber -R "${{ github.repository }}"
+            rm "caged_${tipo}_${comp}.parquet"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "log-caged-${{ matrix.ano }}", path: "log_*.txt" }

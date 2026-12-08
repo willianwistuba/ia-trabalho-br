@@ -1,0 +1,1132 @@
+soc10,isco08,soc_label,isco_label
+551011,0110,Air Crew Officers,Commissioned armed forces officers
+551012,0110,Aircraft Launch and Recovery Officers,Commissioned armed forces officers
+551013,0110,Armored Assault Vehicle Officers,Commissioned armed forces officers
+551014,0110,Artillery and Missile Officers,Commissioned armed forces officers
+551015,0110,Command and Control Center Officers,Commissioned armed forces officers
+551016,0110,Infantry Officers,Commissioned armed forces officers
+551017,0110,Special Forces Officers,Commissioned armed forces officers
+551019,0110,"Military Officer Special and Tactical Operations Leaders, All Other",Commissioned armed forces officers
+552011,0210,First-Line Supervisors of Air Crew Members,Non-commissioned armed forces officers
+552012,0210,First-Line Supervisors of Weapons Specialists/Crew Members,Non-commissioned armed forces officers
+552013,0210,First-Line Supervisors of All Other Tactical Operations Specialists,Non-commissioned armed forces officers
+553011,0310,Air Crew Members,"Armed forces occupations, other ranks"
+553012,0310,Aircraft Launch and Recovery Specialists,"Armed forces occupations, other ranks"
+553013,0310,Armored Assault Vehicle Crew Members,"Armed forces occupations, other ranks"
+553014,0310,Artillery and Missile Crew Members,"Armed forces occupations, other ranks"
+553015,0310,Command and Control Center Specialists,"Armed forces occupations, other ranks"
+553016,0310,Infantry,"Armed forces occupations, other ranks"
+553017,0310,Radar and Sonar Technicians,"Armed forces occupations, other ranks"
+553018,0310,Special Forces,"Armed forces occupations, other ranks"
+553019,0310,"Military Enlisted Tactical Operations and Air/Weapons Specialists and Crew Members, All Other","Armed forces occupations, other ranks"
+111031,1111,Legislators,Legislators
+111011,1112,Chief Executives,Senior government officials
+111021,1112,General and Operations Managers,Senior government officials
+119161,1112,Emergency Management Directors,Senior government officials
+111011,1113,Chief Executives,Traditional chiefs and heads of village
+111031,1113,Legislators,Traditional chiefs and heads of village
+111021,1114,General and Operations Managers,Senior officials of special-interest organisations
+112031,1114,Public Relations and Fundraising Managers,Senior officials of special-interest organisations
+119199,1114,"Managers, All Other",Senior officials of special-interest organisations
+111011,1120,Chief Executives,Managing directors and chief executives
+111021,1120,General and Operations Managers,Managing directors and chief executives
+113031,1211,Financial Managers,Finance managers
+113111,1212,Compensation and Benefits Managers,Human resource managers
+113121,1212,Human Resources Managers,Human resource managers
+113131,1212,Training and Development Managers,Human resource managers
+119199,1213,"Managers, All Other",Policy and planning managers
+112031,1219,Public Relations and Fundraising Managers,Business services and administration managers not elsewhere classified
+113011,1219,Administrative Services Managers,Business services and administration managers not elsewhere classified
+113061,1219,Purchasing Managers,Business services and administration managers not elsewhere classified
+119061,1219,Funeral Service Managers,Business services and administration managers not elsewhere classified
+119131,1219,Postmasters and Mail Superintendents,Business services and administration managers not elsewhere classified
+119199,1219,"Managers, All Other",Business services and administration managers not elsewhere classified
+112021,1221,Marketing Managers,Sales and marketing managers
+112022,1221,Sales Managers,Sales and marketing managers
+112011,1222,Advertising and Promotions Managers,Advertising and public relations managers
+112031,1222,Public Relations and Fundraising Managers,Advertising and public relations managers
+119041,1223,Architectural and Engineering Managers,Research and development managers
+119121,1223,Natural Sciences Managers,Research and development managers
+119013,1311,"Farmers, Ranchers, and Other Agricultural Managers",Agricultural and forestry production managers
+119013,1312,"Farmers, Ranchers, and Other Agricultural Managers",Aquaculture and fisheries production managers
+113051,1321,Industrial Production Managers,Manufacturing managers
+119199,1322,"Managers, All Other",Mining managers
+119021,1323,Construction Managers,Construction managers
+113071,1324,"Transportation, Storage, and Distribution Managers","Supply, distribution and related managers"
+113021,1330,Computer and Information Systems Managers,Information and communications technology service managers
+119031,1341,"Education Administrators, Preschool and Childcare Center/Program",Child care services managers
+119111,1342,Medical and Health Services Managers,Health services managers
+111021,1343,General and Operations Managers,Aged care services managers
+119111,1343,Medical and Health Services Managers,Aged care services managers
+119151,1344,Social and Community Service Managers,Social welfare managers
+119032,1345,"Education Administrators, Elementary and Secondary School",Education managers
+119033,1345,"Education Administrators, Postsecondary",Education managers
+119039,1345,"Education Administrators, All Other",Education managers
+111021,1346,General and Operations Managers,Financial and insurance services branch managers
+113031,1346,Financial Managers,Financial and insurance services branch managers
+119199,1349,"Managers, All Other",Professional services managers not elsewhere classified
+119081,1411,Lodging Managers,Hotel managers
+119051,1412,Food Service Managers,Restaurant managers
+111021,1420,General and Operations Managers,Retail and wholesale trade managers
+119071,1431,Gaming Managers,"Sports, recreation and cultural centre managers"
+119199,1431,"Managers, All Other","Sports, recreation and cultural centre managers"
+119199,1439,"Managers, All Other",Services managers not elsewhere classified
+192011,2111,Astronomers,Physicists and astronomers
+192012,2111,Physicists,Physicists and astronomers
+192099,2111,"Physical Scientists, All Other",Physicists and astronomers
+192021,2112,Atmospheric and Space Scientists,Meteorologists
+192099,2112,"Physical Scientists, All Other",Meteorologists
+192031,2113,Chemists,Chemists
+192032,2113,Materials Scientists,Chemists
+192099,2113,"Physical Scientists, All Other",Chemists
+192042,2114,"Geoscientists, Except Hydrologists and Geographers",Geologists and geophysicists
+192043,2114,Hydrologists,Geologists and geophysicists
+192099,2114,"Physical Scientists, All Other",Geologists and geophysicists
+152011,2120,Actuaries,"Mathematicians, actuaries and statisticians"
+152021,2120,Mathematicians,"Mathematicians, actuaries and statisticians"
+152031,2120,Operations Research Analysts,"Mathematicians, actuaries and statisticians"
+152041,2120,Statisticians,"Mathematicians, actuaries and statisticians"
+193022,2120,Survey Researchers,"Mathematicians, actuaries and statisticians"
+191011,2131,Animal Scientists,"Biologists, botanists, zoologists and related professionals"
+191012,2131,Food Scientists and Technologists,"Biologists, botanists, zoologists and related professionals"
+191013,2131,Soil and Plant Scientists,"Biologists, botanists, zoologists and related professionals"
+191021,2131,Biochemists and Biophysicists,"Biologists, botanists, zoologists and related professionals"
+191022,2131,Microbiologists,"Biologists, botanists, zoologists and related professionals"
+191023,2131,Zoologists and Wildlife Biologists,"Biologists, botanists, zoologists and related professionals"
+191029,2131,"Biological Scientists, All Other","Biologists, botanists, zoologists and related professionals"
+191041,2131,Epidemiologists,"Biologists, botanists, zoologists and related professionals"
+191042,2131,"Medical Scientists, Except Epidemiologists","Biologists, botanists, zoologists and related professionals"
+191099,2131,"Life Scientists, All Other","Biologists, botanists, zoologists and related professionals"
+191013,2132,Soil and Plant Scientists,"Farming, forestry and fisheries advisers"
+191032,2132,Foresters,"Farming, forestry and fisheries advisers"
+259021,2132,Farm and Home Management Advisors,"Farming, forestry and fisheries advisers"
+191031,2133,Conservation Scientists,Environmental protection professionals
+192041,2133,"Environmental Scientists and Specialists, Including Health",Environmental protection professionals
+172112,2141,Industrial Engineers,Industrial and production engineers
+172051,2142,Civil Engineers,Civil engineers
+172081,2143,Environmental Engineers,Environmental engineers
+172011,2144,Aerospace Engineers,Mechanical engineers
+172021,2144,Agricultural Engineers,Mechanical engineers
+172121,2144,Marine Engineers and Naval Architects,Mechanical engineers
+172141,2144,Mechanical Engineers,Mechanical engineers
+172041,2145,Chemical Engineers,Chemical engineers
+172131,2146,Materials Engineers,"Mining engineers, metallurgists and related professionals"
+172151,2146,"Mining and Geological Engineers, Including Mining Safety Engineers","Mining engineers, metallurgists and related professionals"
+172171,2146,Petroleum Engineers,"Mining engineers, metallurgists and related professionals"
+192032,2146,Materials Scientists,"Mining engineers, metallurgists and related professionals"
+172031,2149,Biomedical Engineers,Engineering professionals not elsewhere classified
+172111,2149,"Health and Safety Engineers, Except Mining Safety Engineers and Inspectors",Engineering professionals not elsewhere classified
+172131,2149,Materials Engineers,Engineering professionals not elsewhere classified
+172161,2149,Nuclear Engineers,Engineering professionals not elsewhere classified
+172199,2149,"Engineers, All Other",Engineering professionals not elsewhere classified
+172071,2151,Electrical Engineers,Electrical engineers
+172061,2152,Computer Hardware Engineers,Electronics engineers
+172072,2152,"Electronics Engineers, Except Computer",Electronics engineers
+172072,2153,"Electronics Engineers, Except Computer",Telecommunications engineers
+171011,2161,"Architects, Except Landscape and Naval",Building architects
+171012,2162,Landscape Architects,Landscape architects
+271021,2163,Commercial and Industrial Designers,Product and garment designers
+271022,2163,Fashion Designers,Product and garment designers
+271029,2163,"Designers, All Other",Product and garment designers
+193051,2164,Urban and Regional Planners,Town and traffic planners
+171021,2165,Cartographers and Photogrammetrists,Cartographers and surveyors
+171022,2165,Surveyors,Cartographers and surveyors
+271014,2166,Multimedia Artists and Animators,Graphic and multimedia designers
+271024,2166,Graphic Designers,Graphic and multimedia designers
+291062,2211,Family and General Practitioners,Generalist medical practitioners
+291063,2211,"Internists, General",Generalist medical practitioners
+291065,2211,"Pediatricians, General",Generalist medical practitioners
+291069,2211,"Physicians and Surgeons, All Other",Generalist medical practitioners
+291061,2212,Anesthesiologists,Specialist medical practitioners
+291064,2212,Obstetricians and Gynecologists,Specialist medical practitioners
+291066,2212,Psychiatrists,Specialist medical practitioners
+291067,2212,Surgeons,Specialist medical practitioners
+291069,2212,"Physicians and Surgeons, All Other",Specialist medical practitioners
+291141,2221,Registered Nurses,Nursing professionals
+291151,2221,Nurse Anesthetists,Nursing professionals
+291171,2221,Nurse Practitioners,Nursing professionals
+291161,2222,Nurse Midwives,Midwifery professionals
+291199,2230,"Health Diagnosing and Treating Practitioners, All Other",Traditional and complementary medicine professionals
+291071,2240,Physician Assistants,Paramedical practitioners
+291131,2250,Veterinarians,Veterinarians
+291021,2261,"Dentists, General",Dentists
+291022,2261,Oral and Maxillofacial Surgeons,Dentists
+291023,2261,Orthodontists,Dentists
+291024,2261,Prosthodontists,Dentists
+291029,2261,"Dentists, All Other Specialists",Dentists
+291051,2262,Pharmacists,Pharmacists
+211091,2263,Health Educators,Environmental and occupational health and hygiene professionals
+299011,2263,Occupational Health and Safety Specialists,Environmental and occupational health and hygiene professionals
+291123,2264,Physical Therapists,Physiotherapists
+291128,2264,Exercise Physiologists,Physiotherapists
+291031,2265,Dietitians and Nutritionists,Dieticians and nutritionists
+291127,2266,Speech-Language Pathologists,Audiologists and speech therapists
+291181,2266,Audiologists,Audiologists and speech therapists
+291041,2267,Optometrists,Optometrists and ophthalmic opticians
+291011,2269,Chiropractors,Health professionals not elsewhere classified
+291081,2269,Podiatrists,Health professionals not elsewhere classified
+291122,2269,Occupational Therapists,Health professionals not elsewhere classified
+291125,2269,Recreational Therapists,Health professionals not elsewhere classified
+291129,2269,"Therapists, All Other",Health professionals not elsewhere classified
+291199,2269,"Health Diagnosing and Treating Practitioners, All Other",Health professionals not elsewhere classified
+299092,2269,Genetic Counselors,Health professionals not elsewhere classified
+251011,2310,"Business Teachers, Postsecondary",University and higher education teachers
+251021,2310,"Computer Science Teachers, Postsecondary",University and higher education teachers
+251022,2310,"Mathematical Science Teachers, Postsecondary",University and higher education teachers
+251031,2310,"Architecture Teachers, Postsecondary",University and higher education teachers
+251032,2310,"Engineering Teachers, Postsecondary",University and higher education teachers
+251041,2310,"Agricultural Sciences Teachers, Postsecondary",University and higher education teachers
+251042,2310,"Biological Science Teachers, Postsecondary",University and higher education teachers
+251043,2310,"Forestry and Conservation Science Teachers, Postsecondary",University and higher education teachers
+251051,2310,"Atmospheric, Earth, Marine, and Space Sciences Teachers, Postsecondary",University and higher education teachers
+251052,2310,"Chemistry Teachers, Postsecondary",University and higher education teachers
+251053,2310,"Environmental Science Teachers, Postsecondary",University and higher education teachers
+251054,2310,"Physics Teachers, Postsecondary",University and higher education teachers
+251061,2310,"Anthropology and Archeology Teachers, Postsecondary",University and higher education teachers
+251062,2310,"Area, Ethnic, and Cultural Studies Teachers, Postsecondary",University and higher education teachers
+251063,2310,"Economics Teachers, Postsecondary",University and higher education teachers
+251064,2310,"Geography Teachers, Postsecondary",University and higher education teachers
+251065,2310,"Political Science Teachers, Postsecondary",University and higher education teachers
+251066,2310,"Psychology Teachers, Postsecondary",University and higher education teachers
+251067,2310,"Sociology Teachers, Postsecondary",University and higher education teachers
+251069,2310,"Social Sciences Teachers, Postsecondary, All Other",University and higher education teachers
+251071,2310,"Health Specialties Teachers, Postsecondary",University and higher education teachers
+251072,2310,"Nursing Instructors and Teachers, Postsecondary",University and higher education teachers
+251081,2310,"Education Teachers, Postsecondary",University and higher education teachers
+251082,2310,"Library Science Teachers, Postsecondary",University and higher education teachers
+251111,2310,"Criminal Justice and Law Enforcement Teachers, Postsecondary",University and higher education teachers
+251112,2310,"Law Teachers, Postsecondary",University and higher education teachers
+251113,2310,"Social Work Teachers, Postsecondary",University and higher education teachers
+251121,2310,"Art, Drama, and Music Teachers, Postsecondary",University and higher education teachers
+251122,2310,"Communications Teachers, Postsecondary",University and higher education teachers
+251123,2310,"English Language and Literature Teachers, Postsecondary",University and higher education teachers
+251124,2310,"Foreign Language and Literature Teachers, Postsecondary",University and higher education teachers
+251125,2310,"History Teachers, Postsecondary",University and higher education teachers
+251126,2310,"Philosophy and Religion Teachers, Postsecondary",University and higher education teachers
+251191,2310,Graduate Teaching Assistants,University and higher education teachers
+251192,2310,"Home Economics Teachers, Postsecondary",University and higher education teachers
+251193,2310,"Recreation and Fitness Studies Teachers, Postsecondary",University and higher education teachers
+251199,2310,"Postsecondary Teachers, All Other",University and higher education teachers
+251194,2320,"Vocational Education Teachers, Postsecondary",Vocational education teachers
+252023,2320,"Career/Technical Education Teachers, Middle School",Vocational education teachers
+252032,2320,"Career/Technical Education Teachers, Secondary School",Vocational education teachers
+252031,2330,"Secondary School Teachers, Except Special and Career/Technical Education",Secondary education teachers
+252021,2341,"Elementary School Teachers, Except Special Education",Primary school teachers
+252022,2341,"Middle School Teachers, Except Special and Career/Technical Education",Primary school teachers
+252011,2342,"Preschool Teachers, Except Special Education",Early childhood educators
+252012,2342,"Kindergarten Teachers, Except Special Education",Early childhood educators
+259031,2351,Instructional Coordinators,Education methods specialists
+252051,2352,"Special Education Teachers, Preschool",Special needs teachers
+252052,2352,"Special Education Teachers, Kindergarten and Elementary School",Special needs teachers
+252053,2352,"Special Education Teachers, Middle School",Special needs teachers
+252054,2352,"Special Education Teachers, Secondary School",Special needs teachers
+252059,2352,"Special Education Teachers, All Other",Special needs teachers
+253011,2353,Adult Basic and Secondary Education and Literacy Teachers and Instructors,Other language teachers
+253021,2353,Self-Enrichment Education Teachers,Other language teachers
+253099,2353,"Teachers and Instructors, All Other",Other language teachers
+253021,2354,Self-Enrichment Education Teachers,Other music teachers
+253021,2355,Self-Enrichment Education Teachers,Other arts teachers
+253099,2355,"Teachers and Instructors, All Other",Other arts teachers
+131151,2356,Training and Development Specialists,Information technology trainers
+211012,2359,"Educational, Guidance, School, and Vocational Counselors",Teaching professionals not elsewhere classified
+253099,2359,"Teachers and Instructors, All Other",Teaching professionals not elsewhere classified
+259099,2359,"Education, Training, and Library Workers, All Other",Teaching professionals not elsewhere classified
+132011,2411,Accountants and Auditors,Accountants
+132031,2411,Budget Analysts,Accountants
+132082,2411,Tax Preparers,Accountants
+132051,2412,Financial Analysts,Financial and investment advisers
+132052,2412,Personal Financial Advisors,Financial and investment advisers
+132041,2413,Credit Analysts,Financial analysts
+132051,2413,Financial Analysts,Financial analysts
+132061,2413,Financial Examiners,Financial analysts
+131081,2421,Logisticians,Management and organisation analysts
+131111,2421,Management Analysts,Management and organisation analysts
+131199,2422,"Business Operations Specialists, All Other",Policy administration professionals
+131071,2423,Human Resources Specialists,Personnel and careers professionals
+131075,2423,Labor Relations Specialists,Personnel and careers professionals
+131141,2423,"Compensation, Benefits, and Job Analysis Specialists",Personnel and careers professionals
+211012,2423,"Educational, Guidance, School, and Vocational Counselors",Personnel and careers professionals
+131151,2424,Training and Development Specialists,Training and staff development professionals
+131161,2431,Market Research Analysts and Marketing Specialists,Advertising and marketing professionals
+273043,2431,Writers and Authors,Advertising and marketing professionals
+273031,2432,Public Relations Specialists,Public relations professionals
+411012,2433,First-Line Supervisors of Non-Retail Sales Workers,Technical and medical sales professionals (excluding ICT)
+414011,2433,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",Technical and medical sales professionals (excluding ICT)
+411012,2434,First-Line Supervisors of Non-Retail Sales Workers,Information and communications technology sales professionals
+414011,2434,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",Information and communications technology sales professionals
+419031,2434,Sales Engineers,Information and communications technology sales professionals
+151111,2511,Computer and Information Research Scientists,Systems analysts
+151121,2511,Computer Systems Analysts,Systems analysts
+151132,2512,"Software Developers, Applications",Software developers
+151133,2512,"Software Developers, Systems Software",Software developers
+151134,2513,Web Developers,Web and multimedia developers
+151131,2514,Computer Programmers,Applications programmers
+151199,2519,"Computer Occupations, All Other",Software and applications developers and analysts not elsewhere classified
+151141,2521,Database Administrators,Database designers and administrators
+151142,2522,Network and Computer Systems Administrators,Systems administrators
+151143,2523,Computer Network Architects,Computer network professionals
+151122,2529,Information Security Analysts,Database and network professionals not elsewhere classified
+151199,2529,"Computer Occupations, All Other",Database and network professionals not elsewhere classified
+231011,2611,Lawyers,Lawyers
+231021,2612,"Administrative Law Judges, Adjudicators, and Hearing Officers",Judges
+231023,2612,"Judges, Magistrate Judges, and Magistrates",Judges
+231022,2619,"Arbitrators, Mediators, and Conciliators",Legal professionals not elsewhere classified
+254011,2621,Archivists,Archivists and curators
+254012,2621,Curators,Archivists and curators
+254021,2622,Librarians,Librarians and related information professionals
+259011,2622,Audio-Visual and Multimedia Collections Specialists,Librarians and related information professionals
+193011,2631,Economists,Economists
+193041,2632,Sociologists,"Sociologists, anthropologists and related professionals"
+193091,2632,Anthropologists and Archeologists,"Sociologists, anthropologists and related professionals"
+193092,2632,Geographers,"Sociologists, anthropologists and related professionals"
+193093,2633,Historians,"Philosophers, historians and political scientists"
+193094,2633,Political Scientists,"Philosophers, historians and political scientists"
+193099,2633,"Social Scientists and Related Workers, All Other","Philosophers, historians and political scientists"
+193031,2634,"Clinical, Counseling, and School Psychologists",Psychologists
+193032,2634,Industrial-Organizational Psychologists,Psychologists
+193039,2634,"Psychologists, All Other",Psychologists
+211011,2635,Substance Abuse and Behavioral Disorder Counselors,Social work and counselling professionals
+211013,2635,Marriage and Family Therapists,Social work and counselling professionals
+211014,2635,Mental Health Counselors,Social work and counselling professionals
+211015,2635,Rehabilitation Counselors,Social work and counselling professionals
+211019,2635,"Counselors, All Other",Social work and counselling professionals
+211021,2635,"Child, Family, and School Social Workers",Social work and counselling professionals
+211022,2635,Healthcare Social Workers,Social work and counselling professionals
+211023,2635,Mental Health and Substance Abuse Social Workers,Social work and counselling professionals
+211029,2635,"Social Workers, All Other",Social work and counselling professionals
+211092,2635,Probation Officers and Correctional Treatment Specialists,Social work and counselling professionals
+211099,2635,"Community and Social Service Specialists, All Other",Social work and counselling professionals
+212011,2636,Clergy,Religious professionals
+212021,2636,"Directors, Religious Activities and Education",Religious professionals
+273041,2641,Editors,Authors and related writers
+273042,2641,Technical Writers,Authors and related writers
+273043,2641,Writers and Authors,Authors and related writers
+273022,2642,Reporters and Correspondents,Journalists
+273041,2642,Editors,Journalists
+193099,2643,"Social Scientists and Related Workers, All Other","Translators, interpreters and other linguists"
+273091,2643,Interpreters and Translators,"Translators, interpreters and other linguists"
+271012,2651,Craft Artists,Visual artists
+271013,2651,"Fine Artists, Including Painters, Sculptors, and Illustrators",Visual artists
+272041,2652,Music Directors and Composers,"Musicians, singers and composers"
+272042,2652,Musicians and Singers,"Musicians, singers and composers"
+272031,2653,Dancers,Dancers and choreographers
+272032,2653,Choreographers,Dancers and choreographers
+271011,2654,Art Directors,"Film, stage and related directors and producers"
+272012,2654,Producers and Directors,"Film, stage and related directors and producers"
+274032,2654,Film and Video Editors,"Film, stage and related directors and producers"
+272011,2655,Actors,Actors
+273011,2656,Radio and Television Announcers,"Announcers on radio, television and other media"
+273012,2656,Public Address System and Other Announcers,"Announcers on radio, television and other media"
+273021,2656,Broadcast News Analysts,"Announcers on radio, television and other media"
+272099,2659,"Entertainers and Performers, Sports and Related Workers, All Other",Creative and performing artists not elsewhere classified
+194031,3111,Chemical Technicians,Chemical and physical science technicians
+194041,3111,Geological and Petroleum Technicians,Chemical and physical science technicians
+194099,3111,"Life, Physical, and Social Science Technicians, All Other",Chemical and physical science technicians
+173022,3112,Civil Engineering Technicians,Civil engineering technicians
+173031,3112,Surveying and Mapping Technicians,Civil engineering technicians
+331021,3112,First-Line Supervisors of Fire Fighting and Prevention Workers,Civil engineering technicians
+332021,3112,Fire Inspectors and Investigators,Civil engineering technicians
+474011,3112,Construction and Building Inspectors,Civil engineering technicians
+173023,3113,Electrical and Electronic Engineering Technicians,Electrical engineering technicians
+173024,3113,Electro-Mechanical Technicians,Electrical engineering technicians
+173023,3114,Electrical and Electronic Engineering Technicians,Electronics engineering technicians
+173021,3115,Aerospace Engineering and Operations Technicians,Mechanical engineering technicians
+173024,3115,Electro-Mechanical Technicians,Mechanical engineering technicians
+173027,3115,Mechanical Engineering Technicians,Mechanical engineering technicians
+173029,3115,"Engineering Technicians, Except Drafters, All Other",Mechanical engineering technicians
+173029,3116,"Engineering Technicians, Except Drafters, All Other",Chemical engineering technicians
+173029,3117,"Engineering Technicians, Except Drafters, All Other",Mining and metallurgical technicians
+194041,3117,Geological and Petroleum Technicians,Mining and metallurgical technicians
+173011,3118,Architectural and Civil Drafters,Draughtspersons
+173012,3118,Electrical and Electronics Drafters,Draughtspersons
+173013,3118,Mechanical Drafters,Draughtspersons
+173019,3118,"Drafters, All Other",Draughtspersons
+271013,3118,"Fine Artists, Including Painters, Sculptors, and Illustrators",Draughtspersons
+173025,3119,Environmental Engineering Technicians,Physical and engineering science technicians not elsewhere classified
+173026,3119,Industrial Engineering Technicians,Physical and engineering science technicians not elsewhere classified
+173029,3119,"Engineering Technicians, Except Drafters, All Other",Physical and engineering science technicians not elsewhere classified
+194051,3119,Nuclear Technicians,Physical and engineering science technicians not elsewhere classified
+194092,3119,Forensic Science Technicians,Physical and engineering science technicians not elsewhere classified
+194099,3119,"Life, Physical, and Social Science Technicians, All Other",Physical and engineering science technicians not elsewhere classified
+331021,3119,First-Line Supervisors of Fire Fighting and Prevention Workers,Physical and engineering science technicians not elsewhere classified
+332021,3119,Fire Inspectors and Investigators,Physical and engineering science technicians not elsewhere classified
+332022,3119,Forest Fire Inspectors and Prevention Specialists,Physical and engineering science technicians not elsewhere classified
+536041,3119,Traffic Technicians,Physical and engineering science technicians not elsewhere classified
+471011,3121,First-Line Supervisors of Construction Trades and Extraction Workers,Mining supervisors
+511011,3122,First-Line Supervisors of Production and Operating Workers,Manufacturing supervisors
+471011,3123,First-Line Supervisors of Construction Trades and Extraction Workers,Construction supervisors
+511011,3131,First-Line Supervisors of Production and Operating Workers,Power production plant operators
+518011,3131,Nuclear Power Reactor Operators,Power production plant operators
+518012,3131,Power Distributors and Dispatchers,Power production plant operators
+518013,3131,Power Plant Operators,Power production plant operators
+511011,3132,First-Line Supervisors of Production and Operating Workers,Incinerator and water treatment plant operators
+518031,3132,Water and Wastewater Treatment Plant and System Operators,Incinerator and water treatment plant operators
+518099,3132,"Plant and System Operators, All Other",Incinerator and water treatment plant operators
+537072,3132,"Pump Operators, Except Wellhead Pumpers",Incinerator and water treatment plant operators
+518091,3133,Chemical Plant and System Operators,Chemical processing plant controllers
+518092,3134,Gas Plant Operators,Petroleum and natural gas refining plant operators
+518093,3134,"Petroleum Pump System Operators, Refinery Operators, and Gaugers",Petroleum and natural gas refining plant operators
+537071,3134,Gas Compressor and Gas Pumping Station Operators,Petroleum and natural gas refining plant operators
+537072,3134,"Pump Operators, Except Wellhead Pumpers",Petroleum and natural gas refining plant operators
+514051,3135,Metal-Refining Furnace Operators and Tenders,Metal production process controllers
+514012,3139,"Computer Numerically Controlled Machine Tool Programmers, Metal and Plastic",Process control technicians not elsewhere classified
+194021,3141,Biological Technicians,Life science technicians (excluding medical)
+194091,3141,"Environmental Science and Protection Technicians, Including Health",Life science technicians (excluding medical)
+194011,3142,Agricultural and Food Science Technicians,Agricultural technicians
+194093,3143,Forest and Conservation Technicians,Forestry technicians
+531031,3151,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Shipsâ engineers
+532022,3151,Airfield Operations Specialists,Shipsâ engineers
+535031,3151,Ship Engineers,Shipsâ engineers
+531031,3152,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Ships' deck officers and pilots
+532022,3152,Airfield Operations Specialists,Ships' deck officers and pilots
+535021,3152,"Captains, Mates, and Pilots of Water Vessels",Ships' deck officers and pilots
+531031,3153,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Aircraft pilots and related associate professionals
+532011,3153,"Airline Pilots, Copilots, and Flight Engineers",Aircraft pilots and related associate professionals
+532012,3153,Commercial Pilots,Aircraft pilots and related associate professionals
+532022,3153,Airfield Operations Specialists,Aircraft pilots and related associate professionals
+531031,3154,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Air traffic controllers
+532021,3154,Air Traffic Controllers,Air traffic controllers
+532022,3154,Airfield Operations Specialists,Air traffic controllers
+173023,3155,Electrical and Electronic Engineering Technicians,Air traffic safety electronics technicians
+532022,3155,Airfield Operations Specialists,Air traffic safety electronics technicians
+291124,3211,Radiation Therapists,Medical imaging and therapeutic equipment technicians
+292032,3211,Diagnostic Medical Sonographers,Medical imaging and therapeutic equipment technicians
+292033,3211,Nuclear Medicine Technologists,Medical imaging and therapeutic equipment technicians
+292034,3211,Radiologic Technologists,Medical imaging and therapeutic equipment technicians
+292035,3211,Magnetic Resonance Imaging Technologists,Medical imaging and therapeutic equipment technicians
+292011,3212,Medical and Clinical Laboratory Technologists,Medical and pathology laboratory technicians
+292012,3212,Medical and Clinical Laboratory Technicians,Medical and pathology laboratory technicians
+292052,3213,Pharmacy Technicians,Pharmaceutical technicians and assistants
+292091,3214,Orthotists and Prosthetists,Medical and dental prosthetic technicians
+292092,3214,Hearing Aid Specialists,Medical and dental prosthetic technicians
+519081,3214,Dental Laboratory Technicians,Medical and dental prosthetic technicians
+519082,3214,Medical Appliance Technicians,Medical and dental prosthetic technicians
+292061,3221,Licensed Practical and Licensed Vocational Nurses,Nursing associate professionals
+299099,3222,"Healthcare Practitioners and Technical Workers, All Other",Midwifery associate professionals
+299099,3230,"Healthcare Practitioners and Technical Workers, All Other",Traditional and complementary medicine associate professionals
+292056,3240,Veterinary Technologists and Technicians,Veterinary technicians and assistants
+319096,3240,Veterinary Assistants and Laboratory Animal Caretakers,Veterinary technicians and assistants
+292021,3251,Dental Hygienists,Dental assistants and therapists
+319091,3251,Dental Assistants,Dental assistants and therapists
+292071,3252,Medical Records and Health Information Technicians,Medical records and health information technicians
+211094,3253,Community Health Workers,Community health workers
+292081,3254,"Opticians, Dispensing",Dispensing opticians
+291199,3255,"Health Diagnosing and Treating Practitioners, All Other",Physiotherapy technicians and assistants
+312021,3255,Physical Therapist Assistants,Physiotherapy technicians and assistants
+319011,3255,Massage Therapists,Physiotherapy technicians and assistants
+292057,3256,Ophthalmic Medical Technicians,Medical assistants
+319092,3256,Medical Assistants,Medical assistants
+299012,3257,Occupational Health and Safety Technicians,Environmental and occupational health inspectors and associates
+452011,3257,Agricultural Inspectors,Environmental and occupational health inspectors and associates
+531031,3257,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Environmental and occupational health inspectors and associates
+536051,3257,Transportation Inspectors,Environmental and occupational health inspectors and associates
+292041,3258,Emergency Medical Technicians and Paramedics,Ambulance workers
+291126,3259,Respiratory Therapists,Health associate professionals not elsewhere classified
+292031,3259,Cardiovascular Technologists and Technicians,Health associate professionals not elsewhere classified
+292051,3259,Dietetic Technicians,Health associate professionals not elsewhere classified
+292053,3259,Psychiatric Technicians,Health associate professionals not elsewhere classified
+292054,3259,Respiratory Therapy Technicians,Health associate professionals not elsewhere classified
+292099,3259,"Health Technologists and Technicians, All Other",Health associate professionals not elsewhere classified
+299099,3259,"Healthcare Practitioners and Technical Workers, All Other",Health associate professionals not elsewhere classified
+312011,3259,Occupational Therapy Assistants,Health associate professionals not elsewhere classified
+319099,3259,"Healthcare Support Workers, All Other",Health associate professionals not elsewhere classified
+411012,3311,First-Line Supervisors of Non-Retail Sales Workers,Securities and finance dealers and brokers
+413031,3311,"Securities, Commodities, and Financial Services Sales Agents",Securities and finance dealers and brokers
+132071,3312,Credit Counselors,Credit and loans officers
+132072,3312,Loan Officers,Credit and loans officers
+433031,3313,"Bookkeeping, Accounting, and Auditing Clerks",Accounting associate professionals
+152091,3314,Mathematical Technicians,"Statistical, mathematical and related associate professionals"
+152099,3314,"Mathematical Science Occupations, All Other","Statistical, mathematical and related associate professionals"
+194061,3314,Social Science Research Assistants,"Statistical, mathematical and related associate professionals"
+439111,3314,Statistical Assistants,"Statistical, mathematical and related associate professionals"
+131031,3315,"Claims Adjusters, Examiners, and Investigators",Valuers and loss assessors
+131032,3315,"Insurance Appraisers, Auto Damage",Valuers and loss assessors
+132021,3315,Appraisers and Assessors of Real Estate,Valuers and loss assessors
+132053,3321,Insurance Underwriters,Insurance representatives
+411012,3321,First-Line Supervisors of Non-Retail Sales Workers,Insurance representatives
+413021,3321,Insurance Sales Agents,Insurance representatives
+411012,3322,First-Line Supervisors of Non-Retail Sales Workers,Commercial sales representatives
+413099,3322,"Sales Representatives, Services, All Other",Commercial sales representatives
+414011,3322,"Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",Commercial sales representatives
+414012,3322,"Sales Representatives, Wholesale and Manufacturing, Except Technical and Scientific Products",Commercial sales representatives
+131021,3323,"Buyers and Purchasing Agents, Farm Products",Buyers
+131022,3323,"Wholesale and Retail Buyers, Except Farm Products",Buyers
+131023,3323,"Purchasing Agents, Except Wholesale, Retail, and Farm Products",Buyers
+411012,3324,First-Line Supervisors of Non-Retail Sales Workers,Trade brokers
+413031,3324,"Securities, Commodities, and Financial Services Sales Agents",Trade brokers
+435011,3324,Cargo and Freight Agents,Trade brokers
+435011,3331,Cargo and Freight Agents,Clearing and forwarding agents
+435071,3331,"Shipping, Receiving, and Traffic Clerks",Clearing and forwarding agents
+131121,3332,"Meeting, Convention, and Event Planners",Conference and event planners
+131071,3333,Human Resources Specialists,Employment agents and contractors
+131074,3333,Farm Labor Contractors,Employment agents and contractors
+119141,3334,"Property, Real Estate, and Community Association Managers",Real estate agents and property managers
+411012,3334,First-Line Supervisors of Non-Retail Sales Workers,Real estate agents and property managers
+419021,3334,Real Estate Brokers,Real estate agents and property managers
+419022,3334,Real Estate Sales Agents,Real estate agents and property managers
+131011,3339,"Agents and Business Managers of Artists, Performers, and Athletes",Business services agents not elsewhere classified
+131051,3339,Cost Estimators,Business services agents not elsewhere classified
+131199,3339,"Business Operations Specialists, All Other",Business services agents not elsewhere classified
+132099,3339,"Financial Specialists, All Other",Business services agents not elsewhere classified
+411012,3339,First-Line Supervisors of Non-Retail Sales Workers,Business services agents not elsewhere classified
+413011,3339,Advertising Sales Agents,Business services agents not elsewhere classified
+413041,3339,Travel Agents,Business services agents not elsewhere classified
+419099,3339,"Sales and Related Workers, All Other",Business services agents not elsewhere classified
+431011,3341,First-Line Supervisors of Office and Administrative Support Workers,Office supervisors
+436012,3342,Legal Secretaries,Legal secretaries
+232091,3343,Court Reporters,Administrative and executive secretaries
+436011,3343,Executive Secretaries and Executive Administrative Assistants,Administrative and executive secretaries
+319094,3344,Medical Transcriptionists,Medical secretaries
+436013,3344,Medical Secretaries,Medical secretaries
+131041,3351,Compliance Officers,Customs and border inspectors
+331012,3351,First-Line Supervisors of Police and Detectives,Customs and border inspectors
+333051,3351,Police and Sheriff's Patrol Officers,Customs and border inspectors
+132081,3352,"Tax Examiners and Collectors, and Revenue Agents",Government tax and excise officials
+131041,3353,Compliance Officers,Government social benefits officials
+434061,3353,"Eligibility Interviewers, Government Programs",Government social benefits officials
+131041,3354,Compliance Officers,Government licensing officials
+434031,3354,"Court, Municipal, and License Clerks",Government licensing officials
+331012,3355,First-Line Supervisors of Police and Detectives,Police inspectors and detectives
+333021,3355,Detectives and Criminal Investigators,Police inspectors and detectives
+452011,3359,Agricultural Inspectors,Regulatory government associate professionals not elsewhere classified
+231012,3411,Judicial Law Clerks,Legal and related associate professionals
+232011,3411,Paralegals and Legal Assistants,Legal and related associate professionals
+232093,3411,"Title Examiners, Abstractors, and Searchers",Legal and related associate professionals
+232099,3411,"Legal Support Workers, All Other",Legal and related associate professionals
+333011,3411,Bailiffs,Legal and related associate professionals
+339021,3411,Private Detectives and Investigators,Legal and related associate professionals
+339031,3411,Gaming Surveillance Officers and Gaming Investigators,Legal and related associate professionals
+211093,3412,Social and Human Service Assistants,Social work associate professionals
+212099,3413,"Religious Workers, All Other",Religious associate professionals
+272021,3421,Athletes and Sports Competitors,Athletes and sports players
+253021,3422,Self-Enrichment Education Teachers,"Sports coaches, instructors and officials"
+272022,3422,Coaches and Scouts,"Sports coaches, instructors and officials"
+272023,3422,"Umpires, Referees, and Other Sports Officials","Sports coaches, instructors and officials"
+253021,3423,Self-Enrichment Education Teachers,Fitness and recreation instructors and program leaders
+299091,3423,Athletic Trainers,Fitness and recreation instructors and program leaders
+391021,3423,First-Line Supervisors of Personal Service Workers,Fitness and recreation instructors and program leaders
+399031,3423,Fitness Trainers and Aerobics Instructors,Fitness and recreation instructors and program leaders
+274021,3431,Photographers,Photographers
+271025,3432,Interior Designers,Interior designers and decorators
+271026,3432,Merchandise Displayers and Window Trimmers,Interior designers and decorators
+271027,3432,Set and Exhibit Designers,Interior designers and decorators
+254013,3433,Museum Technicians and Conservators,"Gallery, museum and library technicians"
+254031,3433,Library Technicians,"Gallery, museum and library technicians"
+271012,3433,Craft Artists,"Gallery, museum and library technicians"
+351011,3434,Chefs and Head Cooks,Chefs
+351012,3434,First-Line Supervisors of Food Preparation and Serving Workers,Chefs
+271019,3435,"Artists and Related Workers, All Other",Other artistic and cultural associate professionals
+272099,3435,"Entertainers and Performers, Sports and Related Workers, All Other",Other artistic and cultural associate professionals
+273099,3435,"Media and Communication Workers, All Other",Other artistic and cultural associate professionals
+274099,3435,"Media and Communication Equipment Workers, All Other",Other artistic and cultural associate professionals
+393092,3435,Costume Attendants,Other artistic and cultural associate professionals
+393099,3435,"Entertainment Attendants and Related Workers, All Other",Other artistic and cultural associate professionals
+439011,3511,Computer Operators,Information and communications technology operations technicians
+151151,3512,Computer User Support Specialists,Information and communications technology user support technicians
+151152,3513,Computer Network Support Specialists,Computer network and systems technicians
+151134,3514,Web Developers,Web technicians
+151142,3514,Network and Computer Systems Administrators,Web technicians
+274011,3521,Audio and Video Equipment Technicians,Broadcasting and audiovisual technicians
+274012,3521,Broadcast Technicians,Broadcasting and audiovisual technicians
+274013,3521,Radio Operators,Broadcasting and audiovisual technicians
+274014,3521,Sound Engineering Technicians,Broadcasting and audiovisual technicians
+274031,3521,"Camera Operators, Television, Video, and Motion Picture",Broadcasting and audiovisual technicians
+274099,3521,"Media and Communication Equipment Workers, All Other",Broadcasting and audiovisual technicians
+173023,3522,Electrical and Electronic Engineering Technicians,Telecommunications engineering technicians
+433061,4110,Procurement Clerks,General office clerks
+439061,4110,"Office Clerks, General",General office clerks
+436014,4120,"Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",Secretaries (general)
+439022,4131,Word Processors and Typists,Typists and word processing operators
+439021,4132,Data Entry Keyers,Data entry clerks
+433071,4211,Tellers,Bank tellers and related clerks
+435051,4211,Postal Service Clerks,Bank tellers and related clerks
+391011,4212,Gaming Supervisors,"Bookmakers, croupiers and related gaming workers"
+391012,4212,Slot Supervisors,"Bookmakers, croupiers and related gaming workers"
+393011,4212,Gaming Dealers,"Bookmakers, croupiers and related gaming workers"
+393012,4212,Gaming and Sports Book Writers and Runners,"Bookmakers, croupiers and related gaming workers"
+393019,4212,"Gaming Service Workers, All Other","Bookmakers, croupiers and related gaming workers"
+433041,4212,Gaming Cage Workers,"Bookmakers, croupiers and related gaming workers"
+419099,4213,"Sales and Related Workers, All Other",Pawnbrokers and money-lenders
+433099,4213,"Financial Clerks, All Other",Pawnbrokers and money-lenders
+131131,4214,Fundraisers,Debt-collectors and related workers
+433011,4214,Bill and Account Collectors,Debt-collectors and related workers
+411012,4221,First-Line Supervisors of Non-Retail Sales Workers,Travel consultants and clerks
+413041,4221,Travel Agents,Travel consultants and clerks
+434181,4221,Reservation and Transportation Ticket Agents and Travel Clerks,Travel consultants and clerks
+434051,4222,Customer Service Representatives,Contact centre information clerks
+434171,4222,Receptionists and Information Clerks,Contact centre information clerks
+432011,4223,"Switchboard Operators, Including Answering Service",Telephone switchboard operators
+432021,4223,Telephone Operators,Telephone switchboard operators
+396012,4224,Concierges,Hotel receptionists
+434081,4224,"Hotel, Motel, and Resort Desk Clerks",Hotel receptionists
+434021,4225,Correspondence Clerks,Enquiry clerks
+434171,4225,Receptionists and Information Clerks,Enquiry clerks
+434171,4226,Receptionists and Information Clerks,Receptionists (general)
+434111,4227,"Interviewers, Except Eligibility and Loan",Survey and market research interviewers
+432099,4229,"Communications Equipment Operators, All Other",Client information workers not elsewhere classified
+434061,4229,"Eligibility Interviewers, Government Programs",Client information workers not elsewhere classified
+434199,4229,"Information and Record Clerks, All Other",Client information workers not elsewhere classified
+433021,4311,Billing and Posting Clerks,Accounting and bookkeeping clerks
+433031,4311,"Bookkeeping, Accounting, and Auditing Clerks",Accounting and bookkeeping clerks
+433099,4312,"Financial Clerks, All Other","Statistical, finance and insurance clerks"
+434011,4312,Brokerage Clerks,"Statistical, finance and insurance clerks"
+434041,4312,"Credit Authorizers, Checkers, and Clerks","Statistical, finance and insurance clerks"
+434131,4312,Loan Interviewers and Clerks,"Statistical, finance and insurance clerks"
+434141,4312,New Accounts Clerks,"Statistical, finance and insurance clerks"
+439041,4312,Insurance Claims and Policy Processing Clerks,"Statistical, finance and insurance clerks"
+433051,4313,Payroll and Timekeeping Clerks,Payroll clerks
+435071,4321,"Shipping, Receiving, and Traffic Clerks",Stock clerks
+435081,4321,Stock Clerks and Order Fillers,Stock clerks
+435111,4321,"Weighers, Measurers, Checkers, and Samplers, Recordkeeping",Stock clerks
+435061,4322,"Production, Planning, and Expediting Clerks",Production clerks
+435032,4323,"Dispatchers, Except Police, Fire, and Ambulance",Transport clerks
+254031,4411,Library Technicians,Library clerks
+434121,4411,"Library Assistants, Clerical",Library clerks
+435021,4412,Couriers and Messengers,Mail carriers and sorting clerks
+435051,4412,Postal Service Clerks,Mail carriers and sorting clerks
+435052,4412,Postal Service Mail Carriers,Mail carriers and sorting clerks
+435053,4412,"Postal Service Mail Sorters, Processors, and Processing Machine Operators",Mail carriers and sorting clerks
+439051,4412,"Mail Clerks and Mail Machine Operators, Except Postal Service",Mail carriers and sorting clerks
+439081,4413,Proofreaders and Copy Markers,"Coding, proof-reading and related clerks"
+391021,4414,First-Line Supervisors of Personal Service Workers,Scribes and related workers
+399021,4414,Personal Care Aides,Scribes and related workers
+434071,4415,File Clerks,Filing and copying clerks
+439071,4415,"Office Machine Operators, Except Computer",Filing and copying clerks
+434161,4416,"Human Resources Assistants, Except Payroll and Timekeeping",Personnel clerks
+434021,4419,Correspondence Clerks,Clerical support workers not elsewhere classified
+434151,4419,Order Clerks,Clerical support workers not elsewhere classified
+434199,4419,"Information and Record Clerks, All Other",Clerical support workers not elsewhere classified
+439199,4419,"Office and Administrative Support Workers, All Other",Clerical support workers not elsewhere classified
+531031,5111,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Travel attendants and travel stewards
+532031,5111,Flight Attendants,Travel attendants and travel stewards
+536061,5111,"Transportation Attendants, Except Flight Attendants",Travel attendants and travel stewards
+531031,5112,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Transport conductors
+536061,5112,"Transportation Attendants, Except Flight Attendants",Transport conductors
+391021,5113,First-Line Supervisors of Personal Service Workers,Travel guides
+397011,5113,Tour Guides and Escorts,Travel guides
+397012,5113,Travel Guides,Travel guides
+351012,5120,First-Line Supervisors of Food Preparation and Serving Workers,Cooks
+352012,5120,"Cooks, Institution and Cafeteria",Cooks
+352013,5120,"Cooks, Private Household",Cooks
+352014,5120,"Cooks, Restaurant",Cooks
+352015,5120,"Cooks, Short Order",Cooks
+352019,5120,"Cooks, All Other",Cooks
+353031,5131,Waiters and Waitresses,Waiters
+353041,5131,"Food Servers, Nonrestaurant",Waiters
+353011,5132,Bartenders,Bartenders
+391021,5141,First-Line Supervisors of Personal Service Workers,Hairdressers
+395011,5141,Barbers,Hairdressers
+395012,5141,"Hairdressers, Hairstylists, and Cosmetologists",Hairdressers
+391021,5142,First-Line Supervisors of Personal Service Workers,Beauticians and related workers
+395012,5142,"Hairdressers, Hairstylists, and Cosmetologists",Beauticians and related workers
+395091,5142,"Makeup Artists, Theatrical and Performance",Beauticians and related workers
+395092,5142,Manicurists and Pedicurists,Beauticians and related workers
+395093,5142,Shampooers,Beauticians and related workers
+395094,5142,Skincare Specialists,Beauticians and related workers
+371011,5151,First-Line Supervisors of Housekeeping and Janitorial Workers,"Cleaning and housekeeping supervisors in offices, hotels and other establishments"
+371011,5152,First-Line Supervisors of Housekeeping and Janitorial Workers,Domestic housekeepers
+399099,5152,"Personal Care and Service Workers, All Other",Domestic housekeepers
+372011,5153,"Janitors and Cleaners, Except Maids and Housekeeping Cleaners",Building caretakers
+272099,5161,"Entertainers and Performers, Sports and Related Workers, All Other","Astrologers, fortune-tellers and related workers"
+391021,5162,First-Line Supervisors of Personal Service Workers,Companions and valets
+399021,5162,Personal Care Aides,Companions and valets
+399099,5162,"Personal Care and Service Workers, All Other",Companions and valets
+394011,5163,Embalmers,Undertakers and embalmers
+394021,5163,Funeral Attendants,Undertakers and embalmers
+394031,5163,"Morticians, Undertakers, and Funeral Directors",Undertakers and embalmers
+319096,5164,Veterinary Assistants and Laboratory Animal Caretakers,Pet groomers and animal care workers
+391021,5164,First-Line Supervisors of Personal Service Workers,Pet groomers and animal care workers
+392011,5164,Animal Trainers,Pet groomers and animal care workers
+392021,5164,Nonfarm Animal Caretakers,Pet groomers and animal care workers
+253021,5165,Self-Enrichment Education Teachers,Driving instructors
+359031,5169,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",Personal services workers not elsewhere classified
+391021,5169,First-Line Supervisors of Personal Service Workers,Personal services workers not elsewhere classified
+399032,5169,Recreation Workers,Personal services workers not elsewhere classified
+399041,5169,Residential Advisors,Personal services workers not elsewhere classified
+399099,5169,"Personal Care and Service Workers, All Other",Personal services workers not elsewhere classified
+419091,5211,"Door-To-Door Sales Workers, News and Street Vendors, and Related Workers",Stall and market salespersons
+353041,5212,"Food Servers, Nonrestaurant",Street food salespersons
+419091,5212,"Door-To-Door Sales Workers, News and Street Vendors, and Related Workers",Street food salespersons
+111021,5221,General and Operations Managers,Shop keepers
+411011,5222,First-Line Supervisors of Retail Sales Workers,Shop supervisors
+412022,5223,Parts Salespersons,Shop sales assistants
+412031,5223,Retail Salespersons,Shop sales assistants
+412011,5230,Cashiers,Cashiers and ticket clerks
+412012,5230,Gaming Change Persons and Booth Cashiers,Cashiers and ticket clerks
+419012,5241,Models,Fashion and other models
+419011,5242,Demonstrators and Product Promoters,Sales demonstrators
+419091,5243,"Door-To-Door Sales Workers, News and Street Vendors, and Related Workers",Door to door salespersons
+419041,5244,Telemarketers,Contact centre salespersons
+531031,5245,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Service station attendants
+536031,5245,Automotive and Watercraft Service Attendants,Service station attendants
+353021,5246,"Combined Food Preparation and Serving Workers, Including Fast Food",Food service counter attendants
+353022,5246,"Counter Attendants, Cafeteria, Food Concession, and Coffee Shop",Food service counter attendants
+359011,5246,Dining Room and Cafeteria Attendants and Bartender Helpers,Food service counter attendants
+412021,5249,Counter and Rental Clerks,Sales workers not elsewhere classified
+419099,5249,"Sales and Related Workers, All Other",Sales workers not elsewhere classified
+391021,5311,First-Line Supervisors of Personal Service Workers,Child care workers
+399011,5311,Childcare Workers,Child care workers
+259041,5312,Teacher Assistants,Teachersâ aides
+311013,5321,Psychiatric Aides,Health care assistants
+311014,5321,Nursing Assistants,Health care assistants
+311011,5322,Home Health Aides,Home-based personal care workers
+391021,5322,First-Line Supervisors of Personal Service Workers,Home-based personal care workers
+399021,5322,Personal Care Aides,Home-based personal care workers
+311015,5329,Orderlies,Personal care workers in health services not elsewhere classified
+312012,5329,Occupational Therapy Aides,Personal care workers in health services not elsewhere classified
+312022,5329,Physical Therapist Aides,Personal care workers in health services not elsewhere classified
+319091,5329,Dental Assistants,Personal care workers in health services not elsewhere classified
+319093,5329,Medical Equipment Preparers,Personal care workers in health services not elsewhere classified
+319095,5329,Pharmacy Aides,Personal care workers in health services not elsewhere classified
+319097,5329,Phlebotomists,Personal care workers in health services not elsewhere classified
+319099,5329,"Healthcare Support Workers, All Other",Personal care workers in health services not elsewhere classified
+331021,5411,First-Line Supervisors of Fire Fighting and Prevention Workers,Fire-fighters
+332011,5411,Firefighters,Fire-fighters
+331012,5412,First-Line Supervisors of Police and Detectives,Police officers
+333051,5412,Police and Sheriff's Patrol Officers,Police officers
+333052,5412,Transit and Railroad Police,Police officers
+331011,5413,First-Line Supervisors of Correctional Officers,Prison guards
+333012,5413,Correctional Officers and Jailers,Prison guards
+331099,5414,"First-Line Supervisors of Protective Service Workers, All Other",Security guards
+339031,5414,Gaming Surveillance Officers and Gaming Investigators,Security guards
+339032,5414,Security Guards,Security guards
+339093,5414,Transportation Security Screeners,Security guards
+331099,5419,"First-Line Supervisors of Protective Service Workers, All Other",Protective services workers not elsewhere classified
+333031,5419,Fish and Game Wardens,Protective services workers not elsewhere classified
+333041,5419,Parking Enforcement Workers,Protective services workers not elsewhere classified
+339011,5419,Animal Control Workers,Protective services workers not elsewhere classified
+339091,5419,Crossing Guards,Protective services workers not elsewhere classified
+339092,5419,"Lifeguards, Ski Patrol, and Other Recreational Protective Service Workers",Protective services workers not elsewhere classified
+339099,5419,"Protective Service Workers, All Other",Protective services workers not elsewhere classified
+435031,5419,"Police, Fire, and Ambulance Dispatchers",Protective services workers not elsewhere classified
+451011,6111,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",Field crop and vegetable growers
+452091,6111,Agricultural Equipment Operators,Field crop and vegetable growers
+451011,6112,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",Tree and shrub crop growers
+452091,6112,Agricultural Equipment Operators,Tree and shrub crop growers
+371012,6113,"First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers","Gardeners, horticultural and nursery growers"
+373013,6113,Tree Trimmers and Pruners,"Gardeners, horticultural and nursery growers"
+452091,6113,Agricultural Equipment Operators,"Gardeners, horticultural and nursery growers"
+451011,6114,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",Mixed crop growers
+452091,6114,Agricultural Equipment Operators,Mixed crop growers
+451011,6121,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",Livestock and dairy producers
+452021,6121,Animal Breeders,Livestock and dairy producers
+451011,6122,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",Poultry producers
+452021,6122,Animal Breeders,Poultry producers
+451011,6123,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",Apiarists and sericulturists
+452021,6123,Animal Breeders,Apiarists and sericulturists
+451011,6129,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",Animal producers not elsewhere classified
+452021,6129,Animal Breeders,Animal producers not elsewhere classified
+451011,6130,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",Mixed crop and animal producers
+452021,6130,Animal Breeders,Mixed crop and animal producers
+452091,6130,Agricultural Equipment Operators,Mixed crop and animal producers
+451011,6210,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",Forestry and related workers
+454011,6210,Forest and Conservation Workers,Forestry and related workers
+454021,6210,Fallers,Forestry and related workers
+454022,6210,Logging Equipment Operators,Forestry and related workers
+454023,6210,Log Graders and Scalers,Forestry and related workers
+454029,6210,"Logging Workers, All Other",Forestry and related workers
+451011,6221,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",Aquaculture workers
+452021,6221,Animal Breeders,Aquaculture workers
+451011,6222,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",Inland and coastal waters fishery workers
+453011,6222,Fishers and Related Fishing Workers,Inland and coastal waters fishery workers
+451011,6223,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",Deep-sea fishery workers
+453011,6223,Fishers and Related Fishing Workers,Deep-sea fishery workers
+451011,6224,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",Hunters and trappers
+453021,6224,Hunters and Trappers,Hunters and trappers
+452092,6310,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",Subsistence crop farmers
+452093,6320,"Farmworkers, Farm, Ranch, and Aquacultural Animals",Subsistence livestock farmers
+452092,6330,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",Subsistence mixed crop and livestock farmers
+452093,6330,"Farmworkers, Farm, Ranch, and Aquacultural Animals",Subsistence mixed crop and livestock farmers
+453011,6340,Fishers and Related Fishing Workers,"Subsistence fishers, hunters, trappers and gatherers"
+453021,6340,Hunters and Trappers,"Subsistence fishers, hunters, trappers and gatherers"
+119021,7111,Construction Managers,House builders
+472021,7112,Brickmasons and Blockmasons,Bricklayers and related workers
+499045,7112,"Refractory Materials Repairers, Except Brickmasons",Bricklayers and related workers
+472022,7113,Stonemasons,"Stonemasons, stone cutters, splitters and carvers"
+474091,7113,Segmental Pavers,"Stonemasons, stone cutters, splitters and carvers"
+472051,7114,Cement Masons and Concrete Finishers,"Concrete placers, concrete finishers and related workers"
+472053,7114,Terrazzo Workers and Finishers,"Concrete placers, concrete finishers and related workers"
+474091,7114,Segmental Pavers,"Concrete placers, concrete finishers and related workers"
+472031,7115,Carpenters,Carpenters and joiners
+472231,7119,Solar Photovoltaic Installers,Building frame and related trades workers not elsewhere classified
+474031,7119,Fence Erectors,Building frame and related trades workers not elsewhere classified
+474041,7119,Hazardous Materials Removal Workers,Building frame and related trades workers not elsewhere classified
+474099,7119,"Construction and Related Workers, All Other",Building frame and related trades workers not elsewhere classified
+499095,7119,Manufactured Building and Mobile Home Installers,Building frame and related trades workers not elsewhere classified
+472181,7121,Roofers,Roofers
+472041,7122,Carpet Installers,Floor layers and tile setters
+472042,7122,"Floor Layers, Except Carpet, Wood, and Hard Tiles",Floor layers and tile setters
+472043,7122,Floor Sanders and Finishers,Floor layers and tile setters
+472044,7122,Tile and Marble Setters,Floor layers and tile setters
+472081,7123,Drywall and Ceiling Tile Installers,Plasterers
+472082,7123,Tapers,Plasterers
+472161,7123,Plasterers and Stucco Masons,Plasterers
+472131,7124,"Insulation Workers, Floor, Ceiling, and Wall",Insulation workers
+472132,7124,"Insulation Workers, Mechanical",Insulation workers
+472121,7125,Glaziers,Glaziers
+472151,7126,Pipelayers,Plumbers and pipe fitters
+472152,7126,"Plumbers, Pipefitters, and Steamfitters",Plumbers and pipe fitters
+491011,7127,"First-Line Supervisors of Mechanics, Installers, and Repairers",Air conditioning and refrigeration mechanics
+499021,7127,"Heating, Air Conditioning, and Refrigeration Mechanics and Installers",Air conditioning and refrigeration mechanics
+472141,7131,"Painters, Construction and Maintenance",Painters and related workers
+472142,7131,Paperhangers,Painters and related workers
+519121,7132,"Coating, Painting, and Spraying Machine Setters, Operators, and Tenders",Spray painters and varnishers
+519122,7132,"Painters, Transportation Equipment",Spray painters and varnishers
+372019,7133,"Building Cleaning Workers, All Other",Building structure cleaners
+514071,7211,Foundry Mold and Coremakers,Metal moulders and coremakers
+514072,7211,"Molding, Coremaking, and Casting Machine Setters, Operators, and Tenders, Metal and Plastic",Metal moulders and coremakers
+514121,7212,"Welders, Cutters, Solderers, and Brazers",Welders and flamecutters
+514122,7212,"Welding, Soldering, and Brazing Machine Setters, Operators, and Tenders",Welders and flamecutters
+472011,7213,Boilermakers,Sheet-metal workers
+472211,7213,Sheet Metal Workers,Sheet-metal workers
+514192,7213,"Layout Workers, Metal and Plastic",Sheet-metal workers
+472171,7214,Reinforcing Iron and Rebar Workers,Structural-metal preparers and erectors
+472221,7214,Structural Iron and Steel Workers,Structural-metal preparers and erectors
+512041,7214,Structural Metal Fabricators and Fitters,Structural-metal preparers and erectors
+499096,7215,Riggers,Riggers and cable splicers
+514022,7221,"Forging Machine Setters, Operators, and Tenders, Metal and Plastic","Blacksmiths, hammersmiths and forging press workers"
+514199,7221,"Metal Workers and Plastic Workers, All Other","Blacksmiths, hammersmiths and forging press workers"
+499094,7222,Locksmiths and Safe Repairers,Toolmakers and related workers
+514012,7222,"Computer Numerically Controlled Machine Tool Programmers, Metal and Plastic",Toolmakers and related workers
+514061,7222,"Model Makers, Metal and Plastic",Toolmakers and related workers
+514062,7222,"Patternmakers, Metal and Plastic",Toolmakers and related workers
+514111,7222,Tool and Die Makers,Toolmakers and related workers
+514192,7222,"Layout Workers, Metal and Plastic",Toolmakers and related workers
+514011,7223,"Computer-Controlled Machine Tool Operators, Metal and Plastic",Metal working machine tool setters and operators
+514021,7223,"Extruding and Drawing Machine Setters, Operators, and Tenders, Metal and Plastic",Metal working machine tool setters and operators
+514022,7223,"Forging Machine Setters, Operators, and Tenders, Metal and Plastic",Metal working machine tool setters and operators
+514023,7223,"Rolling Machine Setters, Operators, and Tenders, Metal and Plastic",Metal working machine tool setters and operators
+514031,7223,"Cutting, Punching, and Press Machine Setters, Operators, and Tenders, Metal and Plastic",Metal working machine tool setters and operators
+514032,7223,"Drilling and Boring Machine Tool Setters, Operators, and Tenders, Metal and Plastic",Metal working machine tool setters and operators
+514033,7223,"Grinding, Lapping, Polishing, and Buffing Machine Tool Setters, Operators, and Tenders, Metal and Plastic",Metal working machine tool setters and operators
+514034,7223,"Lathe and Turning Machine Tool Setters, Operators, and Tenders, Metal and Plastic",Metal working machine tool setters and operators
+514035,7223,"Milling and Planing Machine Setters, Operators, and Tenders, Metal and Plastic",Metal working machine tool setters and operators
+514041,7223,Machinists,Metal working machine tool setters and operators
+514081,7223,"Multiple Machine Tool Setters, Operators, and Tenders, Metal and Plastic",Metal working machine tool setters and operators
+514199,7223,"Metal Workers and Plastic Workers, All Other",Metal working machine tool setters and operators
+514194,7224,"Tool Grinders, Filers, and Sharpeners","Metal polishers, wheel grinders and tool sharpeners"
+519022,7224,"Grinding and Polishing Workers, Hand","Metal polishers, wheel grinders and tool sharpeners"
+491011,7231,"First-Line Supervisors of Mechanics, Installers, and Repairers",Motor vehicle mechanics and repairers
+493021,7231,Automotive Body and Related Repairers,Motor vehicle mechanics and repairers
+493022,7231,Automotive Glass Installers and Repairers,Motor vehicle mechanics and repairers
+493023,7231,Automotive Service Technicians and Mechanics,Motor vehicle mechanics and repairers
+493031,7231,Bus and Truck Mechanics and Diesel Engine Specialists,Motor vehicle mechanics and repairers
+493051,7231,Motorboat Mechanics and Service Technicians,Motor vehicle mechanics and repairers
+493052,7231,Motorcycle Mechanics,Motor vehicle mechanics and repairers
+493053,7231,Outdoor Power Equipment and Other Small Engine Mechanics,Motor vehicle mechanics and repairers
+493092,7231,Recreational Vehicle Service Technicians,Motor vehicle mechanics and repairers
+493093,7231,Tire Repairers and Changers,Motor vehicle mechanics and repairers
+491011,7232,"First-Line Supervisors of Mechanics, Installers, and Repairers",Aircraft engine mechanics and repairers
+493011,7232,Aircraft Mechanics and Service Technicians,Aircraft engine mechanics and repairers
+491011,7233,"First-Line Supervisors of Mechanics, Installers, and Repairers",Agricultural and industrial machinery mechanics and repairers
+493041,7233,Farm Equipment Mechanics and Service Technicians,Agricultural and industrial machinery mechanics and repairers
+493042,7233,"Mobile Heavy Equipment Mechanics, Except Engines",Agricultural and industrial machinery mechanics and repairers
+493043,7233,Rail Car Repairers,Agricultural and industrial machinery mechanics and repairers
+499041,7233,Industrial Machinery Mechanics,Agricultural and industrial machinery mechanics and repairers
+499043,7233,"Maintenance Workers, Machinery",Agricultural and industrial machinery mechanics and repairers
+499044,7233,Millwrights,Agricultural and industrial machinery mechanics and repairers
+499045,7233,"Refractory Materials Repairers, Except Brickmasons",Agricultural and industrial machinery mechanics and repairers
+499081,7233,Wind Turbine Service Technicians,Agricultural and industrial machinery mechanics and repairers
+491011,7234,"First-Line Supervisors of Mechanics, Installers, and Repairers",Bicycle and related repairers
+493091,7234,Bicycle Repairers,Bicycle and related repairers
+491011,7311,"First-Line Supervisors of Mechanics, Installers, and Repairers",Precision-instrument makers and repairers
+499061,7311,Camera and Photographic Equipment Repairers,Precision-instrument makers and repairers
+499062,7311,Medical Equipment Repairers,Precision-instrument makers and repairers
+499064,7311,Watch Repairers,Precision-instrument makers and repairers
+499069,7311,"Precision Instrument and Equipment Repairers, All Other",Precision-instrument makers and repairers
+491011,7312,"First-Line Supervisors of Mechanics, Installers, and Repairers",Musical instrument makers and tuners
+499063,7312,Musical Instrument Repairers and Tuners,Musical instrument makers and tuners
+519071,7313,Jewelers and Precious Stone and Metal Workers,Jewellery and precious-metal workers
+271012,7314,Craft Artists,Potters and related workers
+519195,7314,"Molders, Shapers, and Casters, Except Metal and Plastic",Potters and related workers
+519022,7315,"Grinding and Polishing Workers, Hand","Glass makers, cutters, grinders and finishers"
+519031,7315,"Cutters and Trimmers, Hand","Glass makers, cutters, grinders and finishers"
+519195,7315,"Molders, Shapers, and Casters, Except Metal and Plastic","Glass makers, cutters, grinders and finishers"
+519123,7316,"Painting, Coating, and Decorating Workers","Sign writers, decorative painters, engravers and etchers"
+519194,7316,Etchers and Engravers,"Sign writers, decorative painters, engravers and etchers"
+271012,7317,Craft Artists,"Handicraft workers in wood, basketry and related materials"
+517099,7317,"Woodworkers, All Other","Handicraft workers in wood, basketry and related materials"
+516041,7318,Shoe and Leather Workers and Repairers,"Handicraft workers in textile, leather and related materials"
+271012,7319,Craft Artists,Handicraft workers not elsewhere classified
+439031,7321,Desktop Publishers,Pre-press technicians
+515111,7321,Prepress Technicians and Workers,Pre-press technicians
+515112,7322,Printing Press Operators,Printers
+515113,7323,Print Binding and Finishing Workers,Print finishing and binding workers
+472111,7411,Electricians,Building and related electricians
+472231,7411,Solar Photovoltaic Installers,Building and related electricians
+474021,7412,Elevator Installers and Repairers,Electrical mechanics and fitters
+491011,7412,"First-Line Supervisors of Mechanics, Installers, and Repairers",Electrical mechanics and fitters
+492092,7412,"Electric Motor, Power Tool, and Related Repairers",Electrical mechanics and fitters
+492093,7412,"Electrical and Electronics Installers and Repairers, Transportation Equipment",Electrical mechanics and fitters
+492094,7412,"Electrical and Electronics Repairers, Commercial and Industrial Equipment",Electrical mechanics and fitters
+492095,7412,"Electrical and Electronics Repairers, Powerhouse, Substation, and Relay",Electrical mechanics and fitters
+492096,7412,"Electronic Equipment Installers and Repairers, Motor Vehicles",Electrical mechanics and fitters
+492098,7412,Security and Fire Alarm Systems Installers,Electrical mechanics and fitters
+493053,7412,Outdoor Power Equipment and Other Small Engine Mechanics,Electrical mechanics and fitters
+499011,7412,Mechanical Door Repairers,Electrical mechanics and fitters
+499012,7412,"Control and Valve Installers and Repairers, Except Mechanical Door",Electrical mechanics and fitters
+499031,7412,Home Appliance Repairers,Electrical mechanics and fitters
+499097,7412,Signal and Track Switch Repairers,Electrical mechanics and fitters
+491011,7413,"First-Line Supervisors of Mechanics, Installers, and Repairers",Electrical line installers and repairers
+499051,7413,Electrical Power-Line Installers and Repairers,Electrical line installers and repairers
+491011,7421,"First-Line Supervisors of Mechanics, Installers, and Repairers",Electronics mechanics and servicers
+492011,7421,"Computer, Automated Teller, and Office Machine Repairers",Electronics mechanics and servicers
+492091,7421,Avionics Technicians,Electronics mechanics and servicers
+492093,7421,"Electrical and Electronics Installers and Repairers, Transportation Equipment",Electronics mechanics and servicers
+492094,7421,"Electrical and Electronics Repairers, Commercial and Industrial Equipment",Electronics mechanics and servicers
+492095,7421,"Electrical and Electronics Repairers, Powerhouse, Substation, and Relay",Electronics mechanics and servicers
+492096,7421,"Electronic Equipment Installers and Repairers, Motor Vehicles",Electronics mechanics and servicers
+491011,7422,"First-Line Supervisors of Mechanics, Installers, and Repairers",Information and communications technology installers and servicers
+492011,7422,"Computer, Automated Teller, and Office Machine Repairers",Information and communications technology installers and servicers
+492021,7422,"Radio, Cellular, and Tower Equipment Installers and Repairers",Information and communications technology installers and servicers
+492022,7422,"Telecommunications Equipment Installers and Repairers, Except Line Installers",Information and communications technology installers and servicers
+492093,7422,"Electrical and Electronics Installers and Repairers, Transportation Equipment",Information and communications technology installers and servicers
+492097,7422,Electronic Home Entertainment Equipment Installers and Repairers,Information and communications technology installers and servicers
+499052,7422,Telecommunications Line Installers and Repairers,Information and communications technology installers and servicers
+513021,7511,Butchers and Meat Cutters,"Butchers, fishmongers and related food preparers"
+513022,7511,"Meat, Poultry, and Fish Cutters and Trimmers","Butchers, fishmongers and related food preparers"
+513023,7511,Slaughterers and Meat Packers,"Butchers, fishmongers and related food preparers"
+513091,7511,"Food and Tobacco Roasting, Baking, and Drying Machine Operators and Tenders","Butchers, fishmongers and related food preparers"
+513011,7512,Bakers,"Bakers, pastry-cooks and confectionery makers"
+513092,7513,Food Batchmakers,Dairy-products makers
+519012,7513,"Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders",Dairy-products makers
+513093,7514,Food Cooking Machine Operators and Tenders,"Fruit, vegetable and related preservers"
+513099,7514,"Food Processing Workers, All Other","Fruit, vegetable and related preservers"
+452011,7515,Agricultural Inspectors,Food and beverage tasters and graders
+452041,7515,"Graders and Sorters, Agricultural Products",Food and beverage tasters and graders
+452041,7516,"Graders and Sorters, Agricultural Products",Tobacco preparers and tobacco products makers
+519041,7516,"Extruding, Forming, Pressing, and Compacting Machine Setters, Operators, and Tenders",Tobacco preparers and tobacco products makers
+519195,7516,"Molders, Shapers, and Casters, Except Metal and Plastic",Tobacco preparers and tobacco products makers
+519051,7521,"Furnace, Kiln, Oven, Drier, and Kettle Operators and Tenders",Wood treaters
+519191,7521,Adhesive Bonding Machine Operators and Tenders,Wood treaters
+517011,7522,Cabinetmakers and Bench Carpenters,Cabinet-makers and related workers
+517021,7522,Furniture Finishers,Cabinet-makers and related workers
+517031,7522,"Model Makers, Wood",Cabinet-makers and related workers
+517032,7522,"Patternmakers, Wood",Cabinet-makers and related workers
+517042,7523,"Woodworking Machine Setters, Operators, and Tenders, Except Sawing",Woodworking-machine tool setters and operators
+516052,7531,"Tailors, Dressmakers, and Custom Sewers","Tailors, dressmakers, furriers and hatters"
+516062,7532,"Textile Cutting Machine Setters, Operators, and Tenders",Garment and related pattern-makers and cutters
+516092,7532,Fabric and Apparel Patternmakers,Garment and related pattern-makers and cutters
+519031,7532,"Cutters and Trimmers, Hand",Garment and related pattern-makers and cutters
+499093,7533,"Fabric Menders, Except Garment","Sewing, embroidery and related workers"
+516041,7533,Shoe and Leather Workers and Repairers,"Sewing, embroidery and related workers"
+516051,7533,"Sewers, Hand","Sewing, embroidery and related workers"
+516093,7534,Upholsterers,Upholsterers and related workers
+452041,7535,"Graders and Sorters, Agricultural Products","Pelt dressers, tanners and fellmongers"
+516099,7535,"Textile, Apparel, and Furnishings Workers, All Other","Pelt dressers, tanners and fellmongers"
+516041,7536,Shoe and Leather Workers and Repairers,Shoemakers and related workers
+499092,7541,Commercial Divers,Underwater divers
+475031,7542,"Explosives Workers, Ordnance Handling Experts, and Blasters",Shotfirers and blasters
+519061,7543,"Inspectors, Testers, Sorters, Samplers, and Weighers",Product graders and testers (excluding foods and beverages)
+371012,7544,"First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers",Fumigators and other pest and weed controllers
+372021,7544,Pest Control Workers,Fumigators and other pest and weed controllers
+373012,7544,"Pesticide Handlers, Sprayers, and Applicators, Vegetation",Fumigators and other pest and weed controllers
+271023,7549,Floral Designers,Craft and related workers not elsewhere classified
+519083,7549,Ophthalmic Laboratory Technicians,Craft and related workers not elsewhere classified
+475021,8111,"Earth Drillers, Except Oil and Gas",Miners and quarriers
+475041,8111,Continuous Mining Machine Operators,Miners and quarriers
+475042,8111,Mine Cutting and Channeling Machine Operators,Miners and quarriers
+475049,8111,"Mining Machine Operators, All Other",Miners and quarriers
+475051,8111,"Rock Splitters, Quarry",Miners and quarriers
+475061,8111,"Roof Bolters, Mining",Miners and quarriers
+537032,8111,Excavating and Loading Machine and Dragline Operators,Miners and quarriers
+537033,8111,"Loading Machine Operators, Underground Mining",Miners and quarriers
+519021,8112,"Crushing, Grinding, and Polishing Machine Setters, Operators, and Tenders",Mineral and stone processing plant operators
+519192,8112,"Cleaning, Washing, and Metal Pickling Equipment Operators and Tenders",Mineral and stone processing plant operators
+475011,8113,"Derrick Operators, Oil and Gas",Well drillers and borers and related workers
+475012,8113,"Rotary Drill Operators, Oil and Gas",Well drillers and borers and related workers
+475013,8113,"Service Unit Operators, Oil, Gas, and Mining",Well drillers and borers and related workers
+475021,8113,"Earth Drillers, Except Oil and Gas",Well drillers and borers and related workers
+475071,8113,"Roustabouts, Oil and Gas",Well drillers and borers and related workers
+537073,8113,Wellhead Pumpers,Well drillers and borers and related workers
+518099,8114,"Plant and System Operators, All Other","Cement, stone and other mineral products machine operators"
+519021,8114,"Crushing, Grinding, and Polishing Machine Setters, Operators, and Tenders","Cement, stone and other mineral products machine operators"
+519023,8114,"Mixing and Blending Machine Setters, Operators, and Tenders","Cement, stone and other mineral products machine operators"
+519032,8114,"Cutting and Slicing Machine Setters, Operators, and Tenders","Cement, stone and other mineral products machine operators"
+514021,8121,"Extruding and Drawing Machine Setters, Operators, and Tenders, Metal and Plastic",Metal processing plant operators
+514023,8121,"Rolling Machine Setters, Operators, and Tenders, Metal and Plastic",Metal processing plant operators
+514051,8121,Metal-Refining Furnace Operators and Tenders,Metal processing plant operators
+514052,8121,"Pourers and Casters, Metal",Metal processing plant operators
+514191,8121,"Heat Treating Equipment Setters, Operators, and Tenders, Metal and Plastic",Metal processing plant operators
+514193,8122,"Plating and Coating Machine Setters, Operators, and Tenders, Metal and Plastic","Metal finishing, plating and coating machine operators"
+519121,8122,"Coating, Painting, and Spraying Machine Setters, Operators, and Tenders","Metal finishing, plating and coating machine operators"
+519192,8122,"Cleaning, Washing, and Metal Pickling Equipment Operators and Tenders","Metal finishing, plating and coating machine operators"
+519011,8131,Chemical Equipment Operators and Tenders,Chemical products plant and machine operators
+519012,8131,"Separating, Filtering, Clarifying, Precipitating, and Still Machine Setters, Operators, and Tenders",Chemical products plant and machine operators
+519195,8131,"Molders, Shapers, and Casters, Except Metal and Plastic",Chemical products plant and machine operators
+519151,8132,Photographic Process Workers and Processing Machine Operators,Photographic products machine operators
+519021,8141,"Crushing, Grinding, and Polishing Machine Setters, Operators, and Tenders",Rubber products machine operators
+519041,8141,"Extruding, Forming, Pressing, and Compacting Machine Setters, Operators, and Tenders",Rubber products machine operators
+519051,8141,"Furnace, Kiln, Oven, Drier, and Kettle Operators and Tenders",Rubber products machine operators
+519195,8141,"Molders, Shapers, and Casters, Except Metal and Plastic",Rubber products machine operators
+519197,8141,Tire Builders,Rubber products machine operators
+512091,8142,Fiberglass Laminators and Fabricators,Plastic products machine operators
+514021,8142,"Extruding and Drawing Machine Setters, Operators, and Tenders, Metal and Plastic",Plastic products machine operators
+514022,8142,"Forging Machine Setters, Operators, and Tenders, Metal and Plastic",Plastic products machine operators
+514023,8142,"Rolling Machine Setters, Operators, and Tenders, Metal and Plastic",Plastic products machine operators
+514031,8142,"Cutting, Punching, and Press Machine Setters, Operators, and Tenders, Metal and Plastic",Plastic products machine operators
+514032,8142,"Drilling and Boring Machine Tool Setters, Operators, and Tenders, Metal and Plastic",Plastic products machine operators
+514033,8142,"Grinding, Lapping, Polishing, and Buffing Machine Tool Setters, Operators, and Tenders, Metal and Plastic",Plastic products machine operators
+514034,8142,"Lathe and Turning Machine Tool Setters, Operators, and Tenders, Metal and Plastic",Plastic products machine operators
+514035,8142,"Milling and Planing Machine Setters, Operators, and Tenders, Metal and Plastic",Plastic products machine operators
+514072,8142,"Molding, Coremaking, and Casting Machine Setters, Operators, and Tenders, Metal and Plastic",Plastic products machine operators
+514191,8142,"Heat Treating Equipment Setters, Operators, and Tenders, Metal and Plastic",Plastic products machine operators
+514193,8142,"Plating and Coating Machine Setters, Operators, and Tenders, Metal and Plastic",Plastic products machine operators
+514199,8142,"Metal Workers and Plastic Workers, All Other",Plastic products machine operators
+519191,8143,Adhesive Bonding Machine Operators and Tenders,Paper products machine operators
+519196,8143,"Paper Goods Machine Setters, Operators, and Tenders",Paper products machine operators
+516064,8151,"Textile Winding, Twisting, and Drawing Out Machine Setters, Operators, and Tenders","Fibre preparing, spinning and winding machine operators"
+516063,8152,"Textile Knitting and Weaving Machine Setters, Operators, and Tenders",Weaving and knitting machine operators
+516031,8153,Sewing Machine Operators,Sewing machine operators
+516061,8154,Textile Bleaching and Dyeing Machine Operators and Tenders,"Bleaching, dyeing and fabric cleaning machine operators"
+516099,8155,"Textile, Apparel, and Furnishings Workers, All Other",Fur and leather preparing machine operators
+516042,8156,Shoe Machine Operators and Tenders,Shoemaking and related machine operators
+516011,8157,Laundry and Dry-Cleaning Workers,Laundry machine operators
+516099,8159,"Textile, Apparel, and Furnishings Workers, All Other","Textile, fur and leather products machine operators not elsewhere classified"
+513091,8160,"Food and Tobacco Roasting, Baking, and Drying Machine Operators and Tenders",Food and related products machine operators
+513092,8160,Food Batchmakers,Food and related products machine operators
+513093,8160,Food Cooking Machine Operators and Tenders,Food and related products machine operators
+513099,8160,"Food Processing Workers, All Other",Food and related products machine operators
+519041,8160,"Extruding, Forming, Pressing, and Compacting Machine Setters, Operators, and Tenders",Food and related products machine operators
+519193,8160,Cooling and Freezing Equipment Operators and Tenders,Food and related products machine operators
+519192,8171,"Cleaning, Washing, and Metal Pickling Equipment Operators and Tenders",Pulp and papermaking plant operators
+519196,8171,"Paper Goods Machine Setters, Operators, and Tenders",Pulp and papermaking plant operators
+517041,8172,"Sawing Machine Setters, Operators, and Tenders, Wood",Wood processing plant operators
+516091,8181,"Extruding and Forming Machine Setters, Operators, and Tenders, Synthetic and Glass Fibers",Glass and ceramics plant operators
+519021,8181,"Crushing, Grinding, and Polishing Machine Setters, Operators, and Tenders",Glass and ceramics plant operators
+519023,8181,"Mixing and Blending Machine Setters, Operators, and Tenders",Glass and ceramics plant operators
+519041,8181,"Extruding, Forming, Pressing, and Compacting Machine Setters, Operators, and Tenders",Glass and ceramics plant operators
+519051,8181,"Furnace, Kiln, Oven, Drier, and Kettle Operators and Tenders",Glass and ceramics plant operators
+519195,8181,"Molders, Shapers, and Casters, Except Metal and Plastic",Glass and ceramics plant operators
+518021,8182,Stationary Engineers and Boiler Operators,Steam engine and boiler operators
+519111,8183,Packaging and Filling Machine Operators and Tenders,"Packing, bottling and labelling machine operators"
+519141,8189,Semiconductor Processors,Stationary plant and machine operators not elsewhere classified
+519191,8189,Adhesive Bonding Machine Operators and Tenders,Stationary plant and machine operators not elsewhere classified
+519193,8189,Cooling and Freezing Equipment Operators and Tenders,Stationary plant and machine operators not elsewhere classified
+537011,8189,Conveyor Operators and Tenders,Stationary plant and machine operators not elsewhere classified
+512011,8211,"Aircraft Structure, Surfaces, Rigging, and Systems Assemblers",Mechanical machinery assemblers
+512031,8211,Engine and Other Machine Assemblers,Mechanical machinery assemblers
+512021,8212,"Coil Winders, Tapers, and Finishers",Electrical and electronic equipment assemblers
+512022,8212,Electrical and Electronic Equipment Assemblers,Electrical and electronic equipment assemblers
+512023,8212,Electromechanical Equipment Assemblers,Electrical and electronic equipment assemblers
+512093,8212,Timing Device Assemblers and Adjusters,Electrical and electronic equipment assemblers
+519194,8212,Etchers and Engravers,Electrical and electronic equipment assemblers
+512092,8219,Team Assemblers,Assemblers not elsewhere classified
+512099,8219,"Assemblers and Fabricators, All Other",Assemblers not elsewhere classified
+531031,8311,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Locomotive engine drivers
+534011,8311,Locomotive Engineers,Locomotive engine drivers
+534012,8311,Locomotive Firers,Locomotive engine drivers
+534013,8311,"Rail Yard Engineers, Dinkey Operators, and Hostlers",Locomotive engine drivers
+534041,8311,Subway and Streetcar Operators,Locomotive engine drivers
+537111,8311,Mine Shuttle Car Operators,Locomotive engine drivers
+531031,8312,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,"Railway brake, signal and switch operators"
+534021,8312,"Railroad Brake, Signal, and Switch Operators","Railway brake, signal and switch operators"
+534031,8312,Railroad Conductors and Yardmasters,"Railway brake, signal and switch operators"
+534099,8312,"Rail Transportation Workers, All Other","Railway brake, signal and switch operators"
+435021,8321,Couriers and Messengers,Motorcycle drivers
+531031,8321,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Motorcycle drivers
+533099,8321,"Motor Vehicle Operators, All Other",Motorcycle drivers
+531031,8322,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,"Car, taxi and van drivers"
+533011,8322,"Ambulance Drivers and Attendants, Except Emergency Medical Technicians","Car, taxi and van drivers"
+533031,8322,Driver/Sales Workers,"Car, taxi and van drivers"
+533033,8322,Light Truck or Delivery Services Drivers,"Car, taxi and van drivers"
+533041,8322,Taxi Drivers and Chauffeurs,"Car, taxi and van drivers"
+531031,8331,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Bus and tram drivers
+533021,8331,"Bus Drivers, Transit and Intercity",Bus and tram drivers
+533022,8331,"Bus Drivers, School or Special Client",Bus and tram drivers
+534041,8331,Subway and Streetcar Operators,Bus and tram drivers
+531031,8332,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Heavy truck and lorry drivers
+533032,8332,Heavy and Tractor-Trailer Truck Drivers,Heavy truck and lorry drivers
+452091,8341,Agricultural Equipment Operators,Mobile farm and forestry plant operators
+454022,8341,Logging Equipment Operators,Mobile farm and forestry plant operators
+472071,8342,"Paving, Surfacing, and Tamping Equipment Operators",Earthmoving and related plant operators
+472072,8342,Pile-Driver Operators,Earthmoving and related plant operators
+472073,8342,Operating Engineers and Other Construction Equipment Operators,Earthmoving and related plant operators
+537031,8342,Dredge Operators,Earthmoving and related plant operators
+537032,8342,Excavating and Loading Machine and Dragline Operators,Earthmoving and related plant operators
+393091,8343,Amusement and Recreation Attendants,"Crane, hoist and related plant operators"
+531031,8343,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,"Crane, hoist and related plant operators"
+536011,8343,Bridge and Lock Tenders,"Crane, hoist and related plant operators"
+537021,8343,Crane and Tower Operators,"Crane, hoist and related plant operators"
+537041,8343,Hoist and Winch Operators,"Crane, hoist and related plant operators"
+531031,8344,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Lifting truck operators
+537051,8344,Industrial Truck and Tractor Operators,Lifting truck operators
+535011,8350,Sailors and Marine Oilers,Shipsâ deck crews and related workers
+535022,8350,Motorboat Operators,Shipsâ deck crews and related workers
+372012,9111,Maids and Housekeeping Cleaners,Domestic cleaners and helpers
+372011,9112,"Janitors and Cleaners, Except Maids and Housekeeping Cleaners","Cleaners and helpers in offices, hotels and other establishments"
+372012,9112,Maids and Housekeeping Cleaners,"Cleaners and helpers in offices, hotels and other establishments"
+537061,9112,Cleaners of Vehicles and Equipment,"Cleaners and helpers in offices, hotels and other establishments"
+516021,9121,"Pressers, Textile, Garment, and Related Materials",Hand launderers and pressers
+537061,9122,Cleaners of Vehicles and Equipment,Vehicle cleaners
+372011,9123,"Janitors and Cleaners, Except Maids and Housekeeping Cleaners",Window cleaners
+372019,9129,"Building Cleaning Workers, All Other",Other cleaning workers
+474071,9129,Septic Tank Servicers and Sewer Pipe Cleaners,Other cleaning workers
+452092,9211,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",Crop farm labourers
+452099,9211,"Agricultural Workers, All Other",Crop farm labourers
+452093,9212,"Farmworkers, Farm, Ranch, and Aquacultural Animals",Livestock farm labourers
+452099,9212,"Agricultural Workers, All Other",Livestock farm labourers
+452092,9213,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",Mixed crop and livestock farm labourers
+452093,9213,"Farmworkers, Farm, Ranch, and Aquacultural Animals",Mixed crop and livestock farm labourers
+452099,9213,"Agricultural Workers, All Other",Mixed crop and livestock farm labourers
+373011,9214,Landscaping and Groundskeeping Workers,Garden and horticultural labourers
+373019,9214,"Grounds Maintenance Workers, All Other",Garden and horticultural labourers
+452092,9214,"Farmworkers and Laborers, Crop, Nursery, and Greenhouse",Garden and horticultural labourers
+454011,9215,Forest and Conservation Workers,Forestry labourers
+454029,9215,"Logging Workers, All Other",Forestry labourers
+452093,9216,"Farmworkers, Farm, Ranch, and Aquacultural Animals",Fishery and aquaculture labourers
+453011,9216,Fishers and Related Fishing Workers,Fishery and aquaculture labourers
+475081,9311,Helpers--Extraction Workers,Mining and quarrying labourers
+475099,9311,"Extraction Workers, All Other",Mining and quarrying labourers
+473019,9312,"Helpers, Construction Trades, All Other",Civil engineering labourers
+474051,9312,Highway Maintenance Workers,Civil engineering labourers
+474061,9312,Rail-Track Laying and Maintenance Equipment Operators,Civil engineering labourers
+472061,9313,Construction Laborers,Building construction labourers
+473011,9313,"Helpers--Brickmasons, Blockmasons, Stonemasons, and Tile and Marble Setters",Building construction labourers
+473012,9313,Helpers--Carpenters,Building construction labourers
+473013,9313,Helpers--Electricians,Building construction labourers
+473014,9313,"Helpers--Painters, Paperhangers, Plasterers, and Stucco Masons",Building construction labourers
+473015,9313,"Helpers--Pipelayers, Plumbers, Pipefitters, and Steamfitters",Building construction labourers
+473016,9313,Helpers--Roofers,Building construction labourers
+473019,9313,"Helpers, Construction Trades, All Other",Building construction labourers
+537064,9321,"Packers and Packagers, Hand",Hand packers
+519198,9329,Helpers--Production Workers,Manufacturing labourers not elsewhere classified
+519199,9329,"Production Workers, All Other",Manufacturing labourers not elsewhere classified
+537062,9329,"Laborers and Freight, Stock, and Material Movers, Hand",Manufacturing labourers not elsewhere classified
+537063,9329,Machine Feeders and Offbearers,Manufacturing labourers not elsewhere classified
+435021,9331,Couriers and Messengers,Hand and pedal vehicle drivers
+536099,9331,"Transportation Workers, All Other",Hand and pedal vehicle drivers
+537199,9331,"Material Moving Workers, All Other",Hand and pedal vehicle drivers
+536099,9332,"Transportation Workers, All Other",Drivers of animal-drawn vehicles and machinery
+537199,9332,"Material Moving Workers, All Other",Drivers of animal-drawn vehicles and machinery
+531011,9333,Aircraft Cargo Handling Supervisors,Freight handlers
+531021,9333,"First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand",Freight handlers
+537062,9333,"Laborers and Freight, Stock, and Material Movers, Hand",Freight handlers
+537121,9333,"Tank Car, Truck, and Ship Loaders",Freight handlers
+435081,9334,Stock Clerks and Order Fillers,Shelf fillers
+352011,9411,"Cooks, Fast Food",Fast food preparers
+352015,9411,"Cooks, Short Order",Fast food preparers
+352021,9412,Food Preparation Workers,Kitchen helpers
+359011,9412,Dining Room and Cafeteria Attendants and Bartender Helpers,Kitchen helpers
+359021,9412,Dishwashers,Kitchen helpers
+359099,9412,"Food Preparation and Serving Related Workers, All Other",Kitchen helpers
+399099,9510,"Personal Care and Service Workers, All Other",Street and related service workers
+419091,9520,"Door-To-Door Sales Workers, News and Street Vendors, and Related Workers",Street vendors (excluding food)
+531031,9611,First-Line Supervisors of Transportation and Material-Moving Machine and Vehicle Operators,Garbage and recycling collectors
+537081,9611,Refuse and Recyclable Material Collectors,Garbage and recycling collectors
+537081,9612,Refuse and Recyclable Material Collectors,Refuse sorters
+373019,9613,"Grounds Maintenance Workers, All Other",Sweepers and related labourers
+396011,9621,Baggage Porters and Bellhops,"Messengers, package deliverers and luggage porters"
+435021,9621,Couriers and Messengers,"Messengers, package deliverers and luggage porters"
+373019,9622,"Grounds Maintenance Workers, All Other",Odd job persons
+499071,9622,"Maintenance and Repair Workers, General",Odd job persons
+499098,9622,"Helpers--Installation, Maintenance, and Repair Workers",Odd job persons
+499099,9622,"Installation, Maintenance, and Repair Workers, All Other",Odd job persons
+435041,9623,"Meter Readers, Utilities",Meter readers and vending-machine collectors
+499091,9623,"Coin, Vending, and Amusement Machine Servicers and Repairers",Meter readers and vending-machine collectors
+537062,9624,"Laborers and Freight, Stock, and Material Movers, Hand",Water and firewood collectors
+393021,9629,Motion Picture Projectionists,Elementary workers not elsewhere classified
+393031,9629,"Ushers, Lobby Attendants, and Ticket Takers",Elementary workers not elsewhere classified
+393091,9629,Amusement and Recreation Attendants,Elementary workers not elsewhere classified
+393093,9629,"Locker Room, Coatroom, and Dressing Room Attendants",Elementary workers not elsewhere classified
+536021,9629,Parking Lot Attendants,Elementary workers not elsewhere classified
