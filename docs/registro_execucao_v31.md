@@ -76,3 +76,11 @@ Emenda versionada no commit `4f242e2`, antes das análises, depois da sétima ro
 40. **Previsão fora da amostra.** Tendência linear até 2017 erra 2018 e 2019 por −0,07 a −0,18 (todas e 22 a 25). Modelo cíclico: 6 pontos, R² 0,24 (todas).
 41. **Camadas e agrupamentos.** Q5: 77% das admissões com correspondência exata, 16% por família. Cinco famílias somam 53% das admissões de Q1 e Q5; número efetivo de famílias: 13,6.
 42. **Desvio.** Nas análises feitas só para algumas faixas, a tabela do artigo usa valores-p brutos (não há família de oito testes).
+
+## Execução da emenda 3.6 (crédito e juros; 9/12/2026)
+
+Emenda versionada no commit `7d2f0ae`, antes de estimar. Script: `scripts/credito_v36.py`. Insumos gravados em `data/raw/credito/` (séries do SGS do Banco Central em dez/2021 e tabela 1846 do SIDRA).
+
+43. **Medida.** C de 0,035 (extrativas, imobiliárias) a 0,98 (eletricidade, gás e água). Estrato de alta dependência: transformação, eletricidade, construção, comércio e transporte.
+44. **Resultados.** Interação por desvio-padrão: +0,026 (EP 0,031) em todas as idades; +0,028 (0,034) em 22 a 25 anos. Estrato baixo: −18,9%; alto: −11,4%; diferença +0,089 (EP 0,063; p 0,16). Trajetória crescente de P1 a P4 nos dois estratos. Leitura da emenda: a medida não dá apoio ao canal de crédito.
+45. **Desvio.** A API do Banco Central recusa pedidos muito próximos; o script passou a fazer pausas e novas tentativas. Todas as séries tinham valor em dez/2021.
