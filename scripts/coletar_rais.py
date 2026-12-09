@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import unicodedata
 from pathlib import Path
 
@@ -23,37 +24,38 @@ import pyarrow.parquet as pq
 FTP = "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS"
 
 COLUNAS = {
-    "cbo2002": ["cboocupacao2002"],
+    "cbo2002": ["cboocupacao2002", "cbo2002ocupacao"],
     "idade": ["idade"],
-    "sexo": ["sexotrabalhador"],
+    "sexo": ["sexotrabalhador", "sexo"],
     "escolaridade": ["escolaridadeapos2005"],
     "raca_cor": ["racacor"],
-    "vinculo_ativo_3112": ["vinculoativo3112"],
+    "vinculo_ativo_3112": ["vinculoativo3112", "indvinculoativo3112"],
     "mes_admissao": ["mesadmissao"],
     "mes_desligamento": ["mesdesligamento"],
     "motivo_desligamento": ["motivodesligamento"],
     "tipo_vinculo": ["tipovinculo"],
-    "tipo_admissao": ["tipoadmissao"],
+    "tipo_admissao": ["tipoadmissao", "tipoadmissaotrabalhador"],
     "tempo_emprego": ["tempoemprego"],
     "horas_contratuais": ["qtdhoracontr"],
-    "remun_dezembro_nom": ["vlremundezembronom"],
-    "remun_media_nom": ["vlremunmedianom"],
+    "remun_dezembro_nom": ["vlremundezembronom", "vlremdezembronom"],
+    "remun_media_nom": ["vlremunmedianom", "vlremmedianom"],
     "salario_contratual": ["vlsalariocontratual"],
     "tamanho_estab": ["tamanhoestabelecimento"],
     "cnae_subclasse": ["cnae20subclasse"],
     "natureza_juridica": ["naturezajuridica"],
     "municipio": ["municipio"],
-    "mun_trab": ["muntrab"],
-    "ind_simples": ["indsimples"],
-    "ind_intermitente": ["indtrabintermitente"],
-    "ind_parcial": ["indtrabparcial"],
+    "mun_trab": ["muntrab", "municipiotrab"],
+    "ind_simples": ["indsimples", "indestabelecimentoparticipantesimples"],
+    "ind_intermitente": ["indtrabintermitente", "indtrabalhointermitente"],
+    "ind_parcial": ["indtrabparcial", "indtrabalhoparcial"],
 }
 NUMERICAS_FLOAT = {"tempo_emprego", "horas_contratuais", "remun_dezembro_nom", "remun_media_nom", "salario_contratual"}
 
 
 def norm(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]", "", s.lower())
+    s = re.sub(r"[^a-z0-9]", "", s.lower())
+    return re.sub(r"codigo$", "", s)
 
 
 def listar(ano):
@@ -70,14 +72,19 @@ def listar(ano):
 def converter(txt: Path, alvo: Path):
     escritor = None
     total = 0
+    with open(txt, encoding="latin-1") as f:
+        cab = f.readline()
+    sep = ";" if cab.count(";") > cab.count(",") else ","
     for enc in ("latin-1",):
-        leitor = pd.read_csv(txt, sep=";", dtype=str, encoding=enc, chunksize=2_000_000, low_memory=False)
+        leitor = pd.read_csv(txt, sep=sep, dtype=str, encoding=enc, chunksize=2_000_000, low_memory=False)
         for bloco in leitor:
             mapa = {norm(c): c for c in bloco.columns}
             out = {}
             if total == 0:
                 faltam = [n for n, poss in COLUNAS.items() if not any(x in mapa for x in poss)]
-                print(f"  {txt.name}: colunas sem correspondência {faltam}; cabeçalho {list(bloco.columns)[:8]}...", flush=True)
+                print(f"  {txt.name}: colunas sem correspondência {faltam}", flush=True)
+                if {"cbo2002", "vinculo_ativo_3112", "tipo_vinculo", "tamanho_estab"} & set(faltam):
+                    sys.exit(f"{txt.name}: colunas essenciais ausentes; cabeçalho {list(bloco.columns)}")
             for novo, poss in COLUNAS.items():
                 col = next((mapa[p] for p in poss if p in mapa), None)
                 out[novo] = bloco[col] if col else pd.Series([None] * len(bloco), index=bloco.index, dtype="string")
@@ -118,7 +125,14 @@ def main():
             if alvo.exists():
                 print(f"{nome}: já existe"); continue
             comp = tmp / nome
-            subprocess.run(["curl", "-sfL", "--retry", "5", "--retry-delay", "30", "-o", str(comp), f"{FTP}/{a.ano}/{nome}"], check=True)
+            for tent in range(6):
+                r = subprocess.run(["curl", "-sfL", "-C", "-", "--retry", "5", "--retry-delay", "30", "-o", str(comp), f"{FTP}/{a.ano}/{nome}"])
+                if r.returncode == 0:
+                    break
+                print(f"{nome}: curl saiu com {r.returncode}; nova tentativa {tent + 1}", flush=True)
+                time.sleep(60)
+            else:
+                sys.exit(f"{nome}: download falhou")
             subprocess.run(["7z", "x", "-y", f"-o{tmp}", str(comp)], check=True, stdout=subprocess.DEVNULL)
             comp.unlink()
             # a partir da RAIS 2023, os arquivos extraídos podem vir sem a extensão .txt ou dentro de subpastas
