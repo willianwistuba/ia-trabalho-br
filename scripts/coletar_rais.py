@@ -59,7 +59,12 @@ def norm(s):
 def listar(ano):
     r = subprocess.run(["curl", "-sf", "--retry", "5", "--list-only", f"{FTP}/{ano}/"], capture_output=True)
     r.stdout = r.stdout.decode("latin-1")
-    return sorted({n.strip() for n in r.stdout.splitlines() if re.match(r"RAIS_VINC_PUB.*\.(7z|zip)$", n.strip(), re.I)})
+    nomes = {n.strip() for n in r.stdout.splitlines()}
+    # a partir de 2018: arquivos por região (RAIS_VINC_PUB_*); até 2017: um arquivo por UF (AC2015.7z, SP2015.7z...)
+    regiao = {n for n in nomes if re.match(r"RAIS_VINC_PUB.*\.(7z|zip)$", n, re.I)}
+    uf = {n for n in nomes if re.match(rf"^[A-Z]{{2}}{ano}\.(7z|zip)$", n, re.I)}
+    print(f"listagem {ano}: {len(nomes)} nomes; {len(regiao)} por região; {len(uf)} por UF", flush=True)
+    return sorted(regiao or uf)
 
 
 def converter(txt: Path, alvo: Path):

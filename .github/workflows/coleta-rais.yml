@@ -26,9 +26,13 @@ jobs:
     outputs:
       anos: ${{ steps.p.outputs.anos }}
     steps:
+      - uses: actions/checkout@v4
       - id: p
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          arq=".github/disparos/rais.txt"
+          if [ "${{ github.event_name }}" = "push" ] && grep -q "^anos=" "$arq"; then
+            lista="$(grep "^anos=" "$arq" | tail -1 | cut -d= -f2)"
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
             lista="$(( $(date +%Y) - 2 )),$(( $(date +%Y) - 1 ))"
           else
             lista="${{ github.event.inputs.anos || '2019,2020,2021,2022,2023,2024,2025' }}"

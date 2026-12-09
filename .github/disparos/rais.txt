@@ -1,1 +1,2 @@
-disparo 2026-12-09T02:09:43Z correcao latin-1
+disparo 2026-12-09T04:53:22Z janela anterior (emenda 3.3)
+anos=2014,2015,2016,2017,2018
