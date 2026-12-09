@@ -1,0 +1,58 @@
+name: Sonda RAIS (teste rápido de um ano antigo)
+
+# Lista a pasta do ano no FTP, baixa só o menor arquivo e mostra cabeçalho e contagem de admissões.
+# Serve para conferir, em poucos minutos, se o formato antigo (um arquivo por UF) é lido pelo coletor.
+
+on:
+  push:
+    paths: [".github/disparos/sonda_rais.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full
+          pip install -q pandas pyarrow
+      - name: Sonda
+        run: |
+          ano=$(grep "^ano=" .github/disparos/sonda_rais.txt | tail -1 | cut -d= -f2)
+          {
+          echo "ano $ano"; date -u
+          curl -sf --retry 3 --list-only "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/$ano/" | tr -d '\r' > lista.txt || echo "falha na listagem"
+          echo "== listagem ($(wc -l < lista.txt) nomes)"; cat lista.txt
+          python - "$ano" <<'PY'
+          import sys; sys.path.insert(0, "scripts")
+          import coletar_rais as c
+          ano = int(sys.argv[1]); arq = c.listar(ano); print("arquivos selecionados:", arq)
+          PY
+          menor=$(grep -E "^(RR|AC|AP)$ano\.(7z|zip)$" lista.txt | head -1)
+          echo "== baixando $menor"
+          curl -sfL --retry 3 -o a.7z "ftp://ftp.mtps.gov.br/pdet/microdados/RAIS/$ano/$menor" && ls -l a.7z
+          7z x -y -oex a.7z > /dev/null && ls -l ex
+          f=$(ls ex | head -1); echo "== cabeçalho de $f"; head -1 "ex/$f" | iconv -f latin1 -t utf8
+          mkdir -p saida
+          python - "ex/$f" <<'PY'
+          import sys; sys.path.insert(0, "scripts")
+          from pathlib import Path
+          import coletar_rais as c, pandas as pd
+          n = c.converter(Path(sys.argv[1]), Path("saida/t.parquet"))
+          d = pd.read_parquet("saida/t.parquet")
+          print("vinculos:", n); print(d.head(3).T)
+          print("mes_admissao:", d.mes_admissao.value_counts().sort_index().to_dict())
+          print("tipo_vinculo:", d.tipo_vinculo.value_counts().head(8).to_dict())
+          print("cbo nulos:", int(d.cbo2002.isna().sum()), "idade nulos:", int(d.idade.isna().sum()))
+          PY
+          } 2>&1 | tee sonda_rais_$ano.txt
+      - if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          ano=$(grep "^ano=" .github/disparos/sonda_rais.txt | tail -1 | cut -d= -f2)
+          gh release upload dados-rais sonda_rais_$ano.txt --clobber -R "${{ github.repository }}"
