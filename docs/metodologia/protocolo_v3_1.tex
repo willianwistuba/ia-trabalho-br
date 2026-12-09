@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[brazilian]{babel}
+\usepackage{lmodern}\usepackage{microtype}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem}\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{xcolor}\definecolor{azul}{HTML}{1D3FD8}\definecolor{laranja}{HTML}{E8480C}
+\usepackage[colorlinks=true,urlcolor=azul,linkcolor=azul,citecolor=azul,
+  pdftitle={Protocolo de análise, versão 3.1},pdflang={pt-BR}]{hyperref}
+\usepackage{titlesec}\titleformat{\section}{\large\bfseries\color{azul}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\novo}{\textcolor{laranja}{\textbf{[v2]}}~}
+\newcommand{\nov}{\textcolor{azul}{\textbf{[v3]}}~}
+\newcommand{\eme}{\textcolor{laranja}{\textbf{[v3.1]}}~}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Protocolo de análise, versão 3.1}\\[4pt]
+{\large Exposição à IA generativa e dinâmica do emprego no Brasil}\\[6pt]
+{\small 8 de dezembro de 2026 \textperiodcentered{} protocolo congelado após exploração inicial e antes da rodada definitiva}
+\end{center}
+\noindent\rule{\linewidth}{0.4pt}
+
+\textbf{Situação deste documento.} Esta versão foi escrita depois de uma exploração inicial dos dados, na qual algumas estimativas já foram vistas (seção~\ref{sec:registro}), e antes da rodada definitiva. Ela incorpora três pareceres metodológicos externos; o terceiro aprovou o desenho com a emenda pontual registrada aqui. As marcas \novo indicam o que mudou da versão 1 para a 2; \nov, da 2 para a 3; e \eme, a emenda final. A rodada definitiva usará exatamente o que está aqui; qualquer desvio será registrado e justificado.
+
+\textbf{Versões congeladas.} \nov Antes da rodada, um manifesto (\texttt{docs/congelamento\_v3.json}) registra o commit do código, o SHA-256 de cada arquivo de entrada e de cada tabela de correspondência, as regras para células ausentes, os limiares de nota dos quintis com precisão integral e a regra de fronteira; o manifesto é versionado antes de qualquer estimativa. Código: repositório \texttt{willianwistuba/ia-trabalho-br}. Novo CAGED: microdados do PDET baixados em 08/12/2026 (competências jan/2020 a out/2026). RAIS: microdados públicos de vínculos, anos-base 2019 a 2021 já obtidos e demais em coleta. PNAD Contínua: arquivos trimestrais do IBGE com a reponderação divulgada em agosto de 2025 (2019T1 a 2024T4, sufixo \texttt{\_20250815}) e arquivos originais de 2025T1 a 2026T3. Índice da OIT: Working Paper 140, maio de 2025.
+
+\tableofcontents
+\vspace{4pt}\noindent\rule{\linewidth}{0.4pt}
+
+\section{Pergunta}
+
+\novo \textbf{Pergunta principal:} entre 2022 e 2026, as admissões celetistas em ocupações com maior exposição potencial à IA generativa evoluíram de forma diferente das admissões em ocupações menos expostas no Brasil? Essa diferença foi maior entre jovens e aparece também nas comparações dentro do mesmo setor?
+
+O que o desenho estima é uma \emph{divergência relativa} entre grupos de ocupações, e não, por si só, um efeito causal da IA. Um coeficiente negativo pode significar queda das admissões expostas ou apenas crescimento mais lento que o das pouco expostas. Por isso as trajetórias em nível são publicadas ao lado dos coeficientes (seção~\ref{sec:trajetorias}).
+
+Nenhum grupo é presumido como o mais afetado. Idade, sexo, escolaridade, região, setor, porte, aprendizagem e contrato intermitente são cortes da análise.
+
+\section{Fontes e papel de cada uma}
+
+\begin{table}[h]\small
+\begin{tabularx}{\linewidth}{@{}p{2.4cm}Lp{4.3cm}@{}}
+\toprule
+Base & Papel nesta versão & Observação \\
+\midrule
+Novo CAGED & \novo \textbf{Desfecho principal}: admissões. Desligamentos como análise secundária & Registro de toda movimentação celetista; jan/2020 a out/2026 \\
+RAIS & \novo Pesos dos quintis (2021) e \textbf{análise complementar} de estoque, com diagnóstico da quebra de série & Quebra de captação em 2022 e 2023 (transição para o eSocial) \\
+PNAD Contínua & Verificação fora do emprego formal (informais e conta própria) & Inferência com plano amostral \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Por que a RAIS deixou de ser desfecho principal}
+
+A RAIS de 2022 foi a primeira em que as empresas do grupo 3 do eSocial declararam por essa via. O MTE registrou 185.498 novos estabelecimentos declarantes e atribuiu 1.795.646 vínculos a esse aumento de cobertura, e não a crescimento real do emprego; 80\% das empresas que entraram tinham até 4 empregados. Para 2023, o ministério informou nova quebra e desaconselhou comparar o ano com os anteriores, com parte dos entes públicos ainda em transição. Como o aumento de cobertura se concentrou em empresas pequenas, ele provavelmente não atingiu todas as ocupações por igual. Um efeito fixo de ano retira a mudança comum, mas não uma mudança diferente entre os quintis. Por isso o estoque da RAIS passa a ser análise complementar, com diagnóstico explícito (seção~\ref{sec:rais}).
+
+\subsection{Tratamento do CAGED}
+
+Cada movimentação entra pela competência em que ocorreu: declarações no prazo (MOV) e fora do prazo (FOR) somam; declarações excluídas (EXC) subtraem. Admissão é saldo $+1$; desligamento, saldo $-1$.
+
+\novo \textbf{Maturação.} Os meses mais recentes tiveram menos tempo para receber declarações tardias e exclusões. \nov O teste aplica a \emph{mesma janela de revisão} a MOV, FOR e EXC: para cada competência, só contam as declarações entregues e as exclusões processadas até três meses depois dela (pela competência de declaração e pela de exclusão, presentes nos microdados). Como out/2026 ainda não tem três meses de maturação, esse teste compara nov/2025 a jul/2026 com nov/2021 a jul/2022, mesmo calendário. \eme Uma exclusão só reduz a contagem de uma versão histórica se a declaração original já estiver incluída nela: na versão com revisão de três meses, só contam as exclusões cuja declaração original também foi entregue dentro da janela. \eme \textbf{Checagem principal de maturação:} duas estimativas para os \emph{mesmos nove meses} (nov a jul nos dois anos), uma com revisão limitada a três meses e outra com toda a revisão disponível. A diferença entre elas mede a sensibilidade à maturação. A comparação de qualquer uma delas com o resultado principal de 12 meses mistura maturação e calendário, e é apresentada como tal. A versão só com MOV continua como sensibilidade adicional, sabendo que ela também retira exclusões posteriores de declarações feitas no prazo.
+
+\nov \textbf{Calendário.} O MTE registra uma etapa de implantação do eSocial em novembro de 2021, que fica dentro de P0. Sensibilidade: janelas de janeiro a outubro em todos os anos (P0 = jan a out/2022; P4 = jan a out/2026), o que também tira novembro e dezembro do primeiro período depois do lançamento.
+
+\novo \textbf{Conferências.} Além do saldo nacional (nov/2022: $+135.495$, igual ao divulgado pelo MTE), admissões e desligamentos são conferidos \emph{separadamente} contra as séries oficiais, por mês e por grande grupo ocupacional, porque erros nas duas séries podem se compensar no saldo.
+
+O próprio MTE registra que o CAGED passou por mudança semelhante de cobertura em 2020 e 2021. \eme O modelo principal deixa de fora 2020 e os dez primeiros meses de 2021, mas \emph{inclui} novembro e dezembro de 2021, que estão em P0. A sensibilidade de janelas de janeiro a outubro (abaixo) verifica essa escolha.
+
+\section{Exposição à IA}
+
+\begin{itemize}
+\item \textbf{Medida principal:} nota média do índice da OIT de 2025, por grupo de base da ISCO-08.
+\item \novo \textbf{Sensibilidade com os gradientes oficiais da OIT}, que combinam a nota média com a dispersão das notas entre as tarefas da ocupação.
+\item \textbf{Comparabilidade com Stanford:} Eloundou et al.\ ($\beta$, GPT-4), a medida principal daquele estudo.
+\item \textbf{Robustez:} uso observado no Anthropic Economic Index (release de 27/03/2025).
+\item \novo \textbf{Concordância entre medidas:} correlação ponderada pelo emprego e matriz de transição entre quintis, calculadas sobre a \emph{mesma amostra de ocupações}.
+\end{itemize}
+
+\section{Correspondência entre classificações}\label{sec:cruzamento}
+
+\subsection{Camadas, em ordem de precedência}
+
+Cada ocupação de 6 dígitos da CBO recebe a ISCO-08 pela primeira camada que a alcança. Uma camada posterior nunca substitui uma anterior.
+
+\begin{enumerate}
+\item \textbf{Tábua oficial do MTE} (CBO2002--CBO94--CIUO88) mais a ponte ISCO-88 $\rightarrow$ ISCO-08 de Ganzeboom e Treiman.
+\item \textbf{Escada de prefixos} para ocupações ausentes da tábua: família (4 dígitos), subgrupo (3) e subgrupo principal (2).
+\item \novo \textbf{Correção de destino sem nota:} cinco ocupações de embalagem cuja ponte termina no grupo ISCO-08 8189 (outros operadores de máquinas fixas), que não tem nota da OIT, vão para os grupos próprios 9321 (embaladores manuais) e 8183 (operadores de máquinas de embalar, envasar e rotular). São 244 mil vínculos celetistas.
+\item \novo \textbf{Correspondência complementar validada}, ocupação por ocupação, para 93 códigos criados depois da tábua de 2002 (lista completa no repositório, com confiança e justificativa de cada linha; resumo na Tabela~\ref{tab:comp}). Cada linha foi conferida contra o título oficial da ocupação na CBO e o título do grupo ISCO-08 na tabela da OIT.
+\item \textbf{Fora da análise principal:} a ISCO-08 mais frequente no subgrupo da CBO (3 dígitos), ponderada pelo emprego, entra só como sensibilidade. Forças armadas (famílias 01xx) ficam fora: a OIT não lhes dá nota.
+\end{enumerate}
+
+\textbf{Precedência, com um exemplo.} A família 5143 tem códigos já cobertos pela camada 1 (faxineiro, 514320 $\rightarrow$ 9112) e códigos que só a camada 4 alcança (auxiliar de manutenção predial, 514310 $\rightarrow$ 5153). O faxineiro mantém a correspondência oficial; a camada 4 só preenche o 514310. As contagens de vínculos da Tabela~\ref{tab:comp} incluem \emph{apenas} os códigos preenchidos pela camada 4.
+
+\subsection{Cobertura, com numerador e denominador}
+
+\begin{table}[h]\small\centering
+\caption{Vínculos celetistas ativos em 31/12/2021 (RAIS) por camada que atribuiu a ISCO-08}\label{tab:cob}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Camada & Vínculos & \% \\
+\midrule
+1. Tábua oficial, ocupação exata & 31.386.368 & 78,11 \\
+2. Escada: família & 4.798.547 & 11,94 \\
+2. Escada: subgrupo & 1.604.471 & 3,99 \\
+2. Escada: subgrupo principal & 116.252 & 0,29 \\
+3. Correção de destino sem nota & 243.674 & 0,61 \\
+4. Correspondência complementar & 1.831.908 & 4,56 \\
+\midrule
+\textbf{Com nota de exposição} & \textbf{39.981.220} & \textbf{99,50} \\
+Sem correspondência & 200.510 & 0,50 \\
+\quad dos quais alcançáveis pela moda do subgrupo (sensibilidade) & 135.600 & 0,34 \\
+\midrule
+\textbf{Universo celetista de 2021} & \textbf{40.181.730} & 100,00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O universo é celetista (tipos de vínculo CLT, temporário, aprendiz e prazo determinado), o mesmo do CAGED. Estatutários (8,5 milhões em 2021) ficam fora dos pesos. As forças armadas quase não têm vínculos celetistas (1.851).
+
+\subsection{Correspondência complementar}
+
+\begin{longtable}{@{}p{1.25cm}p{5.3cm}p{0.9cm}p{5.0cm}p{0.9cm}@{}}
+\caption{Principais linhas da correspondência complementar (camada 4). Vínculos celetistas de 2021, em milhares. Confiança A = correspondência direta; M = a mais próxima disponível (alternativa indicada no arquivo).}\label{tab:comp}\\
+\toprule
+CBO & Ocupação & Vínc. & ISCO-08 & Conf. \\
+\midrule\endfirsthead
+\toprule CBO & Ocupação & Vínc. & ISCO-08 & Conf. \\ \midrule\endhead
+782410 & Motorista de ônibus urbano & 210 & 8331 Bus and tram drivers & A \\
+520110 & Supervisor de vendas comercial & 128 & 3322 Commercial sales repr. & M \\
+514310 & Auxiliar de manutenção predial & 104 & 5153 Building caretakers & M \\
+331205 & Professor de nível médio no ensino fundamental & 102 & 2341 Primary school teachers & A \\
+782405 & Motorista de ônibus rodoviário & 95 & 8331 Bus and tram drivers & A \\
+764005 & Trabalhador polivalente da confecção de calçados & 88 & 7536 Shoemakers & A \\
+331110 & Auxiliar de desenvolvimento infantil & 85 & 5311 Child care workers & A \\
+774105 & Montador de móveis e artefatos de madeira & 65 & 7522 Cabinet-makers & M \\
+331105 & Professor de nível médio na educação infantil & 64 & 2342 Early childhood educators & A \\
+253215 & Gerente de contas, pessoa física e jurídica & 64 & 2412 Financial advisers & M \\
+342125 & Tecnólogo em logística de transporte & 52 & 3331 Forwarding agents & M \\
+333105 & Instrutor de autoescola & 47 & 5165 Driving instructors & A \\
+813125 & Operador de produção (química e petroquímica) & 47 & 8131 Chemical plant operators & A \\
+420135 & Supervisor de telemarketing e atendimento & 43 & 3341 Office supervisors & M \\
+725505 & Montador de veículos (linha de montagem) & 42 & 8211 Machinery assemblers & A \\
+761005 & Operador polivalente da indústria têxtil & 34 & 8159 Textile machine op.\ n.e.c. & M \\
+333110 & Instrutor de cursos livres & 31 & 2359 Teaching prof.\ n.e.c. & M \\
+334105 & Inspetor de alunos de escola privada & 30 & 5312 Teachers' aides & A \\
+142705 & Gerente de projetos e serviços de manutenção & 27 & 1219 Business services managers & M \\
+334110 & Inspetor de alunos de escola pública & 24 & 5312 Teachers' aides & A \\
+\midrule
+\multicolumn{5}{@{}l}{\small Demais 73 linhas no arquivo do repositório. Total da camada: 1.831.908 vínculos celetistas.} \\
+\bottomrule
+\end{longtable}
+
+\subsection{Validação pelo efeito sobre os grupos}\label{sec:validacao}
+
+\novo Cobertura alta não basta: o que importa é se a regra de preenchimento põe as ocupações nos grupos certos. Teste:
+\begin{enumerate}
+\item Tomar as famílias da CBO que \emph{já} têm correspondência oficial.
+\item Esconder essa correspondência e reaplicar a regra da moda do subgrupo, como se fossem ocupações novas.
+\item Contar quantos vínculos mudariam de quintil, e em especial quantos entrariam ou sairiam dos quintis 1 e 5.
+\end{enumerate}
+O resultado informa quanto a regra erra quando a resposta é conhecida e justifica mantê-la só como sensibilidade.
+
+\subsection{Incerteza das escolhas que entram na análise principal}
+
+\nov O teste acima valida a regra da moda, que não entra na análise principal. Para as escolhas que entram, a estimação é repetida:
+\begin{enumerate}
+\item com a alternativa registrada no arquivo para \emph{cada} linha de confiança M (todas trocadas de uma vez e, para as dez maiores, uma de cada vez);
+\item sem os cinco códigos de embalagem reclassificados (camada 3).
+\end{enumerate}
+Para cada variante, publica-se quantos vínculos mudam de quintil.
+
+\nov \textbf{Caso que motivou o teste.} O supervisor de vendas comercial (520110, 128 mil vínculos celetistas) muda de quintil conforme a correspondência:
+
+\begin{table}[h]\small\centering
+\begin{tabularx}{\linewidth}{@{}p{5.2cm}Lcc@{}}
+\toprule
+ISCO-08 & Critério & Nota & Quintil \\
+\midrule
+3322 Commercial sales representatives & supervisor classificado com o supervisionado & 0,49 & 5 \\
+1221 Sales and marketing managers & tarefa de gestão de vendas & 0,41 & 4 \\
+5222 Shop supervisors & supervisão de vendas & 0,36 & 3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A ISCO-08 classifica supervisores junto com os trabalhadores que supervisionam, salvo onde existe grupo próprio de supervisão (como 5222, que é de lojas, e 3341, de escritório). Como não há grupo próprio para supervisão de representantes comerciais, a análise principal mantém 3322; 1221 e 5222 entram como sensibilidade, uma de cada vez.
+
+\section{Construção das variáveis}
+
+\subsection{Quintis de exposição}
+
+As ocupações são ordenadas pela nota da OIT e divididas em cinco grupos com cerca de 20\% dos vínculos celetistas cada. \novo Os pesos passam a ser de \textbf{31/12/2021}, antes da quebra da RAIS e antes do lançamento do ChatGPT; os de 2022 ficam como sensibilidade. \nov Ocupações com nota igual formam um \emph{bloco}: o ponto médio é calculado para a fatia de emprego do bloco inteiro, e todas as ocupações do bloco vão para o quintil em que cai esse ponto médio. \eme Regra de fronteira: com $m$ = ponto médio acumulado do bloco (entre 0 e 1), o quintil é $\min(\lfloor 5m \rfloor + 1,\ 5)$; um ponto médio exatamente em 0,2, 0,4, 0,6 ou 0,8 vai para o quintil de cima.
+
+\eme \textbf{Cortes nos cenários de sensibilidade.} Nos cenários de correspondência (alternativas das linhas M, sem a camada 3, moda do subgrupo), os \emph{limiares de nota} da análise principal ficam fixos: só se movem as ocupações cuja nota mudou. Nos cenários que mudam a medida ou os pesos (Eloundou, uso da Anthropic, gradientes da OIT, pesos de 2022), os quintis são recalculados. A PNAD usa os limiares da análise principal.
+
+\novo \textbf{Exemplo corrigido.} Com três ocupações, A (nota 0,1; 60\% do emprego), B (0,4; 20\%) e C (0,7; 20\%), a fatia de A vai de 0 a 60\% e seu ponto médio é 30\%. A fica \emph{inteira} no quintil 2, B no 4 e C no 5. Por isso as participações efetivas se afastam de 20\% quando há ocupações grandes.
+
+\begin{table}[h]\small\centering
+\caption{Participações efetivas dos quintis (vínculos celetistas de 2021)}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& Q1 & Q2 & Q3 & Q4 & Q5 \\
+\midrule
+Participação no emprego (\%) & 19,4 & 20,9 & 19,7 & 20,1 & 19,9 \\
+Número de ocupações & 447 & 606 & 872 & 299 & 223 \\
+Faixa da nota da OIT & 0,09--0,17 & 0,17--0,22 & 0,23--0,36 & 0,37--0,45 & 0,46--0,70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Maiores ocupações do Q1: faxineiro, alimentador de linha de produção, servente de obras, trabalhador de limpeza de áreas públicas, pedreiro. Do Q5: auxiliar de escritório, assistente administrativo, recepcionista, operador de telemarketing, supervisor administrativo.
+
+\subsection{Faixas etárias}
+
+14--17, 18--21, 22--25, 26--30, 31--34, 35--40, 41--49 e 50 ou mais.
+
+\subsection{Períodos}\label{sec:periodos}
+
+\begin{table}[h]\small\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Período & CAGED & PNAD \\
+\midrule
+P0 (\textbf{base}) & nov/2021 a out/2022 & 2021T4 a 2022T3 \\
+P1 & nov/2022 a out/2023 & 2022T4 a 2023T3 \\
+P2 & nov/2023 a out/2024 & 2023T4 a 2024T3 \\
+P3 & nov/2024 a out/2025 & 2024T4 a 2025T3 \\
+P4 (\textbf{teste principal}) & nov/2025 a out/2026 & 2025T4 a 2026T3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\novo O período nov/2020 a out/2021 sai do modelo anual. Ele incluía novembro e dezembro de 2020 (o que contradizia a regra de deixar 2020 de fora) e coincide com a transição de cobertura do CAGED. O diagnóstico de tendências anteriores passa a ser feito no modelo trimestral (seção~\ref{sec:pre}).
+
+Os blocos de 12 meses eliminam a sazonalidade. Novembro de 2022 fica em P1: o ChatGPT foi lançado em 30/11/2022, então esse mês é de transição e não contamina a base.
+
+\section{Modelo principal}
+
+Para cada faixa etária, Poisson com efeitos fixos (PPML):
+\begin{equation}
+\mathbb{E}[y_{o,t}] = \exp\Big(\alpha_o + \gamma_t + \sum_{q=2}^{5}\ \sum_{t=\mathrm{P1}}^{\mathrm{P4}} \beta_{q,t}\cdot \mathbb{1}\{\text{quintil}(o)=q\}\cdot \mathbb{1}\{t\}\Big)
+\end{equation}
+$y_{o,t}$: admissões da ocupação $o$ no período $t$. $\alpha_o$: efeito fixo de ocupação. $\gamma_t$: efeito fixo de período. $\beta_{5,\mathrm{P4}}$: diferença logarítmica entre a variação do Q5 e a do Q1, de P0 a P4. Exemplo de leitura: $\beta = -0{,}10$ equivale a uma variação $e^{-0{,}10} - 1 = -9{,}5\%$ menor no Q5 que no Q1.
+
+\nov \textbf{O que o coeficiente nacional mede.} Com efeitos fixos de ocupação e período e interações completas entre quintil e período, as condições de primeira ordem do PPML igualam os totais ajustados aos observados em cada combinação de quintil e período. Por isso, na mesma amostra:
+\begin{equation}
+e^{\hat\beta_{5,\mathrm{P4}}} = \frac{\text{admissões Q5 em P4} \,/\, \text{admissões Q5 em P0}}{\text{admissões Q1 em P4} \,/\, \text{admissões Q1 em P0}}.
+\end{equation}
+\eme A identidade vale sob três condições: painel balanceado na amostra efetiva (zeros verdadeiros preenchidos), nenhum peso adicional e nenhum \emph{offset}. Ela é usada como \textbf{teste de replicação}: o código confere que $e^{\hat\beta_{5,\mathrm{P4}}}$ coincide com a razão dos totais na amostra retida, e as exclusões por separação são informadas. O ponto estimado é o mesmo contraste visível nos totais; o modelo acrescenta a inferência agrupada. Exemplo: se o Q5 crescer 8\% e o Q1 crescer 20\%, $e^{\hat\beta}-1 = 1{,}08/1{,}20 - 1 = -10\%$, embora as admissões tenham aumentado nos dois. No artigo, gráficos de nível e PPML nacional aparecem como duas formas de mostrar a mesma divergência. O que acrescenta informação é a comparação dentro do setor (seção~\ref{sec:setor}): quanto da divergência persiste entre ocupações sujeitas ao mesmo choque setorial.
+
+\textbf{Zeros e separação.} \novo Uma célula com zero admissões numa ocupação que existe é um zero verdadeiro e entra no modelo. Ocupações sem nenhuma admissão em todos os períodos na faixa saem (não informam nada). O texto informa quantas células, ocupações e famílias saíram, e quanto representam no emprego.
+
+\textbf{Erros-padrão:} agrupados por família da CBO (621 famílias com emprego). \novo Sensibilidade: agrupamento por grupo ISCO-08, porque famílias diferentes podem compartilhar a mesma nota e os mesmos choques.
+
+\section{Inferência e regras de decisão}
+
+\subsection{Teste principal}
+
+\novo \textbf{Desfecho, contraste e horizonte fixados:} admissões no CAGED; quintil 5 contra quintil 1; P4 contra P0; oito faixas etárias. Correção de Holm sobre esses oito testes.
+
+Para cada faixa, publicam-se o coeficiente, o intervalo de 95\% pontual, o valor-p bruto e o valor-p ajustado por Holm. \novo Como intervalos de confiança simultâneos para as oito faixas, publicam-se também os intervalos de Bonferroni ($1 - 0{,}05/8 = 99{,}375\%$), que são conservadores. \nov Eles podem incluir zero numa faixa em que o teste ajustado por Holm rejeita zero; nesse caso, vale a decisão de Holm, e o texto diz isso.
+
+A trajetória de P1 a P3 é descritiva. A média de P1 a P4 entra como sensibilidade fixada.
+
+\subsection{Divergência e equivalência}
+
+\begin{itemize}
+\item \textbf{Divergência:} afirmada na faixa em que o valor-p ajustado por Holm é menor que 0,05.
+\item \novo \textbf{Equivalência (ausência de divergência relevante):} margem fixada em $\pm 10\%$ na razão de admissões, ou seja, $\beta \in [\ln 0{,}9;\ \ln 1{,}1] = [-0{,}105;\ +0{,}095]$. \nov Em cada faixa, calcula-se o valor-p do teste de equivalência por dois testes unilaterais (o maior dos dois), e aplica-se Holm a esses oito valores-p. Afirma-se equivalência na faixa em que o valor-p ajustado é menor que 0,05. O intervalo de 90\% fica na tabela como medida de precisão individual.
+\item \nov As duas conclusões podem valer ao mesmo tempo: um coeficiente pode ser estatisticamente diferente de zero e pequeno o bastante para caber na margem. A redação prevê esse caso (``divergência detectável, mas menor que 10\%'').
+\item Fora desses casos, o resultado é \textbf{inconclusivo}, e o texto informa o intervalo.
+\end{itemize}
+
+\eme \textbf{A margem de 10\%.} É uma margem \emph{operacional} fixada antes da rodada. Sua escala em movimentações é publicada com os resultados, por faixa, sob a trajetória de referência: as admissões que o Q5 teria em P4 se acompanhasse o crescimento do Q1, $A^{\mathrm{ref}}_{5,a} = A_{5,a,\mathrm{P0}} \times A_{1,a,\mathrm{P4}}/A_{1,a,\mathrm{P0}}$; 10\% da margem equivalem a $0{,}1 \times A^{\mathrm{ref}}_{5,a}$ admissões por ano. \textbf{Sensibilidade:} margem de $\pm 5\%$. A redação da conclusão segue o critério: ``os dados descartam uma divergência relativa de 10\% ou mais nesta faixa, segundo o critério ajustado''. A comparação com o saldo nacional de empregos, que aparecia na versão 3, foi retirada: saldo desconta desligamentos e mede outra grandeza.
+
+\novo A regra da versão 1, que condicionava a conclusão ao sinal da pré-tendência, foi retirada. Ela estava errada: com P0 como base omitida, uma piora contínua do Q5 gera coeficiente positivo antes da base e negativo depois, e a regra não pegaria esse caso.
+
+\subsection{Tendências anteriores e sensibilidade}\label{sec:pre}
+
+\novo \textbf{Modelo trimestral de diagnóstico.} Trimestres de 2021T1 a 2026T3, com efeitos fixos de ocupação $\times$ trimestre do ano (sazonalidade própria de cada ocupação). Para que todos os coeficientes fiquem identificados, os \emph{quatro} trimestres da base (2021T4 a 2022T3) são omitidos juntos: cada trimestre é comparado com o mesmo trimestre do ano-base. Antes de rodar, verifica-se que nenhum coeficiente cai por colinearidade.
+
+\novo \textbf{Publicação:} todos os coeficientes trimestrais anteriores à base (2021T1 a 2021T3), com magnitude e intervalo. Na PNAD, os trimestres de 2019 entram como diagnóstico adicional.
+
+\novo \textbf{Sensibilidade à tendência diferencial.} \eme Os coeficientes trimestrais servem para \emph{mostrar} as tendências anteriores, mas não para medir a inclinação: os quatro zeros da base são normalizações (um por trimestre do ano), sem variância, e cada coeficiente anterior tem a sua própria referência sazonal (2021T1 compara com 2022T1; 2021T2, com 2022T2). Com uma tendência linear constante de $\delta$ por trimestre, esses coeficientes seriam todos iguais a $-4\delta$, e uma regressão sobre a data, com os zeros acrescentados, mediria outra coisa.
+
+\eme \textbf{Estimação de $\delta$.} Direto nas contagens trimestrais anteriores ao lançamento (2021T1 a 2022T3), só com ocupações de Q1 e Q5, por PPML com efeitos fixos de ocupação $\times$ trimestre do ano, efeitos de trimestre-calendário e a interação $\mathbb{1}\{\text{Q5}\} \times \tau$, em que $\tau$ é o tempo em trimestres; $\delta$ é o coeficiente dessa interação. Alternativa, como checagem: os três contrastes entre o mesmo trimestre de 2021 e de 2022, com a matriz de covariância conjunta, combinados por mínimos quadrados generalizados (cada um estima $-4\delta$).
+
+\eme \textbf{Uso.} $16\hat\delta$ é aplicado ao contraste anual como \emph{cenário de extrapolação} (o bloco P4 fica, em média, 16 trimestres depois do P0), e não como correção. O intervalo de $\hat\beta_{5,\mathrm{P4}} - 16\hat\delta$ propaga a covariância entre as duas estimativas, que usam dados em comum, por \emph{bootstrap} por família CBO (999 réplicas, reestimando as duas em cada réplica). A inclinação de ruptura $\hat\beta_{5,\mathrm{P4}}/16$ fica como medida descritiva de quanto a tendência teria de persistir para explicar toda a divergência. Limitações declaradas: a janela anterior tem só sete trimestres no CAGED e coincide com a transição de cobertura de 2021; na PNAD estende-se a 2019.
+
+\subsection{Poder}
+
+\novo \nov Com os erros-padrão da própria rodada definitiva, relata-se, como diagnóstico de precisão, o efeito mínimo detectável com 80\% de poder: $2{,}8 \times$ EP para um teste individual a 5\% (aproximação normal) e $3{,}58 \times$ EP no limiar mais exigente de Holm com oito testes ($z_{1-0{,}05/16} + z_{0{,}8}$). Esse diagnóstico substitui a estimativa genérica de ``uns 10\%'' da versão 1.
+
+\section{Análises centrais complementares}
+
+\subsection{Trajetórias em nível}\label{sec:trajetorias}
+
+\novo Para cada faixa, admissões de Q1 e Q5 em índice (P0 = 100) e em números absolutos, lado a lado com os coeficientes. Assim se vê se um coeficiente negativo é queda do Q5 ou crescimento mais lento que o do Q1.
+
+\subsection{Comparação dentro do setor}\label{sec:setor}
+
+\novo A unidade passa a ser \emph{ocupação $\times$ seção da CNAE $\times$ período}, em cada faixa, com efeitos fixos de ocupação $\times$ seção e de seção $\times$ período. A comparação entre quintis passa a ocorrer dentro do mesmo setor, no mesmo período. \nov \textbf{Suporte comum.} O mínimo de 1.000 admissões no ano-base, para Q1 e para Q5 na mesma seção, \emph{restringe a amostra}. Publicam-se lado a lado, na mesma amostra de suporte comum, o contraste nacional (sem efeitos de setor) e o setorial; e, à parte, o nacional na amostra completa. Assim o leitor separa a mudança produzida pelo controle setorial da produzida pela exclusão de setores. Publica-se também a parcela das admissões que fica fora do suporte.
+
+\subsection{Teste direto: a divergência é maior entre jovens?}
+
+\novo Um resultado significativo para 22--25 anos e impreciso para 35--40 anos não prova que os coeficientes diferem. \nov Especificação: somente ocupações de Q1 e Q5; somente os períodos P0 e P4; as faixas 31--34, 35--40 e 41--49 \emph{somadas nas contagens} numa categoria única de referência (31--49) antes de estimar. Unidade: ocupação $\times$ faixa $\times$ período, com efeitos fixos de ocupação $\times$ período, faixa $\times$ período e ocupação $\times$ faixa. Coeficiente de interesse, para cada faixa $a$ fora da referência: $\mathbb{1}\{\text{Q5}\} \times \mathbb{1}\{a\} \times \mathbb{1}\{\mathrm{P4}\}$. Leitura: a mudança diferencial, entre Q5 e Q1, da razão entre as admissões da faixa $a$ e as da faixa 31--49. Família de contrastes com Holm: 14--17, 18--21, 22--25, 26--30 e 50 ou mais (cinco testes). A mudança de participação em pontos percentuais aparece à parte, como descrição. A hipótese que resta é que outros choques específicos dos jovens tenham evoluído de modo parecido entre os grupos de exposição.
+
+\section{Análises secundárias}
+
+\begin{enumerate}
+\item \textbf{Desligamentos} (mesmo modelo), separando desligamento a pedido, sem justa causa e fim de contrato.
+\item \novo \textbf{Fluxos como taxa}, divididos pelo estoque celetista fixo de 31/12/2021 na mesma célula, para comparar a contribuição das duas margens. \nov Células com estoque zero em 2021 ficam fora das taxas, e o texto informa quantas admissões elas somam, por faixa (o caso mais provável entre os mais jovens e em ocupações que cresceram depois de 2021). Saldo por idade e variação de estoque podem divergir mesmo com processamento correto, porque o grupo perde pessoas por envelhecimento.
+\item \textbf{Cortes} por sexo, instrução, região, seção CNAE (as com mais de 50 mil admissões no ano-base), porte, aprendiz e intermitente; Holm dentro de cada dimensão.
+\item \textbf{Robustez:} medidas alternativas, gradientes da OIT, sem TI (famílias 2121 a 2124, 3171, 3172, 1425), só correspondência exata, com a moda do subgrupo, pesos de 2022, maturação (só MOV), agrupamento por ISCO-08.
+\end{enumerate}
+
+\subsection{Automação e complementação (exploratória)}
+
+\novo Tratada como evidência exploratória sobre \emph{modos de uso do Claude} em março de 2025, com interpretação retrospectiva: o modo de interação com o modelo, sozinho, informa pouco sobre substituição de postos. Entre as ocupações com uso acima da mediana (ponderada pelo emprego), formam-se dois grupos: terço superior da parcela de automação e terço superior da parcela de complementação. Empates na fronteira ficam no grupo superior; uma ocupação nos dois terços superiores fica no de automação. As duas parcelas não somam 100\%, porque há conversas classificadas como nenhuma das duas. O teste é a \emph{diferença direta} entre os dois grupos, que têm intensidade de uso comparável.
+
+\subsection{Salário real de admissão}
+
+\novo Modelo próprio. Cada salário de admissão é deflacionado pelo IPCA do mês da admissão; só então se calcula a mediana por ocupação, faixa e período. Ficam fora: salários não mensais, valores fora do intervalo de R\$ 100 a R\$ 200 mil, aprendizes, intermitentes e jornadas abaixo de 30 horas semanais. Modelo: mínimos quadrados com log da mediana, mesmos efeitos fixos e interações, ponderado pelas admissões do ano-base. Interpretação: a mediana descreve quem foi contratado e muda com a composição das contratações. Diferente de Stanford, não há como observar o salário de quem permaneceu na mesma empresa.
+
+\section{RAIS: análise complementar e diagnóstico da quebra}\label{sec:rais}
+
+\novo O estoque celetista em 31/12 entra só como complemento, com base em 2021 e horizonte até o último ano publicado (diferente do horizonte do CAGED, que vai até out/2026). Antes de qualquer estimativa, um diagnóstico: o salto de 2021 para 2022 é decomposto por quintil, faixa etária, porte, seção e regime (celetista ou estatutário), e comparado com o saldo do CAGED no mesmo ano. Se o salto artificial se concentrar em algum quintil, os resultados de estoque são apresentados apenas como descrição.
+
+\section{PNAD Contínua}
+
+\begin{itemize}
+\item \novo \textbf{Inferência com o plano amostral:} estratos e unidades primárias de amostragem (UPA), além do peso calibrado V1028, por linearização.
+\item \novo \textbf{Rotação:} a média de quatro trimestres estima o estoque médio do período. Os mesmos domicílios aparecem em trimestres seguidos, o que a inferência por UPA absorve. Não se acompanham pessoas: transições individuais exigiriam outro desenho.
+\item \novo \textbf{Denominador:} a ocupação só existe para quem está ocupado. A medida é \emph{ocupados em ocupações do quintil $q$ por 100 pessoas da faixa etária}, com denominador definido antes da condição de ocupação.
+\item \novo \textbf{Informalidade pela definição do IBGE:} empregado sem carteira, doméstico sem carteira, empregador e conta própria sem registro no CNPJ, e trabalhador familiar auxiliar. A contribuição previdenciária entra como indicador à parte, com rótulo próprio.
+\item \nov \textbf{Ligação com os quintis:} a ocupação COD é levada à ISCO-08 pela estrutura do IBGE e recebe a nota da OIT; os \emph{mesmos limiares} de nota que definem os quintis no universo celetista (Tabela de participações) classificam as pessoas da PNAD. Publica-se a parcela dos ocupados cuja COD alcança uma nota. Quintis próprios da PNAD entram só como sensibilidade.
+\item Objetivo: verificar se formal e informal se movem em direções compatíveis com realocação.
+\end{itemize}
+
+\section{Diferenças em relação ao estudo de Stanford}
+
+\begin{table}[h]\small
+\begin{tabularx}{\linewidth}{@{}p{3cm}LL@{}}
+\toprule
+Aspecto & Stanford (EUA) & Este estudo \\
+\midrule
+Dados & Folha de pagamento da ADP, com empresa e pessoa identificadas & Registros administrativos públicos, sem identificação; PNAD para os informais \\
+Comparação de quintis & Dentro da mesma empresa e período & Dentro do mesmo setor e período \\
+Desfecho principal & Emprego (estoque) por idade & Admissões por idade \\
+Salários & Inclusive de quem ficou na mesma empresa & Só salário de admissão \\
+Faixas & A partir de 22 anos & A partir de 14 anos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitações}
+
+\begin{itemize}
+\item Sem identificação de pessoa ou empresa nos microdados públicos.
+\item A exposição é potencial; as medidas não dizem quanto a IA foi adotada no Brasil.
+\item As medidas americanas passam por duas ou três tabelas de correspondência.
+\item Outros choques simultâneos e desiguais entre ocupações (juros, mudanças na aprendizagem e no ensino médio, trabalho por plataformas) podem confundir a comparação; os efeitos fixos de setor e o teste entre idades reduzem esse risco, sem eliminá-lo.
+\end{itemize}
+
+\section{Registro de alterações}\label{sec:registro}
+
+\textbf{Versão 0 (exploração, 08/12/2026).} Primeira especificação: trimestres de 2021T1 a 2026T3, efeitos fixos de ocupação, de trimestre e de ocupação $\times$ trimestre do ano, base 2022T4, quintis com pesos da RAIS 2020 (provisórios). Resultado exploratório: queda relativa de cerca de 11\% nas admissões do Q5 para 22--25 e 26--30 anos ($\hat\beta \approx -0{,}116$ e $-0{,}103$). Problema encontrado: com a base num único trimestre e os efeitos fixos de ocupação $\times$ trimestre do ano, parte dos coeficientes não estava identificada (os de 2026 caíram por colinearidade) e o padrão ``4º trimestre sempre mais baixo'' era artefato. Código e saídas desta versão permanecem no histórico do repositório.
+
+\textbf{Versão 1 (08/12/2026).} Períodos de 12 meses (nov a out), base P0, teste em P4, pré-tendência em nov/2020 a out/2021. Com essa especificação, e ainda com pesos provisórios, o efeito de $-11\%$ desaparece. Estimativas preliminares desta versão também foram vistas.
+
+\textbf{Versão 2 (08/12/2026).} Depois de parecer metodológico externo: desfecho principal passa a ser admissões do CAGED; RAIS vira análise complementar, por causa da quebra de 2022 e 2023; pesos de 2021 no universo celetista; correspondência complementar validada ocupação a ocupação e correção do destino 8189; nova regra de decisão com equivalência ($\pm 10\%$); modelo trimestral identificado para diagnóstico; comparação dentro do setor; teste direto entre idades; maturação; PNAD com plano amostral e informalidade do IBGE; título alterado para ``Exposição à IA generativa e dinâmica do emprego no Brasil''.
+
+\textbf{Versão 3 (este documento, 08/12/2026).} Depois do segundo parecer: explicitado que o coeficiente nacional reproduz a razão dos totais e que a comparação dentro do setor é a que acrescenta informação; suporte comum restringe a amostra e os contrastes nacional e setorial são publicados na mesma amostra; teste entre idades só com Q1 e Q5, P0 e P4, referência 31--49 somada antes de estimar e Holm sobre cinco contrastes; equivalência por TOST com Holm sobre os valores-p, admitindo conclusão conjunta de diferença e equivalência; margem justificada em número de admissões; efeito mínimo detectável com $2{,}8$ e $3{,}58 \times$ EP; maturação com a mesma janela para MOV, FOR e EXC; sensibilidade de calendário jan a out; tendência anterior convertida para o contraste anual ($16\,\delta$); sensibilidades das correspondências de confiança média (caso do 520110) e sem a camada 3; empates por bloco; PNAD com os mesmos limiares de nota; tratamento de células sem estoque nas taxas; manifesto de congelamento antes da rodada.
+
+\textbf{Versão 3.1, emenda (08/12/2026).} Depois do terceiro parecer, que aprovou o desenho: $\delta$ da tendência anterior estimado direto nas contagens trimestrais (Q1 e Q5, efeitos de ocupação $\times$ trimestre do ano e de trimestre-calendário), com checagem pelos três contrastes do mesmo trimestre; $16\hat\delta$ como cenário, com intervalo por \emph{bootstrap} por família; maturação avaliada nos mesmos nove meses com e sem limite de revisão, e regra para exclusões; margem de 10\% declarada operacional, com escala pela trajetória de referência do Q1 e sensibilidade de $\pm 5\%$; condições da identidade do PPML e seu uso como teste de replicação; regra de fronteira e tratamento dos cortes nos cenários; frase sobre o calendário de 2021 corrigida.
+
+\section*{Referências}
+\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=*]
+\item E. Brynjolfsson, B. Chandar e R. Chen. \emph{Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence}. Stanford Digital Economy Lab, versão de agosto de 2026.
+\item P. Gmyrek et al. \emph{Generative AI and Jobs: A Refined Global Index of Occupational Exposure}. ILO Working Paper 140. Genebra: OIT, 2025.
+\item T. Eloundou, S. Manning, P. Mishkin e D. Rock. GPTs are GPTs. \emph{Science} 384(6702), 2024.
+\item K. Handa et al. \emph{Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations}. Anthropic, 2025.
+\item H. B. G. Ganzeboom e D. J. Treiman. \emph{International Stratification and Mobility File: Conversion Tools}.
+\item Ministério do Trabalho e Emprego. RAIS 2022: aumento de cobertura e consequências para a série histórica (apresentação técnica) e Sumário Executivo da RAIS 2023.
+\item Ministério do Trabalho e Emprego. Microdados do Novo CAGED e da RAIS. PDET.
+\item IBGE. PNAD Contínua, microdados trimestrais e notas metodológicas.
+\item J. M. C. Santos Silva e S. Tenreyro. The log of gravity. \emph{Review of Economics and Statistics} 88(4), 2006.
+\item S. Holm. A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics} 6(2), 1979.
+\item D. Lakens. Equivalence tests. \emph{Social Psychological and Personality Science} 8(4), 2017.
+\item J. Roth. Pretest with caution: event-study estimates after testing for parallel trends. \emph{American Economic Review: Insights} 4(3), 2022.
+\end{enumerate}
+\end{document}

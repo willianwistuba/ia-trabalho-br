@@ -1,6 +1,6 @@
 # Plano de análise, versão 1 (substituída)
 
-> **Substituído pela versão 3**, em `docs/metodologia/protocolo_v3.pdf` (fonte em `protocolo_v3.tex`; a versão 2 fica ao lado): protocolo congelado após exploração inicial e antes da rodada definitiva, com o registro completo das versões 0, 1 e 2. O texto abaixo fica preservado como histórico.
+> **Substituído pela versão 3.1**, em `docs/metodologia/protocolo_v3_1.pdf` (fonte em `protocolo_v3_1.tex`; as versões 2 e 3 ficam ao lado): protocolo congelado após exploração inicial e antes da rodada definitiva, com o registro completo das versões 0, 1 e 2. O texto abaixo fica preservado como histórico.
 
 Registrado em 8 de dezembro de 2026, antes de calcular qualquer comparação entre grupos de exposição. Mudanças posteriores ficam anotadas no fim, com data e motivo.
 
