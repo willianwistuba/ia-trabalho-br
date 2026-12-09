@@ -8,3 +8,8 @@ saida/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+# painéis grandes, reconstruídos pelos scripts a partir das releases
+data/processed/painel/
+data/processed/pnad_pessoas.parquet
+# resultados provisórios ficam fora até a rodada definitiva
+resultados/
