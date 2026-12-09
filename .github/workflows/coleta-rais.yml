@@ -67,9 +67,11 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           n=$(gh release view "$RELEASE" -R "${{ github.repository }}" --json assets -q ".assets[].name" | grep -c "^rais_${{ matrix.ano }}_" || true)
+          # forcar=1 no arquivo de disparo refaz o ano mesmo com arquivos na release (o upload usa --clobber)
+          if grep -q '^forcar=1' .github/disparos/rais.txt; then n=0; fi
           echo "n=$n" >> $GITHUB_OUTPUT
       - if: steps.ja.outputs.n == '0'
-        run: python scripts/coletar_rais.py --ano ${{ matrix.ano }} --saida saida 2>&1 | tee log_${{ matrix.ano }}.txt
+        run: set -o pipefail; python scripts/coletar_rais.py --ano ${{ matrix.ano }} --saida saida 2>&1 | tee log_${{ matrix.ano }}.txt
       - if: steps.ja.outputs.n == '0'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
