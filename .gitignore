@@ -13,3 +13,4 @@ data/processed/painel/
 data/processed/pnad_pessoas.parquet
 # resultados provisórios ficam fora até a rodada definitiva
 resultados/
+resultados_v31/*.log
