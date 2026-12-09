@@ -62,3 +62,17 @@ Emenda 3.3 versionada no commit `99b54a2`; emenda 3.4, depois da sexta revisão 
 31. **Resultados.** Coeficiente do Q5 (referência R19): todas as idades −0,126 em R15, +0,022 em R17, −0,175 em R20; 22 a 25 anos −0,222, −0,019 e −0,201. Tendência anual de 2015 a 2019 positiva (+0,035 em todas as idades; +0,059 em 22 a 25 anos), sem significância depois de Holm, exceto 14 a 17 anos; sem 2019, um pouco maior. Cenário β − 4δ com bootstrap conjunto por família (499 réplicas, mesmo sorteio nas duas bases): de −0,21 a −0,43 entre 18 e 49 anos, intervalos excluem zero. Leitura da emenda: a tendência de 2015 a 2019 não explica a divergência.
 32. **Recuperação sem P0 (3.4 F iii).** Controle por ln(R21/R19) na RAIS: −14,4% para −11,8% (todas; p 0,041) e −17,8% para −14,7% (22 a 25; Holm 0,037).
 33. **Desvio.** No bootstrap, δ é reestimado sem erros agrupados (só a estimativa pontual é usada em cada réplica), o que não altera os intervalos por percentis.
+
+## Execução da emenda 3.5 (9/12/2026)
+
+Emenda versionada no commit `4f242e2`, antes das análises, depois da sétima rodada de revisão (cega: conversa nova, só com o artigo e o protocolo 3.4). Todas as análises são exploratórias. Script: `scripts/revisao7_v35.py`.
+
+34. **Decis e nota contínua.** Divergência concentrada nos decis 9 e 10 (−16,6% e −12,4%); também no 3º e no 6º; 7º com sinal contrário. Nota contínua: −1,2% por 0,1 (todas; p 0,32) e −2,7% (22 a 25; p 0,019).
+35. **Digitalização prévia.** O*NET 25.0 baixado de onetcenter.org (`data/raw/exposicao/onet/`). Correlação de postos ponderada entre nota da OIT e D: 0,87; com τ: 0,47; D médio de 0,28 (Q1) a 0,83 (Q5). Com D: −12,8% para −6,8% (IC −25,3 a +16,3); com D e τ: +2,6%. Leitura da emenda: parte relevante acompanha a digitalização; medidas colineares.
+36. **Suporte comum.** Nota dentro de cinco faixas de τ: +3,5% por 0,1 (todas; p 0,15), +1,4% (22 a 25). Sem as faixas, mesma amostra: −0,7% e −2,4%.
+37. **Decomposição.** Dentro das células: −18,4 p.p. (seção), −16,0 (região), −21,1 (escolaridade), de −15,8 no total.
+38. **Células divisão × UF.** −17,3% (todas), −19,9% (22 a 25).
+39. **Taxas com estoque contemporâneo.** Admissão Q5 0,487 → 0,445; Q1 0,717 → 0,668; desligamento estável. Estoque por saldo acumulado cresce 27% no Q1 e 12% no Q5, em sentido diferente do da PNAD; declarado no artigo.
+40. **Previsão fora da amostra.** Tendência linear até 2017 erra 2018 e 2019 por −0,07 a −0,18 (todas e 22 a 25). Modelo cíclico: 6 pontos, R² 0,24 (todas).
+41. **Camadas e agrupamentos.** Q5: 77% das admissões com correspondência exata, 16% por família. Cinco famílias somam 53% das admissões de Q1 e Q5; número efetivo de famílias: 13,6.
+42. **Desvio.** Nas análises feitas só para algumas faixas, a tabela do artigo usa valores-p brutos (não há família de oito testes).

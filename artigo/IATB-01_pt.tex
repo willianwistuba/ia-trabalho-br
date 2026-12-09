@@ -17,8 +17,8 @@
 \affiliation{Pesquisa própria, sem vínculo institucional}
 
 \begin{abstract}
-Este artigo compara a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT, com os microdados do Novo CAGED, a RAIS e a PNAD Contínua. O estudo é descritivo: compara grupos de ocupações e não mede o uso de IA pelas empresas. A exposição vem do índice da OIT de 2025, e cada análise foi registrada antes de rodar. Entre nov/2021--out/2022 e nov/2025--out/2026, as admissões cresceram 18,2\% no quintil menos exposto e 2,4\% no mais exposto, uma divergência relativa de 13,4\% (IC 95\%: 5,0\% a 21,0\%). Entre 22 e 25 anos, as do quintil mais exposto caíram 11,5\%. Ela persiste dentro dos setores, contra o quintil intermediário e sem as maiores ocupações. Contra a faixa de 31 a 49 anos, o teste direto é inconclusivo para 22 a 25 anos e descarta diferenças de 10\% para 26 a 30. Os pedidos de demissão também cresceram menos, e os ocupados com CNPJ cresceram mais nas ocupações expostas. Na RAIS de 2015 a 2021, a razão entre as admissões dos dois grupos subia antes da pandemia, e a tendência anterior não explica a divergência. Controlada a parcela teletrabalhável das ocupações, a divergência estimada diminui e perde significância; como exposição à IA e teletrabalho quase coincidem nos extremos, os dados não separam as duas coisas, e as diferenças não são atribuídas à IA.
-\\[4pt]\noindent\textbf{Palavras-chave:} inteligência artificial generativa; mercado de trabalho; Novo CAGED; exposição ocupacional; rotatividade; teletrabalho.
+Este artigo descreve a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT (Novo CAGED, RAIS e PNAD Contínua). O estudo é descritivo: compara grupos de ocupações segundo o índice de exposição potencial da OIT e não mede o uso de IA. O teste principal foi congelado antes da rodada definitiva; as demais análises são exploratórias. Entre nov/2021--out/2022 e nov/2025--out/2026, as admissões cresceram 18,2\% no quintil menos exposto e 2,4\% no mais exposto, uma divergência relativa de 13,4\% (IC 95\%: 5,0\% a 21,0\%); entre 22 e 25 anos, as do quintil mais exposto caíram 11,5\%. A divergência aparece também dentro de setores e estados e sem as maiores ocupações, e não reproduz uma tendência linear de 2015 a 2019. Ela não cresce de forma regular com a exposição, e o teste direto não mostra que seja maior entre jovens (inconclusivo para 22 a 25 anos). A principal limitação é estrutural: no Brasil, a nota de exposição quase coincide com o uso de computador no trabalho antes da IA generativa (correlação de 0,87) e com a possibilidade de teletrabalho. Com esses controles, a divergência estimada diminui e perde significância, e entre ocupações de teletrabalhabilidade semelhante não há associação negativa com a exposição. Os dados públicos não separam a IA de outras transformações do trabalho de escritório.
+\\[4pt]\noindent\textbf{Palavras-chave:} inteligência artificial generativa; mercado de trabalho; Novo CAGED; exposição ocupacional; digitalização; teletrabalho.
 \\[2pt]\noindent\textbf{ORCID:} \href{https://orcid.org/0009-0008-2875-6607}{0009-0008-2875-6607}
 \\[2pt]\noindent\textbf{Contato:} \href{mailto:profwistuba01@gmail.com}{profwistuba01@gmail.com}
 \\[2pt]\noindent\textbf{Publicado:} 9 de dezembro de 2026. Versão 1. Não revisado por pares.
@@ -41,6 +41,20 @@ A pergunta deste artigo é: entre 2022 e 2026, as admissões celetistas em ocupa
 \subsection{Fontes}
 
 O desfecho principal são as admissões do Novo CAGED~\cite{r6}, de jan/2020 a out/2026, pela competência da movimentação (declarações no prazo e fora do prazo somam; as excluídas subtraem). O saldo de nov/2022 reproduz o número divulgado pelo MTE ($+135.495$). A RAIS~\cite{r7} fornece os pesos dos grupos de exposição (vínculos celetistas ativos em 31/12/2021) e uma análise complementar de estoque. A série da RAIS tem quebra de captação em 2022 e 2023, com a migração das pequenas empresas para o eSocial~\cite{r8}; por isso ela não é usada como desfecho principal. A PNAD Contínua~\cite{r9} (2019T1 a 2026T3) cobre os informais e os trabalhadores por conta própria.
+
+\begin{table}[tb]\caption{O que cada fonte observa e o que ela sustenta.}\label{tab:est}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Fonte & Unidade & Sustenta \\
+\colrule
+Novo CAGED & movimentação & admissões e desligamentos \\
+RAIS & vínculo formal & pesos; admissões até 2021 \\
+PNAD Contínua & pessoa (amostra) & ocupados; CNPJ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Nenhuma das três fontes mede a adoção de IA, e nenhuma acompanha, nos microdados públicos, a mesma pessoa ou a mesma empresa ao longo do tempo (Tabela~\ref{tab:est}).
 
 \subsection{Exposição à IA}
 
@@ -81,11 +95,11 @@ em que $y_{o,t}$ são as admissões da ocupação $o$ no período $t$. Com inter
 \begin{equation}
 e^{\hat\beta_{5,\mathrm{P4}}} = \frac{A_{5,\mathrm{P4}}/A_{5,\mathrm{P0}}}{A_{1,\mathrm{P4}}/A_{1,\mathrm{P0}}}.
 \end{equation}
-Essa igualdade foi verificada em todas as estimativas. O modelo acrescenta a inferência, com erros agrupados por família da CBO (560 famílias).
+Essa igualdade foi verificada em todas as estimativas. O modelo nacional, portanto, não ajusta nada: reproduz o contraste dos totais e acrescenta a inferência, com erros agrupados por família da CBO (560 famílias). Como o CAGED é um registro quase completo, os intervalos não medem erro de amostragem: expressam a variação dos choques entre famílias de ocupações, tratadas como uma amostra de trajetórias possíveis. Um valor-p pequeno diz que a divergência é grande diante dessa variação, e não que a IA a tenha produzido.
 
 \subsection{Inferência e regras de decisão}
 
-O teste principal é $\hat\beta_{5,\mathrm{P4}}$ nas oito faixas etárias, com correção de Holm sobre esses oito testes~\cite{r11}. O resultado de todas as idades é agregado e fica fora dessa família; para ele, publica-se o valor-p bruto. Nos cortes, Holm se aplica às categorias de cada dimensão. Afirma-se divergência quando o valor-p ajustado é menor que 0,05. Afirma-se que os dados descartam uma divergência de 10\% ou mais quando o teste de equivalência por dois testes unilaterais~\cite{r12}, também ajustado por Holm, rejeita efeitos fora de $\pm 10\%$. Fora desses casos, o resultado é inconclusivo.
+O teste principal é $\hat\beta_{5,\mathrm{P4}}$ nas oito faixas etárias, com correção de Holm sobre esses oito testes~\cite{r11}. O resultado de todas as idades é agregado e fica fora dessa família; para ele, publica-se o valor-p bruto. Nos cortes, Holm se aplica às categorias de cada dimensão. Afirma-se divergência quando o valor-p ajustado é menor que 0,05. Afirma-se que os dados descartam uma divergência de 10\% ou mais (razão entre 0,90 e 1,10, isto é, $\beta$ entre $\ln 0{,}9$ e $\ln 1{,}1$) quando o teste de equivalência por dois testes unilaterais~\cite{r12}, também ajustado por Holm, rejeita efeitos fora de $\pm 10\%$. Fora desses casos, o resultado é inconclusivo.
 
 \subsection{Dentro do setor, entre idades e antes do lançamento}
 
@@ -99,7 +113,9 @@ Duas análises complementares foram descritas numa emenda ao protocolo, versiona
 
 \subsection{Protocolo}
 
-O protocolo (versão 3.1), o código e o SHA-256 de cada arquivo de entrada foram congelados antes da rodada definitiva. O protocolo passou por quatro rodadas de revisão metodológica com apoio de IA, e o artigo, por mais duas, com o mesmo modelo; a sexta foi pedida como leitura cega, mas feita na mesma conversa das rodadas anteriores e, por isso, não é independente. As análises complementares estão em três emendas (3.2, 3.3 e 3.4), cada uma versionada no repositório antes de rodar. Três desvios de execução afetam a leitura e aparecem nas seções correspondentes: a correção de Holm da rodada incluía o total entre os testes e, nos cortes, agrupava por categoria (as tabelas usam as famílias do protocolo, e nenhuma decisão das oito faixas muda); os salários de admissão não descontam as declarações excluídas depois; e o teste das correspondências alternativas troca sete ocupações. Todos estão no registro de execução, e as tabelas de resultados são geradas por uma rotina única a partir dos arquivos depositados.
+O protocolo (versão 3.1), o código e o SHA-256 de cada arquivo de entrada foram congelados antes da rodada definitiva. O protocolo passou por quatro rodadas de revisão metodológica com apoio de IA, e o artigo, por mais duas, com o mesmo modelo; a sexta foi pedida como leitura cega, mas feita na mesma conversa das rodadas anteriores e, por isso, não é independente. Uma sétima rodada foi cega de fato: conversa nova, só com o artigo e o protocolo.
+
+O estatuto de cada resultado é diferente. São confirmatórios, em relação à rodada definitiva, o teste principal, a comparação dentro do setor e o teste direto entre idades, fixados na versão 3.1; mesmo esses foram congelados depois de uma exploração inicial dos dados, descrita no protocolo, e não são independentes dela. Tudo o que vem das emendas (gradiente, teletrabalho, janela longa, explicações alternativas, digitalização) é exploratório: foi definido depois de conhecidos os resultados principais. Registrar a especificação e a regra de leitura antes de rodar impede a escolha de resultados, mas não transforma essas análises em testes confirmatórios, e os valores-p ajustados não corrigem a escolha das perguntas. As análises complementares estão em quatro emendas (3.2 a 3.5), cada uma versionada no repositório antes de rodar. Três desvios de execução afetam a leitura e aparecem nas seções correspondentes: a correção de Holm da rodada incluía o total entre os testes e, nos cortes, agrupava por categoria (as tabelas usam as famílias do protocolo, e nenhuma decisão das oito faixas muda); os salários de admissão não descontam as declarações excluídas depois; e o teste das correspondências alternativas troca sete ocupações. Todos estão no registro de execução, e as tabelas de resultados são geradas por uma rotina única a partir dos arquivos depositados.
 
 \section{Resultados}
 
@@ -141,7 +157,7 @@ Faixa & Var. & IC 95\% & $p_{\mathrm{Holm}}$ & Setor \\
 \end{ruledtabular}
 \end{table}
 
-A comparação dentro do setor muda pouco o quadro (última coluna da Tabela~\ref{tab:principal} e Fig.~\ref{fig:coef}). No agregado, o contraste é de $-13{,}4\%$ na amostra de suporte comum e de $-14{,}4\%$ com os efeitos fixos setoriais. A divergência, portanto, não se explica pela composição setorial, como um ano ruim para o comércio ou um ano bom para a construção. Ainda podem existir choques diferentes entre empresas e ocupações de uma mesma seção.
+A comparação dentro do setor muda pouco o quadro (última coluna da Tabela~\ref{tab:principal} e Fig.~\ref{fig:coef}). No agregado, o contraste é de $-13{,}4\%$ na amostra de suporte comum e de $-14{,}4\%$ com os efeitos fixos setoriais. A divergência, portanto, não se explica apenas por choques comuns a cada seção da CNAE, como um ano ruim para o comércio ou um ano bom para a construção. Choques que atinjam de forma diferente as ocupações de uma mesma seção, por razões alheias à IA, continuam possíveis.
 
 \begin{figure}[tb]\centering
 \begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.4cm,
@@ -167,7 +183,7 @@ A comparação dentro do setor muda pouco o quadro (última coluna da Tabela~\re
 
 \subsection{A divergência é maior entre jovens?}
 
-A resposta depende da faixa (Tabela~\ref{tab:idade}). O teste direto compara, entre Q5 e Q1, a mudança na razão entre as admissões de cada faixa e as da faixa de 31 a 49 anos. Para 22 a 25 anos, o contraste é de $-3{,}0\%$, com intervalo de $-11{,}7\%$ a $+6{,}6\%$: o resultado é inconclusivo e não descarta uma divergência adicional de mais de 10\% nessa faixa. Para 26 a 30 anos, os dados descartam diferenças de 10\% ou mais em relação à referência ($p$ ajustado de 0,047 no teste de equivalência). Entre 18 e 21 anos e a partir dos 50, os resultados também são inconclusivos. A exceção é a faixa de 14 a 17 anos, em que as admissões do Q5 cresceram 45\% mais que na referência. A aprendizagem responde por parte disso: refeito só com as admissões de não aprendizes, o mesmo teste direto dá $+26{,}2\%$ ($p < 0{,}001$), contra $+45{,}2\%$ com eles; no contraste nacional da faixa, a divergência cai de $+22{,}9\%$ para $+6{,}6\%$ ($p = 0{,}52$). Não há evidência de que a divergência brasileira seja maior entre os que estão entrando no mercado, mas, entre 22 e 25 anos, essa possibilidade não pode ser descartada.
+A resposta depende da faixa (Tabela~\ref{tab:idade}). O teste direto compara, entre Q5 e Q1, a mudança na razão entre as admissões de cada faixa e as da faixa de 31 a 49 anos. Para 22 a 25 anos, o contraste é de $-3{,}0\%$, com intervalo de $-11{,}7\%$ a $+6{,}6\%$: o resultado é inconclusivo e não descarta uma divergência adicional de mais de 10\% nessa faixa. Para 26 a 30 anos, os dados descartam diferenças de 10\% ou mais em relação à referência ($p$ ajustado de 0,047 no teste de equivalência). Entre 18 e 21 anos e a partir dos 50, os resultados também são inconclusivos. A exceção é a faixa de 14 a 17 anos, em que as admissões do Q5 cresceram 45\% mais que na referência. A aprendizagem responde por parte disso: refeito só com as admissões de não aprendizes, o mesmo teste direto dá $+26{,}2\%$ ($p < 0{,}001$), contra $+45{,}2\%$ com eles; no contraste nacional da faixa, a divergência cai de $+22{,}9\%$ para $+6{,}6\%$ ($p = 0{,}52$). O teste não mostra uma divergência maior entre os mais jovens, mas ausência de significância não é evidência de ausência: entre 22 e 25 anos, uma diferença adicional de mais de 10\% não pode ser descartada. Além disso, idade não é o mesmo que início de carreira; os microdados públicos não permitem medir a experiência no período recente.
 
 \begin{table}[tb]\caption{Teste direto entre idades: mudança diferencial (Q5 em relação a Q1, de P0 a P4) da razão entre as admissões da faixa e as da faixa de 31 a 49 anos. Variação em \%, intervalo de 95\% e valores-p ajustados por Holm (cinco contrastes) do teste de diferença e do teste de equivalência na margem de $\pm 10\%$.}\label{tab:idade}
 \begin{ruledtabular}
@@ -181,11 +197,11 @@ Faixa & Var. & IC 95\% & $p_{\mathrm{dif}}$ & $p_{\mathrm{equiv}}$ \\
 
 \subsection{Admissões, desligamentos e rotatividade}
 
-Os desligamentos do Q5 também cresceram menos que os do Q1: $-9{,}9\%$ no agregado (valor-p bruto de 0,029) e $-13{,}3\%$ entre 26 e 30 anos ($p$ ajustado de 0,019). Por tipo, a diferença está nos desligamentos a pedido ($-20{,}2\%$, $p$ ajustado de 0,015) e no término de contrato por prazo determinado ($-12{,}4\%$; 0,004). Nas dispensas sem justa causa não há divergência ($+1{,}5\%$, IC 95\% de $-8{,}5\%$ a $+12{,}7\%$). Em taxas sobre o estoque celetista fixo de 31/12/2021 (que medem movimentações por vínculo da base, e não a rotatividade sobre o estoque de cada ano), as admissões do Q5 de 22 a 25 anos passaram de 0,69 para 0,61 por vínculo por ano, enquanto as do Q1 foram de 1,04 para 1,12. O conjunto é compatível com menor rotatividade nas ocupações expostas, que já tinham rotatividade menor: menos entradas e menos saídas voluntárias.
+Os desligamentos do Q5 também cresceram menos que os do Q1: $-9{,}9\%$ no agregado (valor-p bruto de 0,029) e $-13{,}3\%$ entre 26 e 30 anos ($p$ ajustado de 0,019). Por tipo, a diferença está nos desligamentos a pedido ($-20{,}2\%$, $p$ ajustado de 0,015) e no término de contrato por prazo determinado ($-12{,}4\%$; 0,004). Nas dispensas sem justa causa não há divergência ($+1{,}5\%$, IC 95\% de $-8{,}5\%$ a $+12{,}7\%$). Em taxas sobre o estoque celetista fixo de 31/12/2021 (que medem movimentações por vínculo da base, e não a rotatividade sobre o estoque de cada ano), as admissões do Q5 de 22 a 25 anos passaram de 0,69 para 0,61 por vínculo por ano, enquanto as do Q1 foram de 1,04 para 1,12. O conjunto é compatível com menor mobilidade nas ocupações expostas: menos entradas e menos saídas voluntárias. Menos pedidos de demissão também podem refletir menos oportunidades fora ou mais insegurança, e a leitura depende do denominador (ver a subseção sobre a emenda 3.5).
 
 \subsection{Estoque e informalidade (PNAD)}
 
-A PNAD mede outra coisa: o estoque de pessoas ocupadas, formais e informais, e não os fluxos de vínculos celetistas. Com inferência pelo plano amostral, o número de ocupados no Q5 cresceu mais que no Q1 de P0 a P4: $+6{,}7\%$ no total (IC 95\%: $+3{,}1\%$ a $+10{,}4\%$) e $+1{,}4\%$ entre os informais (não significativo). Entre os formais, a diferença agregada é de $+4{,}5\%$ (IC 95\% pontual de $+0{,}6\%$ a $+8{,}6\%$; valor-p bruto de 0,024, fora da correção por faixas). Entre os formais de 22 a 25 anos, ela é de $-2{,}4\%$, com intervalo de $-10{,}9\%$ a $+7{,}0\%$, que admite tanto queda quanto aumento. No agregado, a PNAD não indica perda relativa de ocupados nas ocupações expostas; entre os formais de 22 a 25 anos, o resultado é inconclusivo. Na mesma comparação, os empregados do setor privado com carteira não cresceram relativamente mais no Q5 ($+1{,}4\%$; IC: $-3{,}3\%$ a $+6{,}3\%$), mas os empregadores e trabalhadores por conta própria com CNPJ cresceram 17,1\% mais (IC: $+7{,}0\%$ a $+28{,}1\%$; valor-p bruto de 0,0006). Pela regra fixada na emenda 3.3, isso é compatível com a substituição de parte da contratação com carteira por contratação de pessoa jurídica; por faixa etária, nenhuma diferença resiste à correção de Holm. A PNAD não acompanha trajetórias individuais e, por isso, não permite afirmar se houve ou não transições para a informalidade.
+A PNAD mede outra coisa: o estoque de pessoas ocupadas, formais e informais, e não os fluxos de vínculos celetistas. Com inferência pelo plano amostral, o número de ocupados no Q5 cresceu mais que no Q1 de P0 a P4: $+6{,}7\%$ no total (IC 95\%: $+3{,}1\%$ a $+10{,}4\%$) e $+1{,}4\%$ entre os informais (não significativo). Entre os formais, a diferença agregada é de $+4{,}5\%$ (IC 95\% pontual de $+0{,}6\%$ a $+8{,}6\%$; valor-p bruto de 0,024, fora da correção por faixas). Entre os formais de 22 a 25 anos, ela é de $-2{,}4\%$, com intervalo de $-10{,}9\%$ a $+7{,}0\%$, que admite tanto queda quanto aumento. No agregado, a PNAD não indica perda relativa de ocupados nas ocupações expostas; entre os formais de 22 a 25 anos, o resultado é inconclusivo. Na mesma comparação, os empregados do setor privado com carteira não cresceram relativamente mais no Q5 ($+1{,}4\%$; IC: $-3{,}3\%$ a $+6{,}3\%$), mas os empregadores e trabalhadores por conta própria com CNPJ cresceram 17,1\% mais (IC: $+7{,}0\%$ a $+28{,}1\%$; valor-p bruto de 0,0006). Pela regra fixada na emenda 3.3, isso é compatível com a substituição de parte da contratação com carteira por contratação de pessoa jurídica, mas não a demonstra: o mesmo aumento pode vir de empreendedorismo, formalização de autônomos ou mudanças tributárias. Por faixa etária, nenhuma diferença resiste à correção de Holm. A PNAD não acompanha trajetórias individuais e, por isso, não permite afirmar se houve ou não transições para a informalidade.
 
 \subsection{Salários de admissão}
 
@@ -219,7 +235,7 @@ Contraste & Var. & IC 95\% & $p_{\mathrm{Holm}}$ \\
 
 \subsection{Automação e complementação}
 
-Entre as ocupações com uso da IA acima da mediana, as do terço superior em automação tiveram queda relativa de 15\% nas admissões (todas as idades), e as do terço superior em complementação, praticamente nenhuma ($-1\%$). A diferença direta entre os dois grupos é de $-14{,}1\%$ (IC 95\%: $-19{,}6\%$ a $-8{,}2\%$). Por se basear em modos de uso de um modelo em 2025, esse resultado é exploratório.
+Entre as ocupações com uso da IA acima da mediana, as do terço superior em automação tiveram queda relativa de 15\% nas admissões (todas as idades), e as do terço superior em complementação, praticamente nenhuma ($-1\%$). A diferença direta entre os dois grupos é de $-14{,}1\%$ (IC 95\%: $-19{,}6\%$ a $-8{,}2\%$). Esse resultado é exploratório e não identifica um mecanismo: os modos de uso de um modelo em 2025 não medem a adoção pelas empresas brasileiras, e os dois grupos podem diferir em setor, qualificação e teletrabalho.
 
 \subsection{Robustez}
 
@@ -309,7 +325,7 @@ Faixa & $\hat\delta$ (EP) & $\hat\beta$ & Cenário [IC 95\%] \\
 
 A RAIS de cada ano traz todos os vínculos com o mês de admissão, o que permite contar as admissões celetistas por ocupação desde novembro de 2014, com as mesmas ocupações e os mesmos quintis. A série é estável até 2021; a quebra de captação começa em 2022, e por isso o teste fica inteiro dentro da RAIS, em blocos de novembro a outubro (R15 = nov/2014 a out/2015, até R21), com referência em R19, o último ano antes da pandemia. Nos meses em que as duas bases se sobrepõem (nov/2020 a out/2021), as admissões da RAIS e do Novo CAGED têm correlação de 0,98 entre ocupações, e a razão entre elas é de 1,07 no Q1 e de 1,10 no Q5.
 
-A Fig.~\ref{fig:rais} mostra que a razão entre as admissões do Q5 e as do Q1 não vinha caindo antes do ChatGPT. Ela estava baixa em 2015, no início da recessão, subiu até 2017 e ficou estável até 2019; caiu de novo na pandemia (R20) e se recuperava em 2021. A tendência anual de 2015 a 2019 é \emph{positiva} (Tabela~\ref{tab:rais}): de $+0{,}035$ em todas as idades a $+0{,}059$ entre 22 e 25 anos, sem significância depois de Holm; sem o ano de 2019, quando parte das empresas passou a declarar pelo eSocial, ela é um pouco maior. Extrapolada por quatro anos, essa tendência aumentaria a divergência em vez de explicá-la: o cenário $\hat\beta - 4\hat\delta_R$ fica entre $-0{,}21$ e $-0{,}43$ de 18 a 49 anos, com intervalos por \emph{bootstrap} (mesmo sorteio de famílias nas duas bases, 499 réplicas) que excluem zero. Pela regra da emenda 3.3, a tendência de 2015 a 2019 não explica a divergência.
+A Fig.~\ref{fig:rais} mostra que a razão entre as admissões do Q5 e as do Q1 não vinha caindo antes do ChatGPT. Ela estava baixa em 2015, no início da recessão, subiu até 2017 e ficou estável até 2019; caiu de novo na pandemia (R20) e se recuperava em 2021. A tendência anual de 2015 a 2019 é \emph{positiva} (Tabela~\ref{tab:rais}): de $+0{,}035$ em todas as idades a $+0{,}059$ entre 22 e 25 anos, sem significância depois de Holm; sem o ano de 2019, quando parte das empresas passou a declarar pelo eSocial, ela é um pouco maior. Extrapolada por quatro anos, essa tendência aumentaria a divergência em vez de explicá-la: o cenário $\hat\beta - 4\hat\delta_R$ fica entre $-0{,}21$ e $-0{,}43$ de 18 a 49 anos, com intervalos por \emph{bootstrap} (mesmo sorteio de famílias nas duas bases, 499 réplicas) que excluem zero. Pela regra da emenda 3.3, uma tendência linear de 2015 a 2019 não explica a divergência. Isso não descarta trajetórias não lineares, ligadas ao ciclo ou iniciadas na pandemia.
 
 A série mostra ainda que as admissões do Q5 caem em relação às do Q1 nos períodos de crise: cerca de $-0{,}13$ em todas as idades e $-0{,}22$ entre 22 e 25 anos em 2015, e $-0{,}18$ e $-0{,}20$ na pandemia, magnitudes parecidas com a divergência depois de 2022. Na expansão de 2016 a 2018, a razão subiu. De P0 a P4, as admissões celetistas de todos os quintis cresceram 15,8\%, um período de expansão das contratações, e ainda assim a razão caiu. Por fim, controlar pela recuperação de cada ocupação entre 2019 e 2021, medida que não usa P0, reduz pouco a divergência ($-14{,}4\%$ para $-11{,}8\%$ em todas as idades; $-17{,}8\%$ para $-14{,}7\%$ entre 22 e 25 anos), que continua significativa.
 
@@ -340,7 +356,47 @@ Faixa & $\hat\delta_R$ 15--19 & 15--18 & Cenário [IC 95\%] \\
 \end{ruledtabular}
 \end{table}
 
+\subsection{Digitalização prévia, suporte comum e diagnósticos}
+
+As análises desta subseção vêm da emenda 3.5, escrita depois da sétima rodada de revisão, e são exploratórias (Tabela~\ref{tab:e35}).
+
+\emph{Forma da relação.} Em dez grupos de mesmo tamanho, a divergência não cresce com a nota (Tabela~\ref{tab:dec}): ela se concentra nos dois decis de maior exposição ($-16{,}6\%$ e $-12{,}4\%$), aparece também no 3º e no 6º, e o 7º tem sinal contrário. Com a nota contínua, cada 0,1 ponto de exposição se associa a $-1{,}2\%$ nas admissões em todas as idades (n.s.) e a $-2{,}7\%$ entre 22 e 25 anos. Não há relação de dose e resposta.
+
+\emph{Digitalização anterior à IA generativa.} Um índice de uso de computador no trabalho, medido pelo O*NET em 2020~\cite{r23}, tem correlação de postos de 0,87 com a nota da OIT (o teletrabalho tem 0,47); sua média vai de 0,28 no Q1 a 0,83 no Q5. A nota de exposição à IA ordena as ocupações brasileiras quase como o uso de computador antes da IA generativa. Com esse controle, a divergência estimada cai pela metade e perde significância, com intervalos muito largos; com digitalização e teletrabalho juntos, fica perto de zero. Pela regra fixada, parte relevante da divergência acompanha a digitalização prévia, e a colinearidade mostra que o desenho não separa as três medidas.
+
+\emph{Suporte comum.} Entre ocupações da mesma faixa de teletrabalhabilidade (cinco faixas; a amplitude da nota dentro de cada uma vai de 0,3 a 0,5), a associação entre nota e admissões deixa de ser negativa: $+3{,}5\%$ por 0,1 de nota em todas as idades e $+1{,}4\%$ entre 22 e 25 anos, sem significância. Esse é outro estimando, e não o contraste Q5 contra Q1: ele diz que, entre ocupações comparáveis nesse aspecto, as mais expostas não tiveram admissões menores.
+
+\emph{Composição.} Dentro de células de divisão da CNAE por estado, a divergência é maior ($-17{,}3\%$). Na decomposição contábil dos 15,8 pontos de diferença de crescimento, a parte que ocorre dentro das células é de $-18{,}4$ pontos por seção, $-16{,}0$ por região e $-21{,}1$ por escolaridade; a composição atua no sentido contrário. As maiores contribuições vêm de faxineiros e alimentadores de linha de produção, que puxam o Q1 para cima, e de operadores de telemarketing e analistas de sistemas, que puxam o Q5 para baixo.
+
+\emph{Taxas com estoque do período.} Somando ao estoque de 2021 o saldo acumulado do CAGED, a taxa de admissão cai nos dois grupos (Q5: de 0,49 para 0,45 por vínculo; Q1: de 0,72 para 0,67), e a razão entre elas quase não muda; a taxa de desligamento fica estável nos dois. Por essa conta, a divergência nas admissões acompanha o crescimento mais rápido do emprego formal no Q1 (27\%, contra 12\% no Q5), e não uma queda maior da taxa de contratação. O estoque por saldo acumulado, porém, tende a superestimar o emprego e não coincide com a PNAD, em que os formais do Q5 crescem relativamente mais. A leitura de menor rotatividade depende do denominador e fica em aberto.
+
+\emph{Previsão fora da amostra.} Na RAIS, uma tendência linear ajustada até 2017 erra a razão de 2018 e 2019 por 0,07 a 0,18 ponto logarítmico, a mesma ordem de grandeza da divergência. O cenário de extrapolação da subseção anterior deve ser lido com essa imprecisão. Um modelo simples de ciclo (seis variações anuais, $R^2$ de 0,24) preveria alta de 0,04 na razão durante a expansão de P0 a P4, contra a queda observada de 0,14; com tão poucos pontos, é só uma indicação.
+
+\emph{Inferência e correspondência.} As admissões de Q1 e Q5 são concentradas: cinco famílias da CBO respondem por 53\% delas, e o número efetivo de famílias é de 13,6. Os intervalos se apoiam, na prática, em poucos agrupamentos independentes. No Q5, 77\% das admissões têm correspondência exata à ISCO-08 e 16\% dependem do prefixo de família; no Q1, 96\% são exatas.
+
+\begin{table*}[tb]\caption{Análises exploratórias da emenda 3.5. Divergência nas admissões (Q5 em relação a Q1, P0 a P4) ou, nas duas últimas linhas, variação associada a 0,1 ponto da nota de exposição. Variação em \%, intervalo de 95\% e valor-p bruto.}\label{tab:e35}
+\begin{ruledtabular}
+\begin{tabular}{lcrcr}
+Especificação & Todas as idades & $p$ & 22--25 & $p$ \\
+\colrule
+\input{tabelas/tab_e35}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\begin{table}[tb]\caption{Decis de exposição: variação das admissões em relação ao 1º decil, de P0 a P4, em \%. $^{*}$Intervalo de 95\% exclui zero.}\label{tab:dec}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Decil & Todas & 22--25 \\
+\colrule
+\input{tabelas/tab_decis}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
 \section{Discussão}
+
+O que o artigo estabelece é um fato descritivo: desde 2022, as admissões celetistas cresceram menos nas ocupações de maior exposição potencial à IA do que nas de menor exposição, também dentro de setores, divisões e estados. O que ele não estabelece é a origem dessa diferença. A nota de exposição quase coincide com o uso de computador anterior à IA generativa e com a possibilidade de teletrabalho, e, entre ocupações comparáveis nesses aspectos, a associação negativa não aparece. A classificação por exposição à IA não acrescentou, nestes dados, informação além dessas características já conhecidas das ocupações. Esse limite é do desenho, e não um teste de robustez a mais.
 
 O resultado brasileiro difere do americano em dois pontos. Primeiro, a divergência existe e é grande, mas não há evidência de que se concentre nos mais jovens: ela é significativa de 22 a 40 anos, e o teste direto contra a faixa de 31 a 49 anos é inconclusivo para 22 a 25 anos e descarta diferenças de 10\% para 26 a 30. Segundo, ela aparece nos fluxos, nas admissões e nos desligamentos voluntários, e a PNAD não indica perda relativa no estoque agregado de ocupados. O controle por teletrabalho muda a leitura. No Brasil, as ocupações mais expostas à IA são, quase todas, trabalho de escritório que pode ser feito em casa, e, com os dados públicos, as duas coisas não se separam. Há duas interpretações possíveis. Na primeira, a divergência reflete um ciclo próprio do trabalho de escritório depois da pandemia (contratações fortes no ano-base, reorganização do trabalho remoto, juros altos), sem relação com a IA. Na segunda, que fica como hipótese, a IA atinge tarefas que também fazem uma ocupação ser teletrabalhável (ler, escrever, organizar informação), e o controle retira parte do que se queria medir. Há ainda a reorganização do trabalho de escritório, com retorno ao presencial, que pode produzir o mesmo padrão. A atenuação, sozinha, não distingue essas leituras, e os dados deste artigo não decidem entre elas. A janela longa acrescenta um elemento: a razão entre as admissões do Q5 e as do Q1 já caiu dessa ordem de grandeza em 2015 e na pandemia, o que mostra que as ocupações expostas são sensíveis ao ciclo; mas, ao contrário da expansão de 2016 a 2018, a de 2023 a 2026 veio com queda da razão. A substituição de carteira por CNPJ, compatível com a PNAD, é uma explicação adicional para parte das admissões que faltam. Em conjunto, os fatos são compatíveis com ocupações expostas em que as admissões e os pedidos de demissão cresceram menos, ou seja, com menor rotatividade. Isso admite várias explicações: empresas que preenchem menos vagas novas porque a IA aumentou a produtividade de quem já está empregado; trabalhadores que trocam menos de emprego numa área em que as perspectivas ficaram incertas; ou mudanças nessas ocupações sem relação com a IA.
 
@@ -355,6 +411,8 @@ Três padrões são coerentes com um papel da tecnologia, sem prová-lo, e todos
 \item A janela anterior ao lançamento é curta e coincide com a transição de cobertura do CAGED; o cenário de tendência não descarta explicações anteriores à IA. A janela longa da RAIS (2015 a 2021) contorna esse limite, mas não chega ao ano-base: a RAIS de 2022 tem quebra de captação, e a ligação entre as duas séries depende da sobreposição de 2020 e 2021. As transições individuais no painel da PNAD ficam para trabalho futuro.
 \item A exposição à IA e o teletrabalho quase coincidem nas ocupações dos extremos; o desenho não separa os dois. O teletrabalho efetivamente praticado (suplemento da PNAD de 2022) e a dependência de crédito por atividade, que permitiriam testes mais finos, ficam para trabalho futuro.
 \item No Novo CAGED, quase todas as admissões vêm com tipo de movimentação ignorado; não é possível separar contratos por prazo determinado e indeterminado nas admissões.
+\item As admissões de Q1 e Q5 se concentram em poucas famílias de ocupações (número efetivo de 13,6); os intervalos de confiança dependem dessa estrutura.
+\item Fora o teste principal, a comparação setorial e o teste entre idades, as análises são exploratórias; o canal do crédito e a experiência profissional (em vez da idade) não foram testados.
 \item Choques simultâneos e desiguais entre ocupações (juros, aprendizagem, trabalho por plataformas) podem confundir a comparação.
 \item Admissões e desligamentos são movimentações de vínculos, e não pessoas; a mesma pessoa pode aparecer mais de uma vez. O CAGED e a PNAD têm coberturas diferentes.
 \item O resultado depende da medida de exposição: com a de uso observado do AEI, a divergência entre 22 e 25 anos desaparece.
@@ -365,19 +423,20 @@ Três padrões são coerentes com um papel da tecnologia, sem prová-lo, e todos
 \section{Conclusões}
 
 \begin{itemize}
-\item Entre nov/2021--out/2022 e nov/2025--out/2026, as admissões celetistas cresceram 18,2\% nas ocupações menos expostas à IA generativa e 2,4\% nas mais expostas, uma divergência de 13,4\%; entre 22 e 25 anos, as admissões nas mais expostas caíram 11,5\%.
-\item A divergência resiste à comparação dentro de setores e divisões da CNAE, a outro grupo de referência, à retirada de ocupações, à agregação por família da CBO, a outras medidas de potencial de exposição e a revisões tardias; ela desaparece com a medida de uso observado e diminui, perdendo significância, com o controle pela parcela teletrabalhável.
-\item Exposição à IA e trabalho de escritório quase coincidem no Brasil, e os dados públicos não separam um do outro: a divergência é compatível com um efeito da IA, com um ciclo do trabalho de escritório depois da pandemia e com a migração de parte da contratação para CNPJ.
-\item A divergência não vem de uma tendência anterior: na RAIS de 2015 a 2019, a razão entre as admissões dos grupos subia; ela caía nas crises (2015 e pandemia), mas a queda depois de 2022 ocorreu numa expansão das contratações.
-\item O teste direto contra a faixa de 31 a 49 anos é inconclusivo para 22 a 25 anos, com intervalo que admite divergência adicional relevante, e descarta diferenças de 10\% para 26 a 30 anos.
-\item Os pedidos de demissão cresceram menos junto com as admissões, um padrão compatível com menor rotatividade; no agregado, a PNAD não indica perda relativa de ocupados nas ocupações expostas.
+\item Fato descritivo: entre nov/2021--out/2022 e nov/2025--out/2026, as admissões celetistas cresceram 18,2\% nas ocupações menos expostas à IA generativa e 2,4\% nas mais expostas, uma divergência de 13,4\%; entre 22 e 25 anos, as admissões nas mais expostas caíram 11,5\%.
+\item A divergência aparece dentro de setores, divisões da CNAE e estados, contra outro grupo de referência, sem as maiores ocupações e com outras medidas de potencial de exposição; não aparece com a medida de uso observado.
+\item Ela não cresce de forma regular com a exposição: concentra-se nos dois decis mais expostos.
+\item A exposição à IA quase coincide, no Brasil, com o uso de computador anterior à IA generativa e com a possibilidade de teletrabalho. Com esses controles, a divergência estimada diminui e perde significância, e entre ocupações de teletrabalhabilidade semelhante não há associação negativa. Os dados públicos não separam a IA de outras transformações do trabalho de escritório.
+\item Uma tendência linear de 2015 a 2019 não reproduz a divergência, mas as ocupações expostas já tiveram quedas relativas do mesmo tamanho nas crises de 2015 e da pandemia, e trajetórias não lineares não estão descartadas.
+\item O teste direto não mostra divergência maior entre jovens: é inconclusivo para 22 a 25 anos e descarta diferenças de 10\% para 26 a 30.
+\item Pedidos de demissão menores e mais ocupados com CNPJ são compatíveis com menor mobilidade e com contratação como pessoa jurídica, sem demonstrá-las.
 \end{itemize}
 
 \section*{Nota de transparência e uso de inteligência artificial}
-O autor definiu a pergunta, aprovou cada decisão do protocolo e responde pelo conteúdo. O código, as estimativas e a primeira redação foram produzidos com assistência do Claude (Anthropic, modelo Opus 5.5). O protocolo passou por quatro rodadas de revisão metodológica com apoio de IA (modelo GPT 6.2 Sol Médio), e o artigo, por uma quinta e uma sexta rodadas com o mesmo modelo (a sexta, pedida como leitura cega, foi feita na mesma conversa das anteriores e não é independente); não houve avaliação por pareceristas humanos independentes. O autor é advogado e escreve a título pessoal; o texto não representa nenhuma instituição.
+O autor definiu a pergunta, aprovou cada decisão do protocolo e responde pelo conteúdo. O código, as estimativas e a primeira redação foram produzidos com assistência do Claude (Anthropic, modelo Opus 5.5). O protocolo passou por quatro rodadas de revisão metodológica com apoio de IA (modelo GPT 6.2 Sol Médio), e o artigo, por uma quinta e uma sexta rodadas com o mesmo modelo (a sexta, pedida como leitura cega, foi feita na mesma conversa das anteriores e não é independente) e por uma sétima, cega, em conversa nova e só com o artigo e o protocolo; não houve avaliação por pareceristas humanos independentes. O autor é advogado e escreve a título pessoal; o texto não representa nenhuma instituição.
 
 \section*{Disponibilidade de dados e código}
-Código, protocolo (versões 1 a 3.1, versão consolidada 3.3 e emendas 3.2 a 3.4), revisões, manifesto de congelamento com o SHA-256 de cada entrada, tabelas de correspondência e resultados: \url{https://github.com/willianwistuba/ia-trabalho-br}. Os microdados do Novo CAGED, da RAIS e da PNAD Contínua, já convertidos, estão nas releases do mesmo repositório; as fontes originais são públicas~\cite{r6,r7,r9}.
+Código, protocolo (versões 1 a 3.1, versão consolidada 3.5 e emendas 3.2 a 3.5), revisões, manifesto de congelamento com o SHA-256 de cada entrada, tabelas de correspondência e resultados: \url{https://github.com/willianwistuba/ia-trabalho-br}. Os microdados do Novo CAGED, da RAIS e da PNAD Contínua, já convertidos, estão nas releases do mesmo repositório; as fontes originais são públicas~\cite{r6,r7,r9}.
 
 \section*{Conflito de interesses}
 O autor declara não ter conflitos de interesses. O trabalho não teve financiamento. Este artigo não foi revisado por pares.
@@ -408,5 +467,6 @@ O autor declara não ter conflitos de interesses. O trabalho não teve financiam
 \bibitem{r12} D. Lakens, Equivalence tests, Soc.\ Psychol.\ Personal.\ Sci.\ \textbf{8}, 355 (2017). \href{https://doi.org/10.1177/1948550617697177}{\nolinkurl{doi.org/10.1177/1948550617697177}}
 \bibitem{r13} J. Roth, Pretest with caution: event-study estimates after testing for parallel trends, Am.\ Econ.\ Rev.\ Insights \textbf{4}, 305 (2022). \href{https://doi.org/10.1257/aeri.20210236}{\nolinkurl{doi.org/10.1257/aeri.20210236}}
 \bibitem{r22} J. I. Dingel e B. Neiman, How many jobs can be done at home?, J.\ Public Econ.\ \textbf{189}, 104235 (2020). \href{https://doi.org/10.1016/j.jpubeco.2020.104235}{\nolinkurl{doi.org/10.1016/j.jpubeco.2020.104235}}
+\bibitem{r23} National Center for O*NET Development, O*NET 25.0 Database, Work Activities (ago. 2020). \href{https://www.onetcenter.org/db_releases.html}{\nolinkurl{onetcenter.org/db_releases.html}}
 \end{thebibliography}
 \end{document}
