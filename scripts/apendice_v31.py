@@ -44,14 +44,14 @@ for nome, tit in (("principal", "1. Teste principal (admissões, Q5 × Q1, P0 a 
 
 # sensibilidades
 S = pd.read_csv(RES / "testes_sens_autom.csv")
-ROT = {"medida_eloundou_beta": "Medida β de Eloundou", "medida_aei_uso": "Uso observado (AEI)", "medida_aei_exposicao_observada": "Exposição observada (AEI)",
+ROT = {"medida_eloundou_beta": "Medida β de Eloundou", "medida_aei_uso": "Uso observado (AEI)", "medida_aei_exposicao_observada": "Exposição observada (AEI; não prevista no protocolo)",
        "gradientes_oit": "Gradientes da OIT", "pesos_2022": "Pesos de 2022", "corresp_so_exata": "Só correspondência exata",
        "corresp_sem_camada3": "Sem a camada 3 (correção de destino, embalagem)", "corresp_moda_subgrupo": "Moda do subgrupo",
        "corresp_alternativas_M_todas": "Alternativas das linhas M (7 ocupações)", "corresp_supervisor_vendas_1221": "Supervisor de vendas 520110 → 1221",
        "corresp_supervisor_vendas_5222": "Supervisor de vendas 520110 → 5222", "sem_ti": "Sem ocupações de TI", "cluster_isco": "Erros por grupo ISCO-08",
        "media_P1_P4": "Média de P1 a P4", "so_mov": "Só movimentações no prazo", "sem_aprendiz": "Sem aprendizes", "sem_intermitente": "Sem intermitentes",
        "automacao_vs_complementacao": "Automação × complementação"}
-out.extend(["## 5. Sensibilidades pré-especificadas (22 a 25 anos e, quando há, todas as idades)", "",
+out.extend(["## 5. Sensibilidades (22 a 25 anos e, quando há, todas as idades). Todas pré-especificadas, exceto a exposição observada", "",
             "| Variante | Faixa | Var. | p | p Holm |", "|---|---|---|---|---|"])
 for r in S[S.faixa.isin(["22-25", "todas"])].itertuples():
     out.append(f"| {ROT.get(r.analise, r.analise)} | {r.faixa} | {f1(r.efeito_pct)} | {f3(r.p)} | {f3(r.p_holm) if pd.notna(r.p_holm) else '-'} |")
@@ -157,5 +157,36 @@ if ra.exists():
         v = g.set_index("ano").razao_q5_q1_vs_2021_pct
         out.append(f"| {po} | {fx} | " + " | ".join(f1(v[a]) for a in sorted(rr.ano.unique())) + " |")
     out.append("")
+
+# ---------------------------------------------------------------- emenda 3.10
+MR = json.load(open(RES / "revisao11_mensal_resumo.json"))
+out.extend(["## 12. Emenda 3.10", "", "### Início da divergência com três referências sazonais (bootstrap de famílias, 1.999 réplicas)", "",
+            "| Faixa | Referência | A (jan–jun/22) | B (jul–out/22) | C (nov/22–jan/23) | B − A [IC 95%] | Parcela anterior [IC 95%] | Quebra | Réplicas com quebra antes de nov/22 |",
+            "|---|---|---|---|---|---|---|---|---|"])
+for k, m in MR.items():
+    fx, ref = k.split("|")
+    g = lambda v: f"{v:+.3f}".replace(".", ",")
+    out.append(f"| {fx} | {ref} | {g(m['A'])} | {g(m['B'])} | {g(m['C'])} | {g(m['B_menos_A'])} [{g(m['B_menos_A_ic'][0])}; {g(m['B_menos_A_ic'][1])}] | "
+               f"{100 * m['fracao']:.0f}% [{100 * m['fracao_ic'][0]:.0f}; {100 * m['fracao_ic'][1]:.0f}] | {m['quebra'] % 100:02d}/{m['quebra'] // 100} | {m['quebra_antes_nov22_pct']:.0f}% |")
+QB = pd.read_csv(RES / "revisao11_quebra_porte.csv")
+out.extend(["", "### Excesso da variação do estoque da RAIS sobre o saldo do CAGED, em % do estoque do ano anterior", "",
+            "| Porte | Ano | Q1 | Q5 |", "|---|---|---|---|"])
+for (po, an), gq in QB.groupby(["porte", "ano"], sort=False):
+    v = gq.set_index("q").excesso_pct_estoque_ant
+    out.append(f"| {po} | {an} | {f1(v[1])} | {f1(v[5])} |")
+rg = json.load(open(RES / "revisao11_quebra_regra.json"))
+out.append("")
+out.append(f"Excesso absoluto médio de 2022 e 2023: até 49 empregados {rg['excesso_abs_medio_2022_2023']['ate_49']:.1f}; 50 ou mais {rg['excesso_abs_medio_2022_2023']['50+']:.1f}; 250 ou mais {rg['excesso_abs_medio_2022_2023']['250+']:.1f}. Premissa de menor efeito nos maiores: {'válida' if rg['premissa_valida'] else 'não válida'}. Porte do CAGED em janeiro e da RAIS em 31/12.".replace(".", ",", 3))
+RP = pd.read_csv(RES / "revisao11_reposicao.csv")
+out.extend(["", "### Reposição e expansão (admissões = desligamentos + saldo; pontos percentuais das admissões de P0)", "",
+            "| Faixa | Grupo | Admissões P0 | Admissões P4 | Var. % | Reposição (p.p.) | Expansão (p.p.) |", "|---|---|---|---|---|---|---|"])
+for r in RP.itertuples():
+    out.append(f"| {r.faixa} | Q{r.q} | {r.adm_P0:,.0f} | {r.adm_P4:,.0f} | ".replace(",", ".") + f"{f1(r.var_adm_pct)} | {f1(r.contrib_reposicao_pp)} | {f1(r.contrib_expansao_pp)} |")
+FA = pd.read_csv(RES / "revisao11_familias.csv")
+out.extend(["", "### Cinco maiores famílias de cada grupo (22 a 25 anos; todas as idades no artigo)", "",
+            "| Grupo | Família | Ocupação mais frequente | P0 | P4 | Var. % | Parte da variação do grupo % |", "|---|---|---|---|---|---|---|"])
+for r in FA[FA.faixa == "22-25"].itertuples():
+    out.append(f"| Q{r.q} | {r.familia} | {r.exemplo if isinstance(r.exemplo, str) else ''} | {r.P0:,.0f} | {r.P4:,.0f} | ".replace(",", ".") + f"{f1(r.var_pct)} | {f1(r.part_variacao_grupo_pct)} |")
+out.append("")
 (R / "docs" / "apendice_resultados_v31.md").write_text("\n".join(out), encoding="utf-8")
 print("gravado docs/apendice_resultados_v31.md")

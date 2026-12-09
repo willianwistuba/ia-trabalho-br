@@ -54,13 +54,13 @@ Gerado por `scripts/apendice_v31.py` a partir dos arquivos de `resultados_v31/`.
 | 50+ | -9,7 | [-22,0; +4,4] | [-20,1; +2,0] | [-26,4; +10,6] | 0,168 | 0,504 | 1,000 | 1,000 | 0,208 | 0,266 | 25.986 | inconclusivo |
 | todas | -9,9 | [-18,0; -1,0] | [-16,7; -2,5] | [-20,9; +2,7] | 0,029 | 0,029 | 0,490 | 0,866 | 0,134 | 0,171 | 442.151 | divergência |
 
-## 5. Sensibilidades pré-especificadas (22 a 25 anos e, quando há, todas as idades)
+## 5. Sensibilidades (22 a 25 anos e, quando há, todas as idades). Todas pré-especificadas, exceto a exposição observada
 
 | Variante | Faixa | Var. | p | p Holm |
 |---|---|---|---|---|
 | Medida β de Eloundou | 22-25 | -14,3 | 0,001 | 0,010 |
 | Uso observado (AEI) | 22-25 | -2,6 | 0,501 | 1,000 |
-| Exposição observada (AEI) | 22-25 | -21,2 | 0,006 | 0,044 |
+| Exposição observada (AEI; não prevista no protocolo) | 22-25 | -21,2 | 0,006 | 0,044 |
 | Gradientes da OIT | 22-25 | -15,1 | 0,006 | 0,037 |
 | Pesos de 2022 | 22-25 | -17,6 | <0,001 | <0,001 |
 | Só correspondência exata | 22-25 | -16,7 | <0,001 | <0,001 |
@@ -267,3 +267,61 @@ Médias do coeficiente: jan–jun/2022 +0,003; jul–out/2022 -0,053; nov/2022�
 | 250+ | 22-25 | +5,8 | -5,3 | +0,0 | -1,3 | -3,1 | -5,8 | -4,4 |
 | ate_49 | todas | +3,5 | +1,6 | +0,0 | -4,6 | -5,2 | -6,0 | -6,7 |
 | ate_49 | 22-25 | +3,0 | +0,4 | +0,0 | -1,9 | -0,8 | +0,6 | +1,3 |
+
+## 12. Emenda 3.10
+
+### Início da divergência com três referências sazonais (bootstrap de famílias, 1.999 réplicas)
+
+| Faixa | Referência | A (jan–jun/22) | B (jul–out/22) | C (nov/22–jan/23) | B − A [IC 95%] | Parcela anterior [IC 95%] | Quebra | Réplicas com quebra antes de nov/22 |
+|---|---|---|---|---|---|---|---|---|
+| todas | nov20_out21 | +0,008 | -0,043 | -0,055 | -0,050 [-0,121; -0,005] | 80% [-504; 822] | 05/2022 | 75% |
+| todas | nov22_out23 | +0,006 | -0,021 | -0,086 | -0,028 [-0,082; +0,004] | 30% [-5; 65] | 11/2022 | 21% |
+| todas | nov23_out24 | +0,011 | -0,029 | -0,083 | -0,040 [-0,094; -0,002] | 43% [2; 116] | 11/2022 | 32% |
+| 22-25 | nov20_out21 | +0,003 | -0,053 | -0,045 | -0,056 [-0,137; -0,002] | 117% [-1029; 1209] | 05/2022 | 77% |
+| 22-25 | nov22_out23 | +0,011 | -0,027 | -0,100 | -0,038 [-0,113; +0,004] | 34% [-5; 72] | 11/2022 | 31% |
+| 22-25 | nov23_out24 | +0,011 | -0,033 | -0,089 | -0,044 [-0,113; -0,001] | 44% [2; 115] | 11/2022 | 34% |
+
+### Excesso da variação do estoque da RAIS sobre o saldo do CAGED, em % do estoque do ano anterior
+
+| Porte | Ano | Q1 | Q5 |
+|---|---|---|---|
+| ate_49 | 2022 | -0,7 | +0,8 |
+| ate_49 | 2023 | -7,1 | -2,3 |
+| ate_49 | 2024 | -7,6 | -3,0 |
+| ate_49 | 2025 | -7,6 | -2,6 |
+| 50+ | 2022 | +7,3 | +4,9 |
+| 50+ | 2023 | +5,7 | +6,3 |
+| 50+ | 2024 | +0,3 | +1,8 |
+| 50+ | 2025 | +3,1 | +4,5 |
+| 250+ | 2022 | +6,1 | +5,3 |
+| 250+ | 2023 | +8,2 | +8,3 |
+| 250+ | 2024 | +0,5 | +1,7 |
+| 250+ | 2025 | +3,4 | +5,8 |
+
+Excesso absoluto médio de 2022 e 2023: até 49 empregados 2,7; 50 ou mais 6,1; 250 ou mais 7,0. Premissa de menor efeito nos maiores: não válida. Porte do CAGED em janeiro e da RAIS em 31/12.
+
+### Reposição e expansão (admissões = desligamentos + saldo; pontos percentuais das admissões de P0)
+
+| Faixa | Grupo | Admissões P0 | Admissões P4 | Var. % | Reposição (p.p.) | Expansão (p.p.) |
+|---|---|---|---|---|---|---|
+| todas | Q1 | 5.757.775 | 6.806.404 | +18,2 | +22,5 | -4,3 |
+| todas | Q5 | 3.947.774 | 4.042.275 | +2,4 | +11,4 | -9,0 |
+| 22-25 | Q1 | 830.425 | 893.815 | +7,6 | +12,4 | -4,7 |
+| 22-25 | Q5 | 781.791 | 691.557 | -11,5 | -0,7 | -10,8 |
+
+### Cinco maiores famílias de cada grupo (22 a 25 anos; todas as idades no artigo)
+
+| Grupo | Família | Ocupação mais frequente | P0 | P4 | Var. % | Parte da variação do grupo % |
+|---|---|---|---|---|---|---|
+| Q1 | 7842 | Alimentador de linha de produção | 200.875 | 223.599 | +11,3 | +35,8 |
+| Q1 | 7170 | Servente de obras | 143.809 | 140.002 | -2,6 | -6,0 |
+| Q1 | 5143 | Faxineiro | 123.085 | 136.431 | +10,8 | +21,1 |
+| Q1 | 7832 | Ajudante de motorista | 77.349 | 91.116 | +17,8 | +21,7 |
+| Q1 | 8485 | Açougueiro | 40.706 | 45.766 | +12,4 | +8,0 |
+| Q1 | demais |  | 244.601 | 256.901 | +5,0 | +19,4 |
+| Q5 | 4110 | Auxiliar de escritório | 300.040 | 271.905 | -9,4 | +31,2 |
+| Q5 | 4221 | Recepcionista. em geral | 99.955 | 102.050 | +2,1 | -2,3 |
+| Q5 | 4223 |  | 93.376 | 62.090 | -33,5 | +34,7 |
+| Q5 | 3541 | Assistente de vendas | 62.215 | 57.039 | -8,3 | +5,7 |
+| Q5 | 2124 | Analista de desenvolvimento de sistemas | 32.319 | 25.454 | -21,2 | +7,6 |
+| Q5 | demais |  | 193.886 | 173.019 | -10,8 | +23,1 |

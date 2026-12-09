@@ -1,0 +1,11 @@
+{
+ "todas": {
+  "rais_todos_2021_2025": -4.923424668538123,
+  "rais_50mais_2021_2025": -3.119296192122045
+ },
+ "22-25": {
+  "rais_todos_2021_2025": -0.2287118875410221,
+  "rais_50mais_2021_2025": -0.9359016868006552
+ },
+ "fontes_adicionais": "saldo acumulado do CAGED e PNAD: ver testes_e35 (taxas com estoque do per\u00edodo) e pnad_resultados"
+}

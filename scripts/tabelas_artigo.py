@@ -319,10 +319,13 @@ linhas = [("Base (Tabela~\\ref{tab:principal})", None),
           ("Sem as 5 maiores famílias do Q1", "concentr_sem_top5_familias_q1"),
           ("Sem as 5 maiores famílias do Q5", "concentr_sem_top5_familias_q5"),
           ("Sem as 5 maiores de cada lado", "concentr_sem_top5_familias_q1_e_q5"),
+          ("Base da Seção N (mesma amostra)", "terceirizacao_com_N_mesma_base"),
           ("Sem a Seção N (terceirização)", "terceirizacao_sem_secao_N"),
+          ("Base do mínimo (mesma amostra)", "minimo39_base_mesma_amostra"),
           ("Controle: fração até 1,25 mínimo", "minimo39_controle_ate125"),
           ("Mordida até 50\\%", "minimo39_estrato_mordida_ate_50"),
           ("Mordida acima de 50\\%", "minimo39_estrato_mordida_acima_50"),
+          ("Base do trabalho em casa (mesma amostra)", "casa_base_mesma_amostra"),
           ("Controle: trabalho em casa (PNAD)", "casa_controle_P0_e_variacao"),
           ("Ocupações com menos de 5\\% em casa", "casa_estrato_abaixo_5pct"),
           ("Decis 9 e 10 dentro de faixas de $\\tau_o$", "suporte_decis9e10_dentro_tau_3faixas")]
@@ -336,3 +339,26 @@ for rotulo, chave in linhas:
     else:
         L.append(f"{rotulo} & {cel(chave, 'todas')} & {cel(chave, '22-25')} \\\\")
 gravar("tab_e38", L)
+
+# ---------------------------------------------------------------- emenda 3.10: início e famílias
+import json as _json
+MR = _json.load(open(RES / "revisao11_mensal_resumo.json"))
+ROTREF = {"nov20_out21": "nov/2020--out/2021", "nov22_out23": "nov/2022--out/2023", "nov23_out24": "nov/2023--out/2024"}
+MES = {1: "jan", 2: "fev", 3: "mar", 4: "abr", 5: "mai", 6: "jun", 7: "jul", 8: "ago", 9: "set", 10: "out", 11: "nov", 12: "dez"}
+L = []
+for ref, rot_ in ROTREF.items():
+    m = MR[f"todas|{ref}"]
+    ba = f"${m['B_menos_A']:+.3f}$ $[{m['B_menos_A_ic'][0]:+.3f};{m['B_menos_A_ic'][1]:+.3f}]$".replace(".", "{,}")
+    fr = f"{100 * m['fracao']:.0f}\\% $[{100 * m['fracao_ic'][0]:.0f};{100 * m['fracao_ic'][1]:.0f}]$"
+    qb = f"{MES[m['quebra'] % 100]}/{m['quebra'] // 100} ({m['quebra_antes_nov22_pct']:.0f}\\% antes de nov/22)"
+    L.append(f"{rot_} & {ba} & {fr} & {qb} \\\\")
+gravar("tab_inicio", L)
+FA = pd.read_csv(RES / "revisao11_familias.csv")
+FA = FA[FA.faixa == "todas"]
+NOMES = {"4223": "Operadores de telemarketing", "2124": "Analistas de sistemas"}
+L = []
+for r in FA.itertuples():
+    nome = "Demais famílias" if r.familia == "demais" else f"{r.familia} ({NOMES.get(r.familia, r.exemplo)})"
+    mil = lambda v: f"{v / 1000:,.0f}".replace(",", ".")
+    L.append(f"Q{r.q} & {nome} & {mil(r.P0)} & {mil(r.P4)} & {num(r.var_pct)} & {num(r.part_variacao_grupo_pct)} \\\\")
+gravar("tab_familias", L)
