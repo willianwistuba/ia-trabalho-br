@@ -50,7 +50,7 @@ jobs:
     timeout-minutes: 360
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 3
       matrix:
         ano: ${{ fromJson(needs.planejar.outputs.anos) }}
     steps:
