@@ -1,7 +1,7 @@
 {
  "series": "IA e Trabalho no Brasil",
  "repo": "https://github.com/willianwistuba/ia-trabalho-br",
- "commit": "1a54390af0e5e427ec2f8519312be04ef62e60c3",
+ "commit": "ccec54311d5ed3793f4843cc14ab9a92e77b2c90",
  "langs_order": [
   "pt",
   "en",
@@ -24,7 +24,7 @@
    "langs": {
     "pt": {
      "title": "Exposição à IA generativa e dinâmica do emprego no Brasil",
-     "abstract": "Comparamos a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT, com os microdados do Novo CAGED (todas as movimentações formais de jan/2020 a out/2026), a RAIS e a PNAD Contínua. A exposição vem do índice da OIT de 2025, levado a 99,5% dos vínculos celetistas por uma correspondência CBO–ISCO validada ocupação a ocupação. O protocolo foi congelado antes da rodada definitiva. Entre nov/2021–out/2022 e nov/2025–out/2026, as admissões no quintil mais exposto cresceram 13,4% menos que no menos exposto (IC 95%: 5,0% a 21,0%), com divergência de 18% entre 22 e 30 anos. A divergência persiste dentro dos setores, cresce com o porte da empresa e com a escolaridade, e se concentra nas ocupações em que o uso da IA é mais de automação. Ela não é maior entre jovens do que entre trabalhadores de 31 a 49 anos. Os desligamentos a pedido caíram junto, e o estoque de ocupados nas ocupações expostas, medido pela PNAD, não caiu em relação às pouco expostas: o padrão é de menor rotatividade, não de perda de emprego. A atribuição à adoção da IA depende de evidência que os dados públicos ainda não oferecem.",
+     "abstract": "Comparamos a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT, com os microdados do Novo CAGED (jan/2020 a out/2026), a RAIS e a PNAD Contínua. A exposição vem do índice da OIT de 2025, levado a 99,5% dos vínculos celetistas por uma correspondência CBO–ISCO validada ocupação a ocupação, e o protocolo foi congelado antes da rodada definitiva. Entre nov/2021–out/2022 e nov/2025–out/2026, as admissões cresceram 18,2% no quintil menos exposto e 2,4% no mais exposto, uma divergência relativa de 13,4% (IC 95%: 5,0% a 21,0%). Entre 22 e 25 anos, as admissões no quintil mais exposto caíram 11,5% em números absolutos. A divergência persiste na comparação dentro dos setores. No teste direto contra a faixa de 31 a 49 anos, o resultado para 22 a 25 anos é inconclusivo, e para 26 a 30 anos os dados descartam diferenças de 10% ou mais. Os desligamentos a pedido também cresceram menos no quintil mais exposto, um padrão compatível com menor rotatividade. A janela anterior ao lançamento é curta, e a extrapolação da tendência prévia produz intervalos que incluem zero; por isso as diferenças não são atribuídas à adoção da IA.",
      "keywords": [
       "inteligência artificial generativa",
       "mercado de trabalho",
@@ -47,14 +47,14 @@
       "S. Holm, A simple sequentially rejective multiple test procedure, Scand.\\ J.\\ Stat.\\ 6, 65 (1979).",
       "D. Lakens, Equivalence tests, Soc.\\ Psychol.\\ Personal.\\ Sci.\\ 8, 355 (2017). https://doi.org/10.1177/1948550617697177",
       "J. Roth, Pretest with caution: event-study estimates after testing for parallel trends, Am.\\ Econ.\\ Rev.\\ Insights 4, 305 (2022). https://doi.org/10.1257/aeri.20210236",
-      "D. Duque, estudo do FGV Ibre com a PNAD Contínua sobre jovens em ocupações expostas à IA (2026), noticiado em https://www.correiodamanha.com.br/economia/correio-economico/2026/04/280061-estudo-mostra-que-ia-ameaca-jovens.html",
+      "D. Duque, Inteligência artificial generativa e mercado de trabalho no Brasil: evidências iniciais sobre ocupação e renda, Blog do Ibre, FGV (27 abr. 2026). https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre",
       "V. M. Peixoto, ocupacoesBR: conversões entre classificações ocupacionais brasileiras e internacionais, pacote R versão 0.8.2 (CRAN). https://cran.r-project.org/package=ocupacoesBR",
       "A. Fischer et al., pyfixest: estimação rápida de modelos com efeitos fixos em Python. https://github.com/py-econometrics/pyfixest"
      ],
      "iso": "por",
-     "pdf": "https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/1a54390af0e5e427ec2f8519312be04ef62e60c3/artigo/IATB-01_pt.pdf",
-     "sha256": "2a4d224d8d266d6d75494c7646f29c926d25808a44e8e9c9e9bb69c2d9df6784",
-     "bytes": 166000
+     "pdf": "https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/ccec54311d5ed3793f4843cc14ab9a92e77b2c90/artigo/IATB-01_pt.pdf",
+     "sha256": "69febbc8cdfc3486cf7c1748ad1122e9bbe0a51c674e23509cb614a05f6daf7f",
+     "bytes": 172710
     }
    },
    "references": [
@@ -71,7 +71,7 @@
     "S. Holm, A simple sequentially rejective multiple test procedure, Scand.\\ J.\\ Stat.\\ 6, 65 (1979).",
     "D. Lakens, Equivalence tests, Soc.\\ Psychol.\\ Personal.\\ Sci.\\ 8, 355 (2017). https://doi.org/10.1177/1948550617697177",
     "J. Roth, Pretest with caution: event-study estimates after testing for parallel trends, Am.\\ Econ.\\ Rev.\\ Insights 4, 305 (2022). https://doi.org/10.1257/aeri.20210236",
-    "D. Duque, estudo do FGV Ibre com a PNAD Contínua sobre jovens em ocupações expostas à IA (2026), noticiado em https://www.correiodamanha.com.br/economia/correio-economico/2026/04/280061-estudo-mostra-que-ia-ameaca-jovens.html",
+    "D. Duque, Inteligência artificial generativa e mercado de trabalho no Brasil: evidências iniciais sobre ocupação e renda, Blog do Ibre, FGV (27 abr. 2026). https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre",
     "V. M. Peixoto, ocupacoesBR: conversões entre classificações ocupacionais brasileiras e internacionais, pacote R versão 0.8.2 (CRAN). https://cran.r-project.org/package=ocupacoesBR",
     "A. Fischer et al., pyfixest: estimação rápida de modelos com efeitos fixos em Python. https://github.com/py-econometrics/pyfixest"
    ],
@@ -82,7 +82,7 @@
      "type": "software"
     },
     {
-     "identifier": "https://github.com/willianwistuba/ia-trabalho-br/tree/1a54390af0e5e427ec2f8519312be04ef62e60c3",
+     "identifier": "https://github.com/willianwistuba/ia-trabalho-br/tree/ccec54311d5ed3793f4843cc14ab9a92e77b2c90",
      "relation": "issupplementedby",
      "type": "software"
     }
