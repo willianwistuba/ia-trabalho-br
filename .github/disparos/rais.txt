@@ -1,2 +1,2 @@
-disparo 2026-12-09T04:59:50Z paralelo para acelerar (emenda 3.3)
-anos=2016,2017,2018
+disparo 2026-12-09T07:57:19Z estoque em estabelecimentos maiores (emenda 3.8)
+anos=2023,2024,2025
