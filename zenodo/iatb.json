@@ -1,6 +1,6 @@
 {
  "repo": "https://github.com/willianwistuba/ia-trabalho-br",
- "commit": "5e839cd9292c47328f7cd969060c18a128f56841",
+ "commit": "553861fb1e922178e9963fb99e30baad9f3fd972",
  "langs_order": [
   "pt",
   "en",
@@ -23,7 +23,7 @@
    "langs": {
     "pt": {
      "title": "Ocupações expostas à IA generativa e o emprego formal no Brasil: admissões e desligamentos de 2022 a 2026",
-     "abstract": "Este artigo descreve a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT (Novo CAGED, RAIS e PNAD Contínua). O estudo é descritivo: compara grupos de ocupações segundo o índice de exposição potencial da OIT e não mede o uso de IA. O teste principal foi congelado antes da rodada definitiva; as demais análises são exploratórias. Entre nov/2021–out/2022 e nov/2025–out/2026, as admissões cresceram 18,2% no quintil menos exposto e 2,4% no mais exposto, uma divergência relativa de 13,4% (IC 95%: 5,0% a 21,0%); entre 22 e 25 anos, as do quintil mais exposto caíram 11,5%. A divergência aparece também dentro de setores e estados e sem as maiores ocupações, e não reproduz uma tendência linear de 2015 a 2019. Ela não cresce de forma regular com a exposição, e o teste direto não mostra que seja maior entre jovens (inconclusivo para 22 a 25 anos). A principal limitação é estrutural: no Brasil, a nota de exposição quase coincide com o uso de computador no trabalho antes da IA generativa (correlação de 0,87) e com a possibilidade de teletrabalho. Com esses controles, a divergência estimada diminui e perde significância, e entre ocupações de teletrabalhabilidade semelhante não há associação negativa com a exposição. Os dados públicos não separam a IA de outras transformações do trabalho de escritório.",
+     "abstract": "Este artigo descreve a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT (Novo CAGED, RAIS e PNAD Contínua). O estudo é descritivo: compara grupos de ocupações segundo o índice de exposição potencial da OIT e não mede a adoção de IA. Entre nov/2021–out/2022 e nov/2025–out/2026, as admissões cresceram 18,2% no quintil menos exposto e 2,4% no mais exposto, uma divergência relativa de 13,4% (IC 95% por bootstrap de famílias de ocupações: 3,5% a 22,4%); entre 22 e 25 anos, as do quintil mais exposto caíram 11,5%. A divergência aparece dentro de setores e estados, sem as maiores ocupações, e não é prevista nem por uma tendência linear de 2015 a 2019 nem por um modelo da sensibilidade das ocupações ao ciclo econômico calibrado antes de 2022, que explica de 10% a 35% dela. Não é maior entre jovens, nos setores mais dependentes de crédito, nem cresce de forma regular com a exposição. O resultado principal é outro: no Brasil, o índice de exposição à IA ordena as ocupações quase como o uso de computador no trabalho antes da IA generativa (correlação de 0,87) e separa trabalho teletrabalhável de presencial; com esses controles, a divergência estimada diminui e perde significância. Índices de exposição à IA podem estar medindo características anteriores à própria tecnologia.",
      "keywords": [
       "inteligência artificial generativa",
       "mercado de trabalho",
@@ -57,12 +57,13 @@
       "J. I. Dingel e B. Neiman, How many jobs can be done at home?, J.\\ Public Econ.\\ 189, 104235 (2020). https://doi.org/10.1016/j.jpubeco.2020.104235",
       "National Center for O*NET Development, O*NET 25.0 Database, Work Activities (ago. 2020). https://www.onetcenter.org/db_releases.html",
       "Banco Central do Brasil, Saldo das operações de crédito por atividade econômica, Sistema Gerenciador de Séries Temporais. https://www3.bcb.gov.br/sgspub/",
-      "IBGE, Contas Nacionais Trimestrais, tabela 1846 do SIDRA. https://sidra.ibge.gov.br/tabela/1846"
+      "IBGE, Contas Nacionais Trimestrais, tabela 1846 do SIDRA. https://sidra.ibge.gov.br/tabela/1846",
+      "Banco Central do Brasil, Índice de Atividade Econômica do Banco Central (IBC-Br), série 24363 do SGS. https://www3.bcb.gov.br/sgspub/"
      ],
      "iso": "por",
-     "pdf": "https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/5e839cd9292c47328f7cd969060c18a128f56841/artigo/IATB-01_pt.pdf",
-     "sha256": "cbda03bf11cdb1fe65340ea709fabe619dcdf63188f2588f12748b22d396ba88",
-     "bytes": 209463
+     "pdf": "https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/553861fb1e922178e9963fb99e30baad9f3fd972/artigo/IATB-01_pt.pdf",
+     "sha256": "ad16fe389a5d228fd0c85b0b4198159a42a986c361ef4700bf33d6e07f538631",
+     "bytes": 214672
     }
    },
    "references": [
@@ -90,7 +91,8 @@
     "J. I. Dingel e B. Neiman, How many jobs can be done at home?, J.\\ Public Econ.\\ 189, 104235 (2020). https://doi.org/10.1016/j.jpubeco.2020.104235",
     "National Center for O*NET Development, O*NET 25.0 Database, Work Activities (ago. 2020). https://www.onetcenter.org/db_releases.html",
     "Banco Central do Brasil, Saldo das operações de crédito por atividade econômica, Sistema Gerenciador de Séries Temporais. https://www3.bcb.gov.br/sgspub/",
-    "IBGE, Contas Nacionais Trimestrais, tabela 1846 do SIDRA. https://sidra.ibge.gov.br/tabela/1846"
+    "IBGE, Contas Nacionais Trimestrais, tabela 1846 do SIDRA. https://sidra.ibge.gov.br/tabela/1846",
+    "Banco Central do Brasil, Índice de Atividade Econômica do Banco Central (IBC-Br), série 24363 do SGS. https://www3.bcb.gov.br/sgspub/"
    ],
    "related": [
     {
@@ -99,7 +101,7 @@
      "type": "software"
     },
     {
-     "identifier": "https://github.com/willianwistuba/ia-trabalho-br/tree/5e839cd9292c47328f7cd969060c18a128f56841",
+     "identifier": "https://github.com/willianwistuba/ia-trabalho-br/tree/553861fb1e922178e9963fb99e30baad9f3fd972",
      "relation": "issupplementedby",
      "type": "software"
     }
