@@ -83,6 +83,7 @@ for r in sb.itertuples():
     out.append(f"| {r.faixa} | {f1(r.efeito_pct)} | {f3(r.p_score)} | {f3(r.p_score_holm) if pd.notna(r.p_score_holm) else '-'} | "
                f"{f3(r.p_assint)} | {f3(r.p_holm_assint)} | {icx} |")
 out.append("")
+out.extend(["Nota (diagnóstico de 9/12/2026): em 14 a 17 anos, o valor-p do *score bootstrap* não é confiável. A divergência depende de uma só família do Q5 (4110, auxiliares de escritório e assistentes administrativos): sem ela, +9,8% e p 0,49. Em todas as faixas, o número efetivo de famílias no escore fica entre 2,6 e 5,0 (arquivo `resultados_v31/revisao13_diagnostico_score_bootstrap.csv`); com quase todo o peso do mesmo lado, como em 14 a 17 anos (95%), a troca aleatória de sinais raramente reproduz o valor observado e o valor-p fica pequeno demais.", ""])
 
 # quebra da RAIS
 qb = pd.read_csv(RES / "rais_quebra_quintil.csv")

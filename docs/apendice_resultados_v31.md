@@ -121,6 +121,8 @@ O protocolo cita 621 famílias com emprego (todas as ocupações com vínculos e
 | 50+ | -8,3 | 0,436 | 0,758 | 0,329 | 0,627 | - |
 | todas | -13,4 | 0,014 | - | 0,002 | 0,002 | [-22,5; -3,9] |
 
+Nota (diagnóstico de 9/12/2026): em 14 a 17 anos, o valor-p do *score bootstrap* não é confiável. A divergência depende de uma só família do Q5 (4110, auxiliares de escritório e assistentes administrativos): sem ela, +9,8% e p 0,49. Em todas as faixas, o número efetivo de famílias no escore fica entre 2,6 e 5,0 (arquivo `resultados_v31/revisao13_diagnostico_score_bootstrap.csv`); com quase todo o peso do mesmo lado, como em 14 a 17 anos (95%), a troca aleatória de sinais raramente reproduz o valor observado e o valor-p fica pequeno demais.
+
 ## 9. Diagnóstico da quebra da RAIS (estoque em 31/12)
 
 Excesso da variação do estoque celetista da RAIS sobre o saldo do Novo CAGED no ano, em % do estoque do ano anterior.
