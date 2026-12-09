@@ -114,3 +114,26 @@ def periodo_tri(ano, tri):
     k = ano - 2022 + (tri == 4).astype(int)
     rot = np.where(k >= -1, np.char.add("P", np.char.replace(k.astype(str), "-", "m")), None)
     return pd.Series(rot, dtype="object")
+
+
+def familia_holm(T):
+    """Família de Holm de cada linha, como no protocolo v3.1:
+    - análises por faixa: as oito faixas etárias de cada análise; a linha 'todas' é o resultado agregado,
+      fora da família (fica com o valor-p bruto);
+    - cortes ('corte_<dim>=<valor>'): as categorias da mesma dimensão, na mesma faixa (Holm dentro da dimensão).
+    Devolve uma Series com o rótulo da família, ou NaN para as linhas fora de qualquer família."""
+    dim = T.analise.str.extract(r"^corte_(\w+)=")[0]
+    fam = np.where(dim.notna(), "corte_" + dim.fillna("") + "|" + T.faixa.astype(str), T.analise)
+    fam = pd.Series(fam, index=T.index, dtype=object)
+    fam[(T.faixa.astype(str) == "todas") & dim.isna()] = np.nan
+    return fam
+
+
+def holm_por_familia(T, col="p"):
+    """Valor-p ajustado por Holm dentro de cada família (familia_holm); fora de família, o bruto."""
+    fam = familia_holm(T)
+    fam[T[col].isna()] = np.nan   # linha sem estimativa (ex.: região ignorada) não entra na família
+    out = T[col].astype(float).copy()
+    for _, idx in fam.dropna().groupby(fam.dropna()).groups.items():
+        out.loc[idx] = holm(T.loc[idx, col].values)
+    return out

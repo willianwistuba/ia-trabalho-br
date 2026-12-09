@@ -14,7 +14,7 @@ import pandas as pd
 import pyfixest as pf
 from scipy import stats
 
-from comum import FAIXAS, faixa, holm, periodo
+from comum import FAIXAS, faixa, holm, holm_por_familia, periodo
 from v31_base import P, PROC, R, cenarios_correspondencia, exposicao, pesos, principal, quintil_por_limiar, quintis_blocos
 
 warnings.filterwarnings("ignore")
@@ -104,10 +104,13 @@ def linha_teste(nome, fx, b, ep, extra=None):
     return r
 
 
-def ajustar(T, chave="analise"):
+def ajustar(T):
+    # Famílias do protocolo (comum.familia_holm): oito faixas por análise, com 'todas' fora da família;
+    # cortes com Holm dentro da dimensão, por faixa. Correção pós-rodada: a versão usada na rodada
+    # definitiva agrupava por 'analise' (nove linhas, com 'todas') e, nos cortes, por categoria.
     T = T.copy()
     for col, nova in (("p", "p_holm"), ("p_tost10", "p_tost10_holm"), ("p_tost5", "p_tost5_holm")):
-        T[nova] = T.groupby(chave)[col].transform(lambda s: pd.Series(holm(s.fillna(1).values), index=s.index))
+        T[nova] = holm_por_familia(T, col)
     T["divergencia"] = T.p_holm < 0.05
     T["equivalencia10"] = T.p_tost10_holm < 0.05
     T["equivalencia5"] = T.p_tost5_holm < 0.05

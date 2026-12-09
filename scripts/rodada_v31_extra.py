@@ -14,7 +14,7 @@ import pyfixest as pf
 import pyreadr
 from scipy import stats
 
-from comum import FAIXAS, faixa, holm, periodo, periodo_tri
+from comum import FAIXAS, faixa, holm, holm_por_familia, periodo, periodo_tri
 from v31_base import P, PROC, R, RAW, exposicao, pesos, principal, quintil_por_limiar, quintis_blocos
 
 warnings.filterwarnings("ignore")
@@ -275,12 +275,12 @@ def gravar_testes(sufixo):
     if not TESTES:
         return
     T = pd.DataFrame(TESTES)
-    T["p_holm"] = T.groupby("analise").p.transform(lambda s: pd.Series(holm(s.fillna(1).values), index=s.index))
+    T["p_holm"] = holm_por_familia(T)  # famílias do protocolo; 'todas' fora (correção pós-rodada)
     salvar(T, f"testes_extra_{sufixo}")
     TESTES = []
 
 
 if TESTES:
     T = pd.DataFrame(TESTES)
-    T["p_holm"] = T.groupby("analise").p.transform(lambda s: pd.Series(holm(s.fillna(1).values), index=s.index))
+    T["p_holm"] = holm_por_familia(T)  # famílias do protocolo; 'todas' fora (correção pós-rodada)
     salvar(T, "testes_extra" if not A.so else f"testes_extra_{A.so.replace(',', '_')}")
