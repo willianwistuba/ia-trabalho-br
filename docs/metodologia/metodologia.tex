@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[brazilian]{babel}
+\usepackage{lmodern}\usepackage{microtype}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem}\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{xcolor}\definecolor{azul}{HTML}{1D3FD8}\definecolor{laranja}{HTML}{E8480C}
+\usepackage[colorlinks=true,urlcolor=azul,linkcolor=azul,citecolor=azul,
+  pdftitle={Metodologia: cruzamentos e análise},pdflang={pt-BR}]{hyperref}
+\usepackage{titlesec}\titleformat{\section}{\large\bfseries\color{azul}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\decisao}[1]{\par\smallskip\noindent\colorbox{laranja!12}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Para decidir:} #1}}\par\smallskip}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Metodologia: cruzamentos e análise}\\[4pt]
+{\large Efeitos da IA generativa sobre o emprego no Brasil}\\[6pt]
+{\small 8 de dezembro de 2026 \textperiodcentered{} documento de trabalho para avaliação}
+\end{center}
+\vspace{4pt}
+\noindent\rule{\linewidth}{0.4pt}
+
+Este documento descreve, passo a passo, como os dados são obtidos, cruzados e analisados no artigo. Ele não traz resultados: o plano foi fixado antes deles, e qualquer mudança posterior fica registrada (seção~\ref{sec:registro}). Os quadros em laranja marcam pontos que dependem de decisão antes da rodada definitiva.
+
+\tableofcontents
+\vspace{6pt}\noindent\rule{\linewidth}{0.4pt}
+
+\section{Pergunta e desenho geral}
+
+\textbf{Pergunta:} há sinais de que a IA generativa esteja afetando o emprego no Brasil, conforme a exposição de cada ocupação à IA? Se há, em quais grupos de trabalhadores?
+
+A pergunta é deliberadamente aberta. O estudo de Stanford que serve de ponto de partida (Brynjolfsson, Chandar e Chen, 2025--2026) encontrou queda concentrada em trabalhadores de 22 a 25 anos nas ocupações mais expostas, mas esse é um \emph{resultado} daquele estudo, e não uma premissa deste. Aqui, idade, sexo, escolaridade, região, setor, porte da empresa, aprendizagem e contrato intermitente entram como cortes com o mesmo peso.
+
+\textbf{Lógica do desenho, em uma frase:} comparar, antes e depois do lançamento do ChatGPT (30/11/2022), a evolução do emprego nas ocupações mais expostas à IA com a evolução nas menos expostas, dentro de cada grupo de trabalhadores.
+
+Um exemplo concreto do que se compara: o número de admissões de jovens de 22 a 25 anos em ocupações como \emph{operador de telemarketing} ou \emph{auxiliar de escritório} (muito expostas) contra o mesmo número em ocupações como \emph{servente de obras} ou \emph{faxineiro} (pouco expostas), no ano anterior ao ChatGPT e em cada ano seguinte. Se as expostas caírem mais que as pouco expostas, depois de descontado tudo o que afeta igualmente as duas, há um sinal compatível com efeito da IA.
+
+\section{Fontes de dados}
+
+\begin{table}[h]\small
+\caption{Bases usadas, o que cada uma mede e para que serve no estudo}
+\begin{tabularx}{\linewidth}{@{}p{2.3cm}LLp{3.2cm}@{}}
+\toprule
+Base & O que traz & Papel no estudo & Período \\
+\midrule
+Novo CAGED (MTE) & Toda admissão e desligamento de vínculo CLT, mês a mês, com CBO, idade exata, sexo, escolaridade, salário, CNAE, município, porte, tipo de desligamento, aprendiz e intermitente & Fluxos: quem entra e quem sai de cada ocupação, por idade & jan/2020 a out/2026 (82 meses) \\
+RAIS vínculos (MTE) & Todos os vínculos formais do ano, inclusive estatutários, com situação em 31/12, idade, CBO, remuneração & Estoque anual de empregos formais; pesos para formar os grupos de exposição & 2019 a 2025 \\
+PNAD Contínua (IBGE) & Amostra domiciliar trimestral, com formais, informais e conta própria; ocupação em COD (base ISCO-08) & Confirmar fora do emprego formal; taxa de ocupação na população & 2019T1 a 2026T3 (31 trimestres) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Como cada base é tratada}
+
+\textbf{Novo CAGED.} Cada mês tem três arquivos: movimentações declaradas no prazo (MOV), declaradas fora do prazo (FOR) e declarações excluídas (EXC). A regra é a do próprio MTE: cada movimentação entra pela competência em que ocorreu, MOV e FOR somam, EXC subtrai. Admissão é saldo $+1$; desligamento, saldo $-1$.
+
+\textbf{RAIS.} Usam-se os vínculos com ``vínculo ativo em 31/12'' igual a 1. A versão pública não tem CNPJ nem CPF, o que impede acompanhar a mesma pessoa ou a mesma empresa ao longo do tempo (ver seção~\ref{sec:stanford}).
+
+\textbf{PNAD Contínua.} Pessoas de 14 a 80 anos, com o peso amostral calibrado do IBGE (V1028). Ocupado é VD4002 = 1. ``Formal'' é empregado com carteira, doméstico com carteira, militar ou estatutário, e empregador ou conta própria que contribui para a previdência.
+
+\subsection{Conferências já feitas com números oficiais}
+
+\begin{itemize}
+\item Novo CAGED, nov/2022: saldo de $+135.495$, idêntico ao divulgado pelo MTE. Saldos anuais de 2021 a 2024 a menos de 1\% dos oficiais (a diferença são declarações fora do prazo entregues depois da divulgação).
+\item RAIS 2020: 46,2 milhões de vínculos ativos em 31/12.
+\item PNAD, 3º trimestre de 2026: 103,6 milhões de ocupados.
+\end{itemize}
+
+\section{Medidas de exposição à IA}
+
+Exposição é uma nota atribuída a cada ocupação que diz quanto das suas tarefas um modelo de linguagem consegue fazer ou acelerar. Ela não mede se a IA está sendo usada no Brasil; mede o potencial de uso.
+
+\begin{table}[h]\small
+\caption{Medidas de exposição e o que cada uma capta}
+\begin{tabularx}{\linewidth}{@{}p{3.4cm}LL@{}}
+\toprule
+Medida & Como foi feita & Uso no estudo \\
+\midrule
+OIT 2025 (Gmyrek et al.) & Cerca de 30 mil tarefas avaliadas por especialistas e por IA; nota média de 0 a 1 por ocupação da ISCO-08, com desvio-padrão e gradiente de exposição & \textbf{Medida principal}: nasce na classificação internacional mais próxima da brasileira \\
+Eloundou et al. 2024 ($\beta$) & GPT-4 avalia cada tarefa da base O*NET (EUA); $\beta$ soma as tarefas que o modelo faz sozinho e metade das que faz com ferramentas & Robustez; é a medida principal do estudo de Stanford \\
+Anthropic Economic Index (uso) & Parcela das conversas reais com o Claude ligadas a cada tarefa O*NET (release de 27/03/2025) & Robustez: uso observado, e não potencial \\
+Anthropic (automação x complementação) & Para cada tarefa, a parcela das conversas em que a IA executa (automação) ou em que ajuda a pessoa a fazer (complementação) & Fato 5: distinguir substituição de apoio \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As medidas concordam bastante: a correlação entre OIT e Eloundou, nas 2.777 ocupações da CBO, é de 0,87; entre OIT e exposição observada da Anthropic, 0,75.
+
+\section{Cruzamentos entre classificações}
+
+O emprego brasileiro está na CBO 2002. A OIT classifica pela ISCO-08, e as medidas americanas, pela O*NET-SOC. Por isso cada ocupação brasileira precisa ser ``traduzida'' até a classificação de cada medida.
+
+\subsection{A cadeia de correspondências}
+
+\begin{table}[h]\small
+\caption{Passos de cada cruzamento e fonte de cada tabela}
+\begin{tabularx}{\linewidth}{@{}p{4.2cm}Lp{2.4cm}@{}}
+\toprule
+Passo & Fonte & Tipo \\
+\midrule
+CBO 2002 $\rightarrow$ ISCO-88 & Tábua oficial CBO2002--CBO94--CIUO88 do MTE (redistribuída pelo pacote \texttt{ocupacoesBR}) & oficial \\
+CBO 2002 sem tábua $\rightarrow$ ISCO-88 & ``Escada'' de prefixos: usa a família (4 dígitos), depois o subgrupo (3) e o subgrupo principal (2) & regra \\
+ISCO-88 $\rightarrow$ ISCO-08 & Ganzeboom e Treiman, ponte padrão da literatura & acadêmica \\
+ISCO-08 $\leftrightarrow$ SOC 2010 & Bureau of Labor Statistics (EUA) & oficial \\
+SOC 2010 $\leftrightarrow$ O*NET-SOC 2010 e 2019 & O*NET Resource Center & oficial \\
+COD (PNAD) $\rightarrow$ ISCO-08 & Estrutura da COD (IBGE) & oficial \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Como as notas viajam de volta.} Para as medidas americanas, a nota de cada ocupação O*NET vira a média simples das ocupações SOC que lhe correspondem, e a de cada ISCO-08, a média das SOC ligadas a ela. Quando a CBO só alcança um código ISCO-08 agregado (por exemplo, \texttt{2500}, ``profissionais de TI'' em geral), a nota é a média dos grupos de base abaixo dele.
+
+\subsection{Exemplos de ponta a ponta}
+
+\begin{itemize}
+\item \textbf{Operador de telemarketing ativo (CBO 422305)} $\rightarrow$ ISCO-08 5244 (vendedores de central de atendimento) $\rightarrow$ OIT 0,61; Eloundou 0,81.
+\item \textbf{Analista de desenvolvimento de sistemas (212405)} $\rightarrow$ ISCO-08 2500 (agregado) $\rightarrow$ média dos grupos 2511 a 2529 $\rightarrow$ OIT 0,54; Eloundou 0,78.
+\item \textbf{Faxineiro (514320)} $\rightarrow$ ISCO-08 9112 $\rightarrow$ OIT 0,12; Eloundou 0,03.
+\end{itemize}
+
+\subsection{Cobertura e a lacuna encontrada}
+
+Pesando pelo emprego formal (RAIS), a cadeia oficial cobre 92\% dos vínculos: 74,5\% com correspondência exata da ocupação, 17,5\% pela escada de prefixos. Ficam \textbf{8\% dos vínculos sem nota}. A causa é que a tábua oficial é de 2002 e a CBO ganhou famílias depois dela. Entre as que ficaram de fora estão famílias grandes: professores de nível médio no ensino fundamental (690 mil vínculos), na educação infantil (351 mil) e motoristas de ônibus (323 mil).
+
+Deixar esses 8\% de fora enviesaria o estudo, porque não são ocupações aleatórias: são, em boa parte, de exposição baixa ou média.
+
+\subsection{Correspondência complementar proposta}
+
+Proposta em duas camadas: (1) correspondência manual para as 33 famílias com mais de 15 mil vínculos, que somam 92\% da lacuna (Tabela~\ref{tab:manual}); (2) para as demais, a ISCO-08 mais frequente, ponderada pelo emprego, entre as ocupações já correspondidas do mesmo subgrupo da CBO (3 dígitos). Forças armadas (famílias 01xx) ficam fora, porque a OIT não atribui nota a elas, e quase não aparecem no CAGED. Policiais e bombeiros militares recebem as notas de policiais e bombeiros civis da ISCO-08.
+
+\begin{longtable}{@{}p{1.0cm}p{6.3cm}p{1.0cm}p{4.6cm}p{0.9cm}@{}}
+\caption{Correspondência manual proposta para as famílias da CBO fora da tábua oficial. Vínculos em milhares (RAIS 2020). Confiança: A = correspondência direta; M = a mais próxima disponível.}\label{tab:manual}\\
+\toprule
+CBO & Família & Vínc. & ISCO-08 proposta & Conf. \\
+\midrule\endfirsthead
+\toprule CBO & Família & Vínc. & ISCO-08 proposta & Conf. \\ \midrule\endhead
+3312 & Professores de nível médio no ensino fundamental & 690 & 2341 Primary school teachers & A \\
+3311 & Professores de nível médio na educação infantil & 351 & 2342 Early childhood educators & A \\
+7824 & Motoristas de ônibus urbanos, metropolitanos e rodoviários & 323 & 8331 Bus and tram drivers & A \\
+0103 & Praças das forças armadas & 290 & excluída & -- \\
+0212 & Cabos e soldados da polícia militar & 228 & 5412 Police officers & A \\
+3341 & Inspetores de alunos e afins & 166 & 5312 Teachers' aides & A \\
+5201 & Supervisores de vendas e de prestação de serviços & 135 & 5222 Shop supervisors & M \\
+5143 & Trabalhadores nos serviços de manutenção de edificações & 113 & 5153 Building caretakers & M \\
+3331 & Instrutores e professores de cursos livres & 106 & 2359 Teaching prof. n.e.c. & M \\
+0211 & Subtenentes e sargentos da polícia militar & 94 & 5412 Police officers & A \\
+2532 & Comercialização e consultoria de serviços bancários & 79 & 2412 Financial advisers & M \\
+3421 & Especialistas em logística de transportes & 75 & 4323 Transport clerks & M \\
+4201 & Supervisores de atendimento ao público e de pesquisa & 75 & 3341 Office supervisors & M \\
+7640 & Trabalhadores polivalentes da confecção de calçados & 72 & 7536 Shoemakers & A \\
+8131 & Operadores de processos químicos e petroquímicos & 63 & 8131 Chemical plant operators & A \\
+7741 & Montadores de móveis e artefatos de madeira & 62 & 7522 Cabinet-makers & A \\
+1231 & Diretores administrativos e financeiros & 57 & 1211 Finance managers & A \\
+0102 & Oficiais das forças armadas & 53 & excluída & -- \\
+1425 & Gerentes de tecnologia da informação & 48 & 1330 ICT services managers & A \\
+7255 & Montadores de veículos automotores & 44 & 8211 Mechanical machinery assemblers & A \\
+2544 & Fiscais de tributos estaduais e municipais & 36 & 3352 Tax officials & A \\
+7610 & Trabalhadores polivalentes das indústrias têxteis & 30 & 8152 Weaving machine operators & M \\
+5193 & Serviços veterinários e estética de animais domésticos & 28 & 5164 Animal care workers & A \\
+1210 & Diretores gerais & 28 & 1120 Managing directors & A \\
+1427 & Gerentes de manutenção e afins & 26 & 1321 Manufacturing managers & M \\
+3321 & Professores leigos no ensino fundamental & 22 & 2341 Primary school teachers & A \\
+0311 & Subtenentes e sargentos do corpo de bombeiros militar & 20 & 5411 Fire-fighters & A \\
+2711 & Chefes de cozinha e afins & 19 & 3434 Chefs & A \\
+5103 & Supervisores dos serviços de proteção e segurança & 19 & 5414 Security guards & M \\
+0312 & Cabos e soldados do corpo de bombeiros militar & 18 & 5411 Fire-fighters & A \\
+5199 & Outros trabalhadores dos serviços & 15 & 5169 Personal services n.e.c. & M \\
+2541 & Auditores fiscais e técnicos da receita federal & 15 & 3352 Tax officials & M \\
+3186 & Desenhistas projetistas da mecânica & 15 & 3118 Draughtspersons & A \\
+\bottomrule
+\end{longtable}
+
+Com a correspondência complementar, a cobertura esperada passa de 92\% para cerca de 99\% dos vínculos civis.
+
+\decisao{aprovar a Tabela~\ref{tab:manual} (ou indicar ajustes, sobretudo nas linhas de confiança M) e a regra do subgrupo para as famílias menores. Alternativa mais conservadora: usar a correspondência complementar só como teste de robustez, mantendo na análise principal apenas a cadeia oficial.}
+
+\section{Construção das variáveis}
+
+\subsection{Grupos de exposição: quintis ponderados pelo emprego}
+
+As ocupações são ordenadas pela nota de exposição e divididas em cinco grupos (quintis), de modo que \emph{cada grupo reúna cerca de 20\% dos vínculos formais} em 31/12/2022, e não 20\% das ocupações. Assim, o quintil 1 reúne os 20\% de empregos menos expostos e o quintil 5, os 20\% mais expostos. Ocupações com a mesma nota ficam sempre no mesmo quintil.
+
+Exemplo: se o país tivesse só três ocupações (A, nota 0,1, com 60 empregos; B, nota 0,4, com 20; C, nota 0,7, com 20), A ficaria nos quintis 1 a 3 (por ter 60\% do emprego, entra no quintil do seu ponto médio, o 2), B no 4 e C no 5. Na prática, com 2.630 ocupações com emprego, cada quintil tem centenas de ocupações.
+
+O ano de 2022 é o último antes do ChatGPT, por isso fixa os pesos: o grupo de cada ocupação não muda depois, mesmo que o emprego nela mude.
+
+Na PNAD, a mesma regra vale com as ocupações COD e os ocupados do 4º trimestre de 2022.
+
+\subsection{Grupos de automação e complementação (Fato 5)}
+
+Entre as ocupações com uso da IA acima da mediana (ponderada pelo emprego) no Anthropic Economic Index, separam-se as do terço superior em automação e as do terço superior em complementação. A comparação é com as ocupações de uso abaixo da mediana. A pergunta é: o emprego cai mais onde a IA executa a tarefa do que onde ela ajuda o trabalhador?
+
+\subsection{Faixas etárias}
+
+14--17, 18--21, 22--25, 26--30, 31--34, 35--40, 41--49 e 50 ou mais. As faixas de 22 em diante seguem o estudo de Stanford, para permitir comparação. As duas primeiras entram porque, no Brasil, a entrada no emprego formal começa antes do fim da faculdade, pela aprendizagem (a partir de 14 anos) e pelo primeiro emprego depois do ensino médio.
+
+\subsection{Períodos de comparação}
+
+Os dados são somados em períodos de 12 meses, de novembro a outubro:
+
+\begin{table}[h]\small\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Período & Meses (CAGED) & Trimestres (PNAD) \\
+\midrule
+Pm1 (pré, controle de tendência) & nov/2020 a out/2021 & 2020T4 a 2021T3 \\
+P0 (\textbf{base}) & nov/2021 a out/2022 & 2021T4 a 2022T3 \\
+P1 & nov/2022 a out/2023 & 2022T4 a 2023T3 \\
+P2 & nov/2023 a out/2024 & 2023T4 a 2024T3 \\
+P3 & nov/2024 a out/2025 & 2024T4 a 2025T3 \\
+P4 (\textbf{teste principal}) & nov/2025 a out/2026 & 2025T4 a 2026T3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Por que 12 meses? Admissões têm sazonalidade forte (picos no início do ano, quedas em dezembro), e cada ocupação tem a sua. Comparar ano contra ano elimina esse problema sem modelagem extra. Por que de novembro a outubro? Porque o último mês disponível do CAGED é out/2026, o que deixa o último período completo, e porque P0 termina um mês antes do ChatGPT. Os anos de 2020 (pandemia) ficam fora do modelo e aparecem só nos gráficos descritivos. A RAIS, que é anual, usa o estoque de 31/12 de cada ano, com base em 31/12/2022.
+
+\section{Resultados medidos}
+
+\begin{enumerate}
+\item \textbf{Estoque formal (RAIS):} vínculos ativos em 31/12, por ocupação e faixa etária. Responde aos Fatos 1 a 3 (há queda geral? há queda em algum grupo? ela cresce com o tempo?).
+\item \textbf{Admissões e desligamentos (CAGED):} somas de 12 meses por ocupação e faixa. Responde ao Fato 4 (se houver queda, ela vem de menos contratações ou de mais demissões?). O CAGED permite ainda separar o desligamento a pedido, sem justa causa e por fim de contrato.
+\item \textbf{Ocupados na PNAD:} total, formais e informais. Verifica se a mudança no emprego formal é só migração para a informalidade.
+\item \textbf{Salário real de admissão (CAGED):} mediana por célula, deflacionada pelo IPCA. Responde ao Fato 6 (o ajuste vem pelo emprego ou pelo salário?).
+\end{enumerate}
+
+\section{Modelo estatístico}
+
+\subsection{A ideia, sem fórmula}
+
+Para cada faixa etária, o modelo responde: ``em cada período, quanto o emprego (ou as admissões) do quintil 5 mudou em relação ao do quintil 1, descontada a diferença que já existia entre eles no período-base?''. É um estudo de eventos com diferenças em diferenças.
+
+Dois tipos de ``desconto'' fazem a comparação ser justa:
+\begin{itemize}
+\item \textbf{Efeito fixo de ocupação:} cada ocupação tem o seu tamanho. O modelo olha só a variação de cada uma, não o nível. Exemplo: a ocupação de auxiliar de escritório é enorme, mas o que interessa é se ela cresceu ou encolheu.
+\item \textbf{Efeito fixo de período:} tudo o que atingiu todas as ocupações ao mesmo tempo (juros, recuperação pós-pandemia, salário mínimo) sai da conta.
+\end{itemize}
+
+\subsection{A fórmula}
+
+Para cada faixa etária $a$, estima-se por Poisson com efeitos fixos (PPML):
+\begin{equation}
+\mathbb{E}[y_{o,t}] = \exp\Big(\alpha_o + \gamma_t + \sum_{q=2}^{5}\ \sum_{t\neq \mathrm{P0}} \beta_{q,t}\cdot \mathbb{1}\{\text{quintil}(o)=q\}\cdot \mathbb{1}\{t\}\Big),
+\end{equation}
+em que $y_{o,t}$ é o estoque, as admissões ou os desligamentos da ocupação $o$ no período $t$; $\alpha_o$ é o efeito fixo de ocupação; $\gamma_t$, o de período; e $\beta_{q,t}$ é o coeficiente de interesse.
+
+\textbf{Como ler $\beta$:} $\beta_{5,\mathrm{P4}} = -0{,}10$ significa que, de P0 para P4, o quintil 5 variou cerca de 10\% a menos que o quintil 1 (com precisão, $e^{-0{,}10}-1 = -9{,}5\%$). Zero significa evolução igual.
+
+\textbf{Por que Poisson, e não regressão em logaritmo?} Porque muitas células têm zero (ocupações pequenas sem nenhuma admissão de jovens num período). O logaritmo de zero não existe; a regressão de Poisson lida com zeros e continua estimando variações percentuais. É o mesmo método do estudo de Stanford.
+
+\textbf{Erros-padrão:} agrupados por família da CBO (4 dígitos), porque ocupações da mesma família sofrem choques parecidos. Agrupar só por ocupação daria intervalos falsamente estreitos.
+
+\decisao{agrupamento por família CBO (cerca de 600 grupos, mais conservador) ou por ocupação (cerca de 2.600 grupos, intervalos mais estreitos). A proposta é família.}
+
+\subsection{Variante com setor}
+
+Uma segunda versão acrescenta efeitos fixos de \emph{seção CNAE $\times$ período}, para descontar choques de setor (por exemplo, um ano ruim para o comércio). Ela substitui, em parte, os efeitos fixos de empresa do estudo de Stanford, que exigiriam a RAIS identificada.
+
+\section{Inferência e critério para afirmar efeito}
+
+\begin{itemize}
+\item \textbf{Intervalo de 95\%} em toda estimativa publicada.
+\item \textbf{Teste principal:} $\beta_{5,\mathrm{P4}}$, por faixa etária (8 testes).
+\item \textbf{Correção de Holm} para as 8 faixas. Com 8 testes a 5\%, a chance de ao menos um falso positivo passaria de 30\%; Holm devolve essa chance a 5\%. Funciona assim: ordena-se os valores-p do menor para o maior; o menor é comparado com $0{,}05/8$, o segundo com $0{,}05/7$, e assim por diante, parando no primeiro que não passa.
+\item \textbf{Pré-tendência:} $\beta_{5,\mathrm{Pm1}}$. Se os grupos já divergiam antes do ChatGPT no mesmo sentido, uma divergência depois não pode ser atribuída à IA sem ressalva.
+\item \textbf{Cortes} (sexo, instrução etc.): Holm dentro de cada dimensão.
+\end{itemize}
+
+\textbf{Critério fixado antes dos resultados:} só se afirma divergência quando o intervalo de 95\% do teste principal exclui zero depois da correção de Holm \emph{e} a pré-tendência não aponta no mesmo sentido. Fora disso, o texto diz que o padrão é compatível com ausência de efeito, ou que é inconclusivo, e informa o tamanho de efeito que os dados conseguem descartar. Resultados nulos são publicados.
+
+\section{Robustez e cortes}
+
+\begin{enumerate}
+\item Medidas alternativas: Eloundou $\beta$, uso no Anthropic Economic Index, exposição observada.
+\item Sem as ocupações de TI (famílias 2121 a 2124, 3171, 3172 e 1425), para ver se o resultado depende delas.
+\item Só ocupações com correspondência exata da CBO com a ISCO (sem a escada nem a correspondência complementar).
+\item Sem aprendizes e sem contratos intermitentes.
+\item Efeitos fixos de escolaridade $\times$ período.
+\item PNAD, incluindo informais.
+\item Cortes: sexo; quatro níveis de instrução; cinco regiões; seções CNAE com mais de 50 mil admissões; porte do estabelecimento; aprendiz; intermitente.
+\end{enumerate}
+
+\section{Diferenças em relação ao estudo de Stanford}\label{sec:stanford}
+
+\begin{table}[h]\small
+\begin{tabularx}{\linewidth}{@{}p{3cm}LL@{}}
+\toprule
+Aspecto & Stanford (EUA) & Este estudo (Brasil) \\
+\midrule
+Dados & Folha de pagamento de clientes da ADP (amostra, milhões de pessoas), com identificação de empresa e pessoa & Registros administrativos de todo o emprego formal (CAGED e RAIS públicos), sem identificação; PNAD para os informais \\
+Unidade & Pessoa e empresa ao longo do tempo & Célula ocupação $\times$ idade $\times$ período \\
+Efeitos fixos de empresa & Sim & Não (substituídos por setor $\times$ período) \\
+Fluxos & Inferidos do painel & Observados diretamente, com o tipo de desligamento \\
+Informalidade & Não se aplica & Medida pela PNAD \\
+Faixas etárias & A partir de 22 anos & A partir de 14 anos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitações conhecidas}
+
+\begin{itemize}
+\item \textbf{Sem dado de pessoa nem de empresa.} Não dá para saber se o mesmo jovem mudou de ocupação ou de empresa; só se as contagens mudaram.
+\item \textbf{Exposição é potencial.} As medidas dizem o que a IA conseguiria fazer em cada ocupação, não quanto as empresas brasileiras de fato adotaram.
+\item \textbf{Notas importadas.} As notas americanas passam por duas ou três tabelas de correspondência; cada passagem acrescenta ruído. Por isso a medida principal é a da OIT, que já nasce na ISCO-08.
+\item \textbf{Poder estatístico.} Com erros agrupados por família, efeitos pequenos (abaixo de uns 10\%) podem não ser detectáveis. O texto informará sempre o intervalo, para mostrar o que foi descartado e o que não foi.
+\item \textbf{Outras causas simultâneas.} Juros altos, reforma do ensino médio, mudanças na aprendizagem e no trabalho por plataformas afetam ocupações de forma desigual. Os efeitos fixos e os cortes reduzem, mas não eliminam, esse risco.
+\end{itemize}
+
+\section{Pontos para decisão antes da rodada definitiva}
+
+\begin{enumerate}
+\item A correspondência complementar da Tabela~\ref{tab:manual} entra na análise principal ou só como robustez?
+\item Erros agrupados por família CBO ou por ocupação?
+\item O índice da OIT fica como medida principal, ou a principal deve ser a de Eloundou, para comparação direta com Stanford?
+\item As faixas 14--17 e 18--21 entram no teste principal (e na correção de Holm) ou ficam como análise complementar?
+\item O teste principal usa só o último período (P4) ou a média de P1 a P4?
+\end{enumerate}
+
+\section{Registro de alterações}\label{sec:registro}
+
+\textbf{8/12/2026.} Os primeiros modelos usavam trimestres com efeitos fixos de ocupação $\times$ trimestre do ano. Essa combinação deixava parte dos coeficientes sem identificação (alguns caíam por colinearidade) e misturava sazonalidade com tendência; numa rodada exploratória, produziu uma queda aparente de 11\% nas admissões de jovens que desaparece com a especificação correta. A especificação passou para períodos de 12 meses (seção 5.4). A mudança foi feita antes da rodada definitiva e consta do plano publicado no repositório.
+
+\section*{Referências}
+\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=*]
+\item E. Brynjolfsson, B. Chandar e R. Chen. \emph{Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence}. Stanford Digital Economy Lab, 2025 (versão de agosto de 2026).
+\item P. Gmyrek et al. \emph{Generative AI and Jobs: A Refined Global Index of Occupational Exposure}. ILO Working Paper 140. Genebra: OIT, 2025.
+\item T. Eloundou, S. Manning, P. Mishkin e D. Rock. GPTs are GPTs: Labor market impact potential of LLMs. \emph{Science} 384(6702), 2024.
+\item K. Handa et al. \emph{Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations}. Anthropic, 2025.
+\item H. B. G. Ganzeboom e D. J. Treiman. \emph{International Stratification and Mobility File: Conversion Tools}. Amsterdam, Department of Social Research Methodology.
+\item Ministério do Trabalho e Emprego. Microdados do Novo CAGED e da RAIS. PDET.
+\item IBGE. Pesquisa Nacional por Amostra de Domicílios Contínua, microdados trimestrais.
+\item J. M. C. Santos Silva e S. Tenreyro. The log of gravity. \emph{Review of Economics and Statistics} 88(4), 641--658, 2006.
+\item S. Holm. A simple sequentially rejective multiple test procedure. \emph{Scandinavian Journal of Statistics} 6(2), 65--70, 1979.
+\end{enumerate}
+
+\end{document}
