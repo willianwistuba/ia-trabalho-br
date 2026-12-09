@@ -1,0 +1,94 @@
+cbo2002,titulo_cbo,isco08,titulo_isco08,confianca,justificativa
+331205,Professor de nível médio no ensino fundamental,2341,Primary school teachers,A,Docência nos anos iniciais do fundamental; a ISCO-08 não separa por escolaridade do docente
+331105,Professor de nível médio na educação infantil,2342,Early childhood educators,A,Docência na educação infantil
+331110,Auxiliar de desenvolvimento infantil,5311,Child care workers,A,Cuidado de crianças sem função docente
+332105,Professor leigo no ensino fundamental,2341,Primary school teachers,A,Docência nos anos iniciais sem habilitação; mesma tarefa
+782410,Motorista de ônibus urbano,8331,Bus and tram drivers,A,Correspondência direta
+782405,Motorista de ônibus rodoviário,8331,Bus and tram drivers,A,Correspondência direta
+782415,Motorista de trólebus,8331,Bus and tram drivers,A,Correspondência direta
+021205,Cabo da polícia militar,5412,Police officers,A,Policiamento ostensivo; a ISCO-08 classifica a polícia militarizada com a polícia quando a função é policial
+021210,Soldado da polícia militar,5412,Police officers,A,Idem
+021110,Sargento da polícia militar,5412,Police officers,A,Idem
+021105,Subtenente da polícia militar,5412,Police officers,A,Idem
+031110,Sargento bombeiro militar,5411,Fire-fighters,A,Combate a incêndio e salvamento
+031105,Subtenente bombeiro militar,5411,Fire-fighters,A,Idem
+031210,Soldado bombeiro militar,5411,Fire-fighters,A,Idem
+031205,Cabo bombeiro militar,5411,Fire-fighters,A,Idem
+334110,Inspetor de alunos de escola pública,5312,Teachers' aides,A,Apoio disciplinar e de supervisão de alunos
+334105,Inspetor de alunos de escola privada,5312,Teachers' aides,A,Idem
+334115,Monitor de transporte escolar,5312,Teachers' aides,M,Acompanha alunos no transporte; alternativa 5311
+520110,Supervisor de vendas comercial,3322,Commercial sales representatives,M,A ISCO-08 classifica supervisores com os supervisionados; equipes de venda comercial são 3322
+520105,Supervisor de vendas de serviços,3322,Commercial sales representatives,M,Idem
+514310,Auxiliar de manutenção predial,5153,Building caretakers,M,Pequenos reparos e conservação de edifícios; irmãos da família vão para 7133 e 9112
+514330,Limpador de piscinas,9129,Other cleaning workers,A,Limpeza especializada
+333105,Instrutor de auto-escola,5165,Driving instructors,A,Correspondência direta
+333110,Instrutor de cursos livres,2359,Teaching professionals not elsewhere classified,M,Ensino fora do sistema regular
+333115,Professores de cursos livres,2359,Teaching professionals not elsewhere classified,M,Idem
+253215,Gerente de contas - pessoa física e jurídica,2412,Financial and investment advisers,M,Relacionamento e aconselhamento financeiro a clientes bancários; alternativa 3312
+253225,Operador de negócios,3311,Securities and finance dealers and brokers,M,Operação de produtos financeiros
+253210,Gerente de clientes especiais (private),2412,Financial and investment advisers,A,Aconselhamento de investimentos
+253220,Gerente de grandes contas (corporate),2412,Financial and investment advisers,M,Idem
+253205,Gerente de captação (fundos e investimentos institucionais),2412,Financial and investment advisers,M,Idem
+342125,Tecnólogo em logística de transporte,3331,Clearing and forwarding agents,M,Organização de transporte de cargas; alternativa 4323
+342110,Operador de transporte multimodal,3331,Clearing and forwarding agents,A,Correspondência direta
+342105,Analista de transporte em comércio exterior,3331,Clearing and forwarding agents,A,Correspondência direta
+342120,Afretador,3324,Trade brokers,M,Intermediação de fretes
+342115,Controlador de serviços de máquinas e veículos,4323,Transport clerks,M,Controle operacional de frota
+420135,Supervisor de telemarketing e atendimento,3341,Office supervisors,M,Supervisão de trabalhadores de apoio administrativo e atendimento
+420105,Supervisor de caixas e bilheteiros (exceto caixa de banco),3341,Office supervisors,M,Idem
+420125,Supervisor de recepcionistas,3341,Office supervisors,A,Idem
+420110,Supervisor de cobrança,3341,Office supervisors,A,Idem
+420120,Supervisor de entrevistadores e recenseadores,3341,Office supervisors,A,Idem
+420130,Supervisor de telefonistas,3341,Office supervisors,A,Idem
+123105,Diretor administrativo,1219,Business services and administration managers not elsewhere classified,A,Direção administrativa
+123110,Diretor administrativo e financeiro,1211,Finance managers,M,Função mista; prevalece a financeira
+123115,Diretor financeiro,1211,Finance managers,A,Correspondência direta
+813125,Operador de produção (química petroquímica e afins),8131,Chemical products plant and machine operators,A,Correspondência direta
+813115,Operador de extrusora (química petroquímica e afins),8131,Chemical products plant and machine operators,A,Idem
+813120,Operador de processo (química petroquímica e afins),8131,Chemical products plant and machine operators,A,Idem
+813130,Técnico de operação (química petroquímica e afins),3133,Chemical processing plant controllers,A,Nível técnico
+813110,Operador de calandra (química petroquímica e afins),8131,Chemical products plant and machine operators,A,Idem
+813105,Cilindrista (petroquímica e afins),8131,Chemical products plant and machine operators,A,Idem
+774105,Montador de móveis e artefatos de madeira,7522,Cabinet-makers and related workers,M,Montagem de móveis; alternativa 8219
+764005,Trabalhador polivalente da confecção de calçados,7536,Shoemakers and related workers,A,Correspondência direta
+761005,Operador polivalente da indústria têxtil,8159,Textile fur and leather products machine operators not elsewhere classified,M,Função polivalente em máquinas têxteis
+142520,Gerente de projetos de tecnologia da informação,1330,Information and communications technology services managers,A,Correspondência direta
+142510,Gerente de desenvolvimento de sistemas,1330,Information and communications technology services managers,A,Idem
+142530,Gerente de suporte técnico de tecnologia da informação,1330,Information and communications technology services managers,A,Idem
+142515,Gerente de operação de tecnologia da informação,1330,Information and communications technology services managers,A,Idem
+142505,Gerente de infraestrutura de tecnologia da informação,1330,Information and communications technology services managers,A,Idem
+142535,Tecnólogo em gestão da tecnologia da informação,1330,Information and communications technology services managers,M,Formação gerencial em TI
+725505,Montador de veículos (linha de montagem),8211,Mechanical machinery assemblers,A,Correspondência direta
+725510,Operador de time de montagem,8211,Mechanical machinery assemblers,A,Idem
+254410,Fiscal de tributos municipal,3352,Government tax and excise officials,A,Correspondência direta
+254405,Fiscal de tributos estadual,3352,Government tax and excise officials,A,Idem
+254415,Técnico de tributos estadual,3352,Government tax and excise officials,A,Idem
+254420,Técnico de tributos municipal,3352,Government tax and excise officials,A,Idem
+254105,Auditor-fiscal da receita federal,3352,Government tax and excise officials,M,A ISCO-08 não tem grupo próprio para auditor tributário de nível superior
+254110,Técnico da receita federal,3352,Government tax and excise officials,A,Correspondência direta
+519320,Tosador de animais domésticos,5164,Pet groomers and animal care workers,A,Correspondência direta
+519315,Banhista de animais domésticos,5164,Pet groomers and animal care workers,A,Idem
+519310,Esteticista de animais domésticos,5164,Pet groomers and animal care workers,A,Idem
+519305,Auxiliar de veterinário,3240,Veterinary technicians and assistants,A,Correspondência direta
+121010,Diretor geral de empresa e organizações (exceto de interesse público),1120,Managing directors and chief executives,A,Correspondência direta
+121005,Diretor de planejamento estratégico,1213,Policy and planning managers,A,Correspondência direta
+142705,Gerente de projetos e serviços de manutenção,1219,Business services and administration managers not elsewhere classified,M,A ISCO-08 não tem gerente de manutenção; alternativa 1321
+142710,Tecnólogo em sistemas biomédicos,3119,Physical and engineering science technicians not elsewhere classified,M,Manutenção de equipamentos médicos
+271105,Chefe de cozinha,3434,Chefs,A,Correspondência direta
+271110,Tecnólogo em gastronomia,3434,Chefs,A,Idem
+510310,Supervisor de vigilantes,5414,Security guards,A,Supervisores classificados com os supervisionados
+510305,Supervisor de bombeiros,5411,Fire-fighters,A,Idem
+252715,Analista de logistica,2421,Management and organization analysts,M,Análise de processos logísticos; alternativa 1324
+252705,Analista de pcp (programação e controle da produção),4322,Production clerks,M,Programação e controle da produção
+252725,Analista de gestão de estoque,4321,Stock clerks,M,Controle de estoques em nível analítico
+252710,Analista de planejamento de materias,4322,Production clerks,M,Idem
+252720,Analista de projetos logisticos,2421,Management and organization analysts,M,Idem
+519210,Selecionador de material reciclável,9612,Refuse sorters,A,Correspondência direta
+519205,Catador de material reciclável,9612,Refuse sorters,A,Idem
+519215,Operador de prensa de material reciclável,9612,Refuse sorters,M,Alternativa 8189
+318610,Desenhista projetista mecânico,3118,Draughtspersons,A,Correspondência direta
+318605,Desenhista projetista de máquinas,3118,Draughtspersons,A,Idem
+318510,Desenhista projetista de construção civil,3118,Draughtspersons,A,Idem
+318505,Desenhista projetista de arquitetura,3118,Draughtspersons,A,Idem
+519910,Controlador de pragas,7544,Fumigators and other pest and weed controllers,A,Correspondência direta
+519930,Lavador de garrafas vidros e outros utensílios,9412,Kitchen helpers,M,Lavagem de utensílios

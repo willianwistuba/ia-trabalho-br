@@ -13,6 +13,7 @@ import pandas as pd
 
 COLS = [  # (início 1-based, largura, nome)
     (1, 4, "ano"), (5, 1, "tri"), (6, 2, "uf"), (12, 9, "upa"), (21, 7, "estrato"),
+    (28, 2, "v1008"), (30, 2, "v1014"), (91, 2, "v2003"), (186, 1, "v4019"),
     (50, 15, "peso"), (95, 1, "sexo"), (104, 3, "idade"), (152, 4, "cod"), (158, 5, "cnae_dom"),
     (405, 1, "instrucao"), (410, 1, "vd4002"), (417, 2, "vd4009"), (419, 2, "vd4010"),
     (423, 1, "vd4012"), (427, 8, "renda_hab"),
@@ -26,7 +27,7 @@ for z in sorted(src.glob("PNADC_*.zip")):
         with zf.open(zf.namelist()[0]) as f:
             df = pd.read_fwf(f, colspecs=[(a - 1, a - 1 + w) for a, w, _ in COLS],
                              names=[n for *_, n in COLS], dtype=str)
-    for c in ("ano", "tri", "uf", "sexo", "idade", "instrucao", "vd4002", "vd4009", "vd4010", "vd4012"):
+    for c in ("ano", "tri", "uf", "sexo", "idade", "instrucao", "vd4002", "vd4009", "vd4010", "vd4012", "v4019", "v1014"):
         df[c] = pd.to_numeric(df[c], errors="coerce").astype("Int16")
     df["peso"] = pd.to_numeric(df["peso"], errors="coerce").astype("float32")
     df["renda_hab"] = pd.to_numeric(df["renda_hab"], errors="coerce").astype("float32")

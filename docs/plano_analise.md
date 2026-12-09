@@ -1,4 +1,6 @@
-# Plano de análise (fixado antes dos resultados)
+# Plano de análise, versão 1 (substituída)
+
+> **Substituído pela versão 2**, em `docs/metodologia/protocolo_v2.pdf` (fonte em `protocolo_v2.tex`): protocolo congelado após exploração inicial e antes da rodada definitiva, com o registro completo das versões 0, 1 e 2. O texto abaixo fica preservado como histórico.
 
 Registrado em 8 de dezembro de 2026, antes de calcular qualquer comparação entre grupos de exposição. Mudanças posteriores ficam anotadas no fim, com data e motivo.
 

@@ -46,6 +46,16 @@ COPY (
 ) TO '{out}/caged_cbo_idade.parquet' (FORMAT parquet, COMPRESSION zstd)
 """)
 
+# versão de "primeira divulgação": só declarações no prazo (MOV), mesma maturação para todos os meses
+con.execute(f"""
+COPY (
+  SELECT competencia_mov AS comp, cbo2002, LEAST(GREATEST(idade, 14), 80)::SMALLINT AS idade,
+         SUM((saldo = 1)::INT) AS adm, SUM((saldo = -1)::INT) AS desl
+  FROM mov WHERE arquivo = 'MOV' AND idade IS NOT NULL AND cbo2002 IS NOT NULL
+  GROUP BY ALL
+) TO '{out}/caged_cbo_idade_mov.parquet' (FORMAT parquet, COMPRESSION zstd)
+""")
+
 faixa = """CASE WHEN idade < 18 THEN '14-17' WHEN idade <= 21 THEN '18-21' WHEN idade <= 25 THEN '22-25'
                 WHEN idade <= 30 THEN '26-30' WHEN idade <= 34 THEN '31-34' WHEN idade <= 40 THEN '35-40'
                 WHEN idade <= 49 THEN '41-49' ELSE '50+' END"""

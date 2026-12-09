@@ -41,7 +41,8 @@ anos = [r[0] for r in con.execute("SELECT DISTINCT ano FROM v ORDER BY 1").fetch
 con.execute(f"""CREATE TABLE a AS SELECT ano, cbo2002, idade::SMALLINT AS idade, COUNT(*) AS vinc,
   SUM(CASE WHEN remun_dezembro_nom > 0 THEN remun_dezembro_nom END) AS soma_rem,
   COUNT(CASE WHEN remun_dezembro_nom > 0 THEN 1 END) AS n_rem,
-  COUNT(CASE WHEN tipo_vinculo IN (30, 31, 35) THEN 1 END) AS vinc_estatutario
+  COUNT(CASE WHEN tipo_vinculo IN (30, 31, 35) THEN 1 END) AS vinc_estatutario,
+  COUNT(CASE WHEN tipo_vinculo IN (10, 15, 20, 25, 50, 55, 60, 65, 70, 75, 90, 95, 96, 97) THEN 1 END) AS vinc_clt
   FROM v GROUP BY ALL""")
 
 faixa = """CASE WHEN idade < 18 THEN '14-17' WHEN idade <= 21 THEN '18-21' WHEN idade <= 25 THEN '22-25'
