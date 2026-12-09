@@ -130,10 +130,14 @@ def familia_holm(T):
 
 
 def holm_por_familia(T, col="p"):
-    """Valor-p ajustado por Holm dentro de cada família (familia_holm); fora de família, o bruto."""
+    """Valor-p ajustado por Holm dentro de cada família (familia_holm); fora de família, o bruto.
+    Trabalha por posição (índice reiniciado), para não errar com índices duplicados de tabelas concatenadas."""
+    idx_orig = T.index
+    T = T.reset_index(drop=True)
     fam = familia_holm(T)
     fam[T[col].isna()] = np.nan   # linha sem estimativa (ex.: região ignorada) não entra na família
     out = T[col].astype(float).copy()
     for _, idx in fam.dropna().groupby(fam.dropna()).groups.items():
         out.loc[idx] = holm(T.loc[idx, col].values)
+    out.index = idx_orig
     return out

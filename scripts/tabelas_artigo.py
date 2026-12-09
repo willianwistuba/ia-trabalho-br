@@ -187,13 +187,40 @@ for g in (2, 3, 4, 5):
     L.append(f"Q{g} & " + " & ".join(cel) + " \\\\")
 gravar("tab_gradiente", L)
 
-# ---------------------------------------------------------------- Emenda 3.2: controle por teletrabalho
+# ---------------------------------------------------------------- Emenda 3.2: controle por teletrabalho (com intervalos)
 TT = pd.read_csv(RES / "testes_teletrabalho_v32.csv").set_index(["analise", "faixa"])
 L = []
 for fx in ["22-25", "26-30", "31-34", "35-40", "todas"]:
-    a = TT.loc[("tele_base_mesma_amostra", fx)]
-    b = TT.loc[("tele_tele_continuo", fx)]
-    c = TT.loc[("tele_tele_quartil", fx)]
-    L.append(f"{rot(fx)} & {num(a.efeito_pct)} ({pv(a.p_holm)}) & {num(b.efeito_pct)} ({pv(b.p_holm)}) & {num(c.efeito_pct)} ({pv(c.p_holm)}) \\\\")
+    cel = []
+    for a in ("tele_base_mesma_amostra", "tele_tele_continuo", "tele_tele_quartil"):
+        r = TT.loc[(a, fx)]
+        cel.append(f"{num(r.efeito_pct)} {ic(r.ic95_inf, r.ic95_sup)} & {pv(r.p_holm)}")
+    L.append(f"{rot(fx)} & " + " & ".join(cel) + " \\\\")
 gravar("tab_tele", L)
-print("theta todas:", TT.loc[("tele_tele_continuo", "todas")][["theta_tau_P4", "ep_theta_tau_P4"]].to_dict())
+
+# ---------------------------------------------------------------- Emendas 3.3 e 3.4: explicações alternativas
+ALT = pd.concat([pd.read_csv(RES / "testes_alternativas_v33.csv"), pd.read_csv(RES / "testes_revisao6_v34.csv")]).set_index(["analise", "faixa"])
+LOO = pd.read_csv(RES / "influencia_loo.csv")
+VAR = [("Principal (Q5 contra Q1)", None),
+       ("Q5 contra Q3", "ref_q5_vs_q3"),
+       ("Sem telemarketing (família 4223)", "infl_sem_telemarketing_4223"),
+       ("Sem as cinco maiores ocupações do Q5", "infl_sem_top5_q5"),
+       ("Admissões somadas por família da CBO", "familia_cbo_agregada"),
+       ("Dentro da divisão da CNAE", "divisao_dentro"),
+       ("Controle de recuperação no ano-base", "rev_controle_g")]
+L = []
+for nome, a in VAR:
+    cel = []
+    for fx in ("todas", "22-25"):
+        r = pr.loc[fx] if a is None else ALT.loc[(a, fx)]
+        cel.append(f"{num(r.efeito_pct)} & {pv(r.p_holm)}")
+    L.append(f"{nome} & " + " & ".join(cel) + " \\\\")
+cel = []
+for fx in ("todas", "22-25"):
+    g = LOO[LOO.faixa == fx]
+    lo, hi = 100 * (np.exp(g.beta_sem.min()) - 1), 100 * (np.exp(g.beta_sem.max()) - 1)
+    cel.append(f"${lo:+.1f}$ a ${hi:+.1f}$".replace(".", "{,}") + " & ")
+L.append("Retirando uma ocupação por vez (mín.\\ a máx.) & " + " & ".join(cel) + " \\\\")
+gravar("tab_alt", L)
+
+
