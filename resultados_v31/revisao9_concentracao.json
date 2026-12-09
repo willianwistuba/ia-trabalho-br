@@ -1,0 +1,62 @@
+{
+ "todas": {
+  "contraste_pct": -13.381523771957937,
+  "familias_para_metade": 3,
+  "familias_para_zero": 7,
+  "adm_retiradas_metade_pct": 28.752785071762364,
+  "adm_retiradas_zero_pct": 36.51508584997695,
+  "mediana_familia_q5": -0.03741933160734975,
+  "mediana_familia_q1": 0.043765648842013075,
+  "top5_ocup_q1": {
+   "514320": "Faxineiro",
+   "784205": "Alimentador de linha de produção",
+   "717020": "Servente de obras",
+   "715210": "Pedreiro",
+   "783225": "Ajudante de motorista"
+  },
+  "top5_familias_q1": [
+   "5143",
+   "7842",
+   "7170",
+   "7832",
+   "7152"
+  ],
+  "top5_familias_q5": [
+   "4110",
+   "4221",
+   "4223",
+   "3541",
+   "2124"
+  ]
+ },
+ "22-25": {
+  "contraste_pct": -17.81546702015944,
+  "familias_para_metade": 7,
+  "familias_para_zero": 15,
+  "adm_retiradas_metade_pct": 35.736936716049726,
+  "adm_retiradas_zero_pct": 51.155183219351585,
+  "mediana_familia_q5": -0.1704112006990386,
+  "mediana_familia_q1": -0.026829322033202697,
+  "top5_ocup_q1": {
+   "784205": "Alimentador de linha de produção",
+   "717020": "Servente de obras",
+   "514320": "Faxineiro",
+   "783225": "Ajudante de motorista",
+   "783210": "Carregador (armazém)"
+  },
+  "top5_familias_q1": [
+   "7842",
+   "7170",
+   "5143",
+   "7832",
+   "8485"
+  ],
+  "top5_familias_q5": [
+   "4110",
+   "4221",
+   "4223",
+   "3541",
+   "2124"
+  ]
+ }
+}

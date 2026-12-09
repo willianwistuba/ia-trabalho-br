@@ -79,11 +79,13 @@ def gravar(nome, linhas):
 # ---------------------------------------------------------------- Tabela II: principal e dentro do setor
 P = T["testes_principal_setor_idade"]
 pr, st = P[P.analise == "principal"].set_index("faixa"), P[P.analise == "setor_dentro"].set_index("faixa")
+SB = pd.read_csv(RES / "revisao9_score_bootstrap.csv").set_index("faixa")
 L = []
 for fx in FX + ["todas"]:
     r = pr.loc[fx]
     pcol = pv(r.p_holm) + ("$^{a}$" if fx == "todas" else "")
-    L.append(f"{rot(fx)} & {num(r.efeito_pct)} & {ic(r.ic95_inf, r.ic95_sup)} & {pcol} & {num(st.loc[fx].efeito_pct)} \\\\")
+    pb = pv(SB.loc[fx, "p_score"] if fx == "todas" else SB.loc[fx, "p_score_holm"]) + ("$^{a}$" if fx == "todas" else "")
+    L.append(f"{rot(fx)} & {num(r.efeito_pct)} & {ic(r.ic95_inf, r.ic95_sup)} & {pcol} & {pb} & {num(st.loc[fx].efeito_pct)} \\\\")
 gravar("tab_principal", L)
 
 # ---------------------------------------------------------------- Tabela III: teste direto entre idades (ref. 31-49)
@@ -290,3 +292,47 @@ for ind in ("ibcbr", "admissoes_totais"):
                 cel.append(f3(r.previsto) + " (" + f"{100 * r.parcela_explicada:+.0f}".replace("-", "$-$").replace("+", "") + "\\%)")
             L.append(f"{nomes[ind]} & {jan.replace('_', '--')} & {'sim' if mod == 'ciclo_tendencia' else 'não'} & " + " & ".join(cel) + " \\\\")
 gravar("tab_ciclo", L)
+
+# ---------------------------------------------------------------- Tabela: emenda 3.8
+R9 = pd.read_csv(RES / "testes_revisao9_v38.csv").set_index(["analise", "faixa"])
+SBi = SB
+
+
+def cel(chave, fx):
+    if (chave, fx) not in R9.index:
+        return "--- & ---"
+    r = R9.loc[(chave, fx)]
+    if "ic_boot_inf" in r and pd.notna(r.ic_boot_inf):
+        lo, hi = r.ic_boot_inf, r.ic_boot_sup
+    else:
+        lo, hi = r.ic95_inf, r.ic95_sup
+    faixa_ic = "$[" + f"{lo:+.1f};{hi:+.1f}".replace(".", "{,}") + "]$"
+    return f"{num(r.efeito_pct)} {faixa_ic} & {pv(r.p)}"
+
+
+L = []
+for fx in ("todas", "22-25"):
+    pass
+linhas = [("Base (Tabela~\\ref{tab:principal})", None),
+          ("Peso pelo estoque de 2021", "peso_estoque_2021"),
+          ("Peso igual por família", "peso_igual_por_familia"),
+          ("Sem as 5 maiores famílias do Q1", "concentr_sem_top5_familias_q1"),
+          ("Sem as 5 maiores famílias do Q5", "concentr_sem_top5_familias_q5"),
+          ("Sem as 5 maiores de cada lado", "concentr_sem_top5_familias_q1_e_q5"),
+          ("Sem a Seção N (terceirização)", "terceirizacao_sem_secao_N"),
+          ("Controle: mordida do salário mínimo", "minimo_controle_mordida"),
+          ("Salário de admissão até 1,5 mínimo", "minimo_estrato_ate_1,5"),
+          ("Salário de admissão acima de 1,5", "minimo_estrato_acima_1,5"),
+          ("Controle: trabalho em casa (PNAD)", "casa_controle_P0_e_variacao"),
+          ("Ocupações com menos de 5\\% em casa", "casa_estrato_abaixo_5pct"),
+          ("Decis 9 e 10 dentro de faixas de $\\tau_o$", "suporte_decis9e10_dentro_tau_3faixas")]
+for rotulo, chave in linhas:
+    if chave is None:
+        a = SB.loc["todas"]
+        b = SB.loc["22-25"]
+        c1 = f"{num(a.efeito_pct)} " + "$[" + f"{a.ic95_inf:+.1f};{a.ic95_sup:+.1f}".replace(".", "{,}") + "]$" + f" & {pv(a.p_score)}"
+        c2 = f"{num(b.efeito_pct)} " + "$[" + f"{b.ic95_inf:+.1f};{b.ic95_sup:+.1f}".replace(".", "{,}") + "]$" + f" & {pv(b.p_score)}"
+        L.append(f"{rotulo} & {c1} & {c2} \\\\")
+    else:
+        L.append(f"{rotulo} & {cel(chave, 'todas')} & {cel(chave, '22-25')} \\\\")
+gravar("tab_e38", L)
