@@ -23,6 +23,7 @@ OUT.mkdir(exist_ok=True)
 ap = argparse.ArgumentParser()
 ap.add_argument("--boot", type=int, default=999)
 ap.add_argument("--so", default="")
+ap.add_argument("--dims", default="")
 A = ap.parse_args()
 rng = np.random.default_rng(20261208)
 LN9, LN11, LN95, LN105 = np.log(0.9), np.log(1.1), np.log(0.95), np.log(1.05)
@@ -120,7 +121,7 @@ def ajustar(T, chave="analise"):
 def rodar_faixas(nome, df, y, grupos, cluster="fam", per=PER, faixas=FAIXAS, guardar_coefs=True):
     linhas, coefs, separ = [], [], []
     for fx in faixas:
-        d, sai = painel(df, y, grupos, None if fx == "todas" else fx, per=per)
+        d, sai = painel(df, y, grupos, None if (fx == "todas" and "todas" not in set(df.faixa)) else fx, per=per)
         if cluster == "isco":
             d["fam"] = d.cbo2002.map(E["isco08"]).fillna("sem")
         fit = ppml(d)
@@ -271,9 +272,12 @@ if etapa("pre"):
     fam_de = pd.Series(sorted(set(QA.index.get_level_values(0)) | set(FA.index.get_level_values(0))))
     FAMS = fam_de.groupby(fam_de.str[:4]).apply(list).to_dict()
     lista_fams = list(FAMS)
-    pre = []
-    for fx in FAIXAS + ["todas"]:
-        if fx == "todas":
+    arq_pre = OUT / "pre_tendencia_parcial.csv"
+    pre = pd.read_csv(arq_pre).to_dict("records") if arq_pre.exists() else []
+    feitas = {r["faixa"] for r in pre}
+    for fx in FAIXAS:
+        if fx in feitas:
+            print(f"  pre {fx}: já calculada (retomada)", flush=True)
             continue
         dl, bt, fit0 = delta_beta(None, fx)
         # checagem: três contrastes do mesmo trimestre 2021Tk vs 2022Tk (cada um estima -4 delta), GLS por bootstrap
@@ -292,6 +296,7 @@ if etapa("pre"):
                         cov_beta_delta=np.cov(reps_b, reps_d)[0, 1], cenario_beta_menos_16delta=cen,
                         cen_ic95_inf=np.percentile(reps_cen, 2.5), cen_ic95_sup=np.percentile(reps_cen, 97.5),
                         ruptura_delta_por_trimestre=bt / 16, ruptura_delta_por_ano=bt / 4, n_boot=len(reps_d)))
+        pd.DataFrame(pre).to_csv(arq_pre, index=False)
         print(f"  pre {fx}: delta={dl:+.4f} (EP {reps_d.std(ddof=1):.4f}); beta={bt:+.4f}; cenário={cen:+.4f} "
               f"[{np.percentile(reps_cen, 2.5):+.3f}, {np.percentile(reps_cen, 97.5):+.3f}]", flush=True)
     salvar(pd.DataFrame(pre), "pre_tendencia")
@@ -382,18 +387,27 @@ if etapa("autom"):
 
 # ---------------------------------------------------------------- 7. cortes (admissões), taxas e tipos de desligamento
 if etapa("cortes"):
-    x = duckdb.sql(f"""SELECT dim, valor, cbo2002, faixa, comp, SUM(adm) adm, SUM(desl) desl FROM '{P}/caged_cortes.parquet'
-                       WHERE comp >= 202111 AND dim IN ('sexo','instrucao','regiao','porte','tipo_desl') GROUP BY ALL""").df()
-    x["per"] = periodo(x.comp).values
-    x = x.groupby(["dim", "valor", "cbo2002", "per", "faixa"])[["adm", "desl"]].sum().reset_index()
-    for (dim, valor), d in x.groupby(["dim", "valor"]):
-        y = "desl" if dim == "tipo_desl" else "adm"
-        if dim == "tipo_desl" and valor not in ("31", "32", "40", "43", "45", "90"):
-            continue
-        if d[d.per == "P0"][y].sum() < 50000:
-            continue
-        l, _, _ = rodar_faixas(f"corte_{dim}={valor}", d, y, q, faixas=["18-21", "22-25", "26-30", "todas"], guardar_coefs=False)
-        TESTES.extend(l)
+    PER_SQL = """CASE WHEN comp BETWEEN 202111 AND 202210 THEN 'P0' WHEN comp BETWEEN 202211 AND 202310 THEN 'P1'
+                 WHEN comp BETWEEN 202311 AND 202410 THEN 'P2' WHEN comp BETWEEN 202411 AND 202510 THEN 'P3'
+                 WHEN comp BETWEEN 202511 AND 202610 THEN 'P4' END"""
+    for dim in (A.dims.split(",") if A.dims else ("sexo", "instrucao", "regiao", "porte", "tipo_desl")):
+        fonte = f"{P}/caged_instrucao.parquet" if dim == "instrucao" else f"{P}/caged_cortes.parquet"  # escala oficial do grau de instrução
+        x = duckdb.sql(f"""SELECT valor, cbo2002, faixa, {PER_SQL} AS per, SUM(adm) adm, SUM(desl) desl
+                           FROM '{fonte}' WHERE comp >= 202111 AND dim = '{dim}'
+                             AND faixa IN ('18-21', '22-25', '26-30') OR (comp >= 202111 AND dim = '{dim}' AND FALSE)
+                           GROUP BY ALL""").df()
+        xt = duckdb.sql(f"""SELECT valor, cbo2002, 'todas' AS faixa, {PER_SQL} AS per, SUM(adm) adm, SUM(desl) desl
+                            FROM '{fonte}' WHERE comp >= 202111 AND dim = '{dim}' GROUP BY ALL""").df()
+        x = pd.concat([x, xt])
+        for valor, d in x.groupby("valor"):
+            y = "desl" if dim == "tipo_desl" else "adm"
+            if dim == "tipo_desl" and valor not in ("31", "32", "40", "43", "45", "90"):
+                continue
+            if d[(d.per == "P0") & (d.faixa == "todas")][y].sum() < 50000:
+                continue
+            l, _, _ = rodar_faixas(f"corte_{dim}={valor}", d.drop(columns=[]), y, q, faixas=["18-21", "22-25", "26-30", "todas"], guardar_coefs=False)
+            TESTES.extend(l)
+        del x, xt
 
 # ---------------------------------------------------------------- gravação
 if TESTES:

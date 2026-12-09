@@ -1,0 +1,12 @@
+{
+ "spearman_ponderado": {
+  "oit_media~eloundou_beta": 0.8625351575691071,
+  "oit_media~aei_uso": 0.8017201149986394,
+  "oit_media~aei_exposicao_observada": 0.7845699235899476,
+  "eloundou_beta~aei_uso": 0.7823436332357269,
+  "eloundou_beta~aei_exposicao_observada": 0.7767107303748004,
+  "aei_uso~aei_exposicao_observada": 0.8397893845265268
+ },
+ "n_ocup": 2417,
+ "vinc": 39349154.0
+}

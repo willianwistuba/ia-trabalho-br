@@ -155,20 +155,23 @@ if etapa("taxas"):
 
 # ---------------------------------------------------------------- PNAD Contínua
 if etapa("pnad"):
-    p = pd.read_parquet(PROC / "pnad_pessoas.parquet")
+    p = pd.read_parquet(PROC / "pnad_pessoas.parquet", columns=["ano", "tri", "upa", "estrato", "peso", "idade", "cod", "vd4002", "vd4009", "vd4012", "v4019"])
+    for col in ("upa", "estrato", "cod"):
+        p[col] = p[col].astype("category")
     cod = next(iter(pyreadr.read_r(RAW / "correspondencias/ocupacoesBR/rda/cod_isco08.rda").values())).drop_duplicates("cod").set_index("cod")["isco08"]
     isco = pd.read_csv(PROC / "exposicao_isco08.csv", dtype={"isco08": str}).set_index("isco08")["oit_media"]
     p["faixa"] = faixa(p.idade).astype(str)
     p["per"] = periodo_tri(p.ano, p.tri).values
     p["tq"] = p.ano.astype(int).astype(str) + "T" + p.tri.astype(int).astype(str)
-    ocup = p.vd4002 == 1
+    ocup = (p.vd4002 == 1).fillna(False).astype(bool)
     p["nota"] = p.cod.map(cod).map(isco)
     p["q"] = quintil_por_limiar(p["nota"], LIM).where(ocup)
     cobertura = float(p.loc[ocup & p.q.notna(), "peso"].sum() / p.loc[ocup, "peso"].sum())
-    informal = p.vd4009.isin([2, 4, 10]) | (p.vd4009.isin([8, 9]) & (p.v4019 == 2))
+    informal = (p.vd4009.isin([2, 4, 10]) | (p.vd4009.isin([8, 9]) & (p.v4019 == 2))).fillna(False).astype(bool)
     p["vinc"] = np.where(~ocup, "nao_ocupado", np.where(informal, "informal", "formal"))
-    p["contribui"] = (p.vd4012 == 1)
-    p["psu"] = p.estrato.astype(str) + "_" + p.upa.astype(str)
+    p["contribui"] = (p.vd4012 == 1).fillna(False).astype(bool)
+    p["psu"] = (p.estrato.astype(str) + "_" + p.upa.astype(str)).astype("category")
+    TUDO = pd.DataFrame({"estrato": p.estrato.astype(str), "psu": p.psu.astype(str)}).drop_duplicates()
     json.dump({"cobertura_ocupados_com_nota": cobertura}, open(OUT / "pnad_cobertura.json", "w"))
     # série trimestral descritiva (2019T1 a 2026T3): ocupados por 100 pessoas da faixa
     pop = p.groupby(["tq", "faixa"]).peso.sum()
@@ -184,9 +187,11 @@ if etapa("pnad"):
         T = d.groupby(["q", "per"]).peso.sum()
         g = np.log(T[(5, "P4")]) - np.log(T[(5, "P0")]) - np.log(T[(1, "P4")]) + np.log(T[(1, "P0")])
         sinal = {(5, "P4"): 1, (5, "P0"): -1, (1, "P4"): -1, (1, "P0"): 1}
-        z = d.peso * [sinal[(int(a), b)] / T[(a, b)] for a, b in zip(d.q, d.per)]
-        zz = pd.DataFrame({"h": d.estrato.values, "psu": d.psu.values, "z": z.values}).groupby(["h", "psu"]).z.sum().reset_index()
-        tudo = p[["estrato", "psu"]].drop_duplicates()
+        fator = pd.Series({k: v / T[k] for k, v in sinal.items()})
+        chave = pd.MultiIndex.from_arrays([d.q.astype(int).values, d.per.values])
+        z = d.peso.values * fator.reindex(chave).values
+        zz = pd.DataFrame({"h": d.estrato.astype(str).values, "psu": d.psu.astype(str).values, "z": z}).groupby(["h", "psu"]).z.sum().reset_index()
+        tudo = TUDO
         tudo = tudo.rename(columns={"estrato": "h"}).merge(zz, on=["h", "psu"], how="left").fillna({"z": 0})
         nh = tudo.groupby("h").psu.transform("count")
         dev = tudo.z - tudo.groupby("h").z.transform("mean")
@@ -264,6 +269,16 @@ if etapa("concordancia"):
     json.dump({"spearman_ponderado": cor, "n_ocup": len(d), "vinc": float(w_.sum())}, open(OUT / "concordancia.json", "w"), indent=1)
     trans.to_csv(OUT / "transicao_oit_eloundou.csv")
     print(cor)
+
+def gravar_testes(sufixo):
+    global TESTES
+    if not TESTES:
+        return
+    T = pd.DataFrame(TESTES)
+    T["p_holm"] = T.groupby("analise").p.transform(lambda s: pd.Series(holm(s.fillna(1).values), index=s.index))
+    salvar(T, f"testes_extra_{sufixo}")
+    TESTES = []
+
 
 if TESTES:
     T = pd.DataFrame(TESTES)

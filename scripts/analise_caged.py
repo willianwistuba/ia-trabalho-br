@@ -33,7 +33,7 @@ c = pd.read_parquet(P / "caged_cbo_idade.parquet")
 c["faixa"] = faixa(c.idade)
 c["quintil"] = c.cbo2002.map(q)
 c = c[c.quintil.notna()]
-c["trim"] = periodo(c.comp)
+c["trim"] = periodo(c.comp).values  # corrigido em 09/12/2026: sem .values a série desalinhava os períodos (erro das estimativas exploratórias da versão 1)
 g = c[c.trim.notna()].groupby(["cbo2002", "trim", "faixa", "quintil"], observed=True)[["adm", "desl"]].sum().reset_index()
 
 # ---------- séries descritivas: somas móveis de 12 meses, índice nov/2022 = 1 ----------

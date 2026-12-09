@@ -11,6 +11,11 @@ __pycache__/
 # painéis grandes, reconstruídos pelos scripts a partir das releases
 data/processed/painel/
 data/processed/pnad_pessoas.parquet
-# resultados provisórios ficam fora até a rodada definitiva
+# resultados exploratórios (versões 0 e 1) ficam fora
 resultados/
 resultados_v31/*.log
+artigo/*.aux
+artigo/*.log
+artigo/*.out
+artigo/pg-*.png
+artigo/*Notes.bib
