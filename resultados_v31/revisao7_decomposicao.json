@@ -1,0 +1,20 @@
+{
+ "secao": {
+  "dif_crescimento_pp": -15.816541392833178,
+  "dentro_das_celulas_pp": -18.376518739641096,
+  "composicao_pp": 2.559977346807918,
+  "celulas": 20
+ },
+ "regiao": {
+  "dif_crescimento_pp": -15.79978124951558,
+  "dentro_das_celulas_pp": -15.970098603408278,
+  "composicao_pp": 0.17031735389269556,
+  "celulas": 6
+ },
+ "instrucao": {
+  "dif_crescimento_pp": -15.818620374632477,
+  "dentro_das_celulas_pp": -21.096045584261322,
+  "composicao_pp": 5.2774252096288405,
+  "celulas": 4
+ }
+}

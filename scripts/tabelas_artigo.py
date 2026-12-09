@@ -249,3 +249,30 @@ for fx in ["18-21", "22-25", "26-30", "31-34", "35-40", "41-49", "todas"]:
     c = J4.loc[("rais_cenario_bootstrap", fx)]
     L.append(f"{rot(fx)} & {f3(d1.beta)} ({d1.ep:.3f}".replace(".", ",") + f") & {f3(d2.beta)} & {f3(c.beta)} [{f2(c.ic95_inf)}; {f2(c.ic95_sup)}] \\\\")
 gravar("tab_rais", L)
+
+# ---------------------------------------------------------------- Emenda 3.5 (exploratória)
+R7 = pd.read_csv(RES / "testes_revisao7_v35.csv").set_index(["analise", "faixa"])
+VAR7 = [("Sem controle (amostra com as três medidas)", "dig_base"),
+        ("Controle: digitalização prévia $D_o$", "dig_controle_D"),
+        ("Controle: teletrabalho $\\tau_o$", "dig_controle_tau"),
+        ("Controle: $D_o$ e $\\tau_o$", "dig_controle_D_e_tau"),
+        ("Dentro de divisão da CNAE $\\times$ UF", "celulas_dentro_divisao_uf"),
+        ("Nota contínua, por 0,1 de nota", "nota_continua_por_0,1"),
+        ("Nota contínua dentro de faixas de $\\tau_o$, por 0,1", "suporte_nota_dentro_tau_5faixas_por_0,1")]
+L = []
+for nome, a in VAR7:
+    cel = []
+    for fx in ("todas", "22-25"):
+        r = R7.loc[(a, fx)]
+        cel.append(f"{num(r.efeito_pct)} {ic(r.ic95_inf, r.ic95_sup)} & {pv(r.p)}")
+    L.append(f"{nome} & " + " & ".join(cel) + " \\\\")
+gravar("tab_e35", L)
+DC = pd.read_csv(RES / "revisao7_decis_coefs.csv")
+L = []
+for d in range(2, 11):
+    cel = []
+    for fx in ("todas", "22-25"):
+        r = DC[(DC.faixa == fx) & (DC.decil == d)].iloc[0]
+        cel.append(num(100 * (np.exp(r.beta) - 1)) + ("$^{*}$" if abs(r.beta / r.ep) > 1.96 else ""))
+    L.append(f"{d}º & " + " & ".join(cel) + " \\\\")
+gravar("tab_decis", L)
