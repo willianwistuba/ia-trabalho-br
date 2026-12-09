@@ -174,3 +174,26 @@ cit = {
 }
 for k, v in cit.items():
     print(k, v)
+
+# ---------------------------------------------------------------- Emenda 3.2: gradiente Q2-Q5 (descritivo)
+G = pd.read_csv(RES / "coefs_principal_setor_idade.csv")
+G = G[(G.analise == "principal") & (G.per == "P4")].set_index(["faixa", "grupo"])
+L = []
+for g in (2, 3, 4, 5):
+    cel = []
+    for fx in ("todas", "22-25"):
+        r = G.loc[(fx, g)]
+        cel.append(f"{num(100 * (np.exp(r.beta) - 1))} {ic(r.beta - 1.96 * r.ep, r.beta + 1.96 * r.ep)}")
+    L.append(f"Q{g} & " + " & ".join(cel) + " \\\\")
+gravar("tab_gradiente", L)
+
+# ---------------------------------------------------------------- Emenda 3.2: controle por teletrabalho
+TT = pd.read_csv(RES / "testes_teletrabalho_v32.csv").set_index(["analise", "faixa"])
+L = []
+for fx in ["22-25", "26-30", "31-34", "35-40", "todas"]:
+    a = TT.loc[("tele_base_mesma_amostra", fx)]
+    b = TT.loc[("tele_tele_continuo", fx)]
+    c = TT.loc[("tele_tele_quartil", fx)]
+    L.append(f"{rot(fx)} & {num(a.efeito_pct)} ({pv(a.p_holm)}) & {num(b.efeito_pct)} ({pv(b.p_holm)}) & {num(c.efeito_pct)} ({pv(c.p_holm)}) \\\\")
+gravar("tab_tele", L)
+print("theta todas:", TT.loc[("tele_tele_continuo", "todas")][["theta_tau_P4", "ep_theta_tau_P4"]].to_dict())

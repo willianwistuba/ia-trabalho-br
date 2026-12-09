@@ -17,8 +17,8 @@
 \affiliation{Pesquisa própria, sem vínculo institucional}
 
 \begin{abstract}
-Este artigo compara a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT, com os microdados do Novo CAGED (jan/2020 a out/2026), a RAIS e a PNAD Contínua. O estudo é descritivo: compara grupos de ocupações e não mede o uso de IA pelas empresas. A exposição vem do índice da OIT de 2025, levado a 99,5\% dos vínculos celetistas por uma correspondência CBO--ISCO validada ocupação a ocupação, e o protocolo foi congelado antes da rodada definitiva. Entre nov/2021--out/2022 e nov/2025--out/2026, as admissões cresceram 18,2\% no quintil menos exposto e 2,4\% no mais exposto, uma divergência relativa de 13,4\% (IC 95\%: 5,0\% a 21,0\%). Entre 22 e 25 anos, as admissões no quintil mais exposto caíram 11,5\% em números absolutos. A divergência persiste na comparação dentro dos setores. No teste direto contra a faixa de 31 a 49 anos, o resultado para 22 a 25 anos é inconclusivo, e para 26 a 30 anos os dados descartam diferenças de 10\% ou mais. Os desligamentos a pedido também cresceram menos no quintil mais exposto, um padrão compatível com menor rotatividade. A janela anterior ao lançamento é curta, e a extrapolação da tendência prévia produz intervalos que incluem zero; por isso as diferenças não são atribuídas à adoção da IA.
-\\[4pt]\noindent\textbf{Palavras-chave:} inteligência artificial generativa; mercado de trabalho; Novo CAGED; exposição ocupacional; admissões; rotatividade.
+Este artigo compara a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT, com os microdados do Novo CAGED (jan/2020 a out/2026), a RAIS e a PNAD Contínua. O estudo é descritivo: compara grupos de ocupações e não mede o uso de IA pelas empresas. A exposição vem do índice da OIT de 2025, levado a 99,5\% dos vínculos celetistas por uma correspondência CBO--ISCO validada ocupação a ocupação, com protocolo congelado antes da rodada definitiva. Entre nov/2021--out/2022 e nov/2025--out/2026, as admissões cresceram 18,2\% no quintil menos exposto e 2,4\% no mais exposto, uma divergência relativa de 13,4\% (IC 95\%: 5,0\% a 21,0\%) que persiste dentro dos setores. Entre 22 e 25 anos, as admissões no quintil mais exposto caíram 11,5\%. O teste direto contra a faixa de 31 a 49 anos não mostra divergência maior entre jovens, e os desligamentos a pedido também cresceram menos, um padrão compatível com menor rotatividade. Numa análise complementar registrada antes de rodar, a divergência desaparece quando se controla pela parcela teletrabalhável das ocupações: no Brasil, exposição à IA e trabalho de escritório andam juntos, e os dados não os separam. Por isso, e pela janela anterior curta, as diferenças não são atribuídas à adoção da IA.
+\\[4pt]\noindent\textbf{Palavras-chave:} inteligência artificial generativa; mercado de trabalho; Novo CAGED; exposição ocupacional; rotatividade; teletrabalho.
 \\[2pt]\noindent\textbf{ORCID:} \href{https://orcid.org/0009-0008-2875-6607}{0009-0008-2875-6607}
 \\[2pt]\noindent\textbf{Contato:} \href{mailto:profwistuba01@gmail.com}{profwistuba01@gmail.com}
 \\[2pt]\noindent\textbf{Publicado:} 9 de dezembro de 2026. Versão 1. Não revisado por pares.
@@ -30,7 +30,9 @@ Este artigo compara a evolução das admissões celetistas em ocupações muito 
 
 A difusão dos modelos de linguagem a partir do fim de 2022 reabriu uma pergunta antiga da economia do trabalho: a tecnologia substitui trabalhadores ou muda a forma como eles trabalham? Com dados de folha de pagamento dos Estados Unidos, Brynjolfsson, Chandar e Chen documentaram queda relativa do emprego de trabalhadores de 22 a 25 anos nas ocupações mais expostas à IA generativa, concentrada nas ocupações em que o uso da IA tende à automação~\cite{r1}. No Brasil, Duque, no Blog do Ibre (FGV), estimou com a PNAD Contínua de 2022 a 2025 uma queda da probabilidade de ocupação e da renda concentrada entre 18 e 29 anos, a partir da exposição prevista de cada pessoa~\cite{r14}.
 
-Os dois estudos medem coisas diferentes do que se mede aqui. O americano acompanha o estoque de empregados em folhas de pagamento; o do Ibre, a situação de ocupação e a renda das pessoas na pesquisa domiciliar. O Novo CAGED registra \emph{toda} admissão e \emph{todo} desligamento celetista, mês a mês, com ocupação, idade e tipo do desligamento. Ele permite observar diretamente as entradas e saídas do emprego formal, onde um efeito sobre os mais jovens deveria aparecer primeiro. Admissões são movimentações, e não pessoas: o mesmo trabalhador pode ser admitido mais de uma vez no ano.
+A evidência internacional é mista. Com anúncios de vagas, Acemoglu, Autor, Hazell e Restrepo viram estabelecimentos expostos à IA reduzirem contratações em outras funções, sem efeito agregado detectável nas ocupações~\cite{r15}. Com dados administrativos da Dinamarca ligados a pesquisas de adoção, Humlum e Vestergaard estimaram efeitos nulos e precisos sobre salários e horas~\cite{r16}, e observaram que as empresas que adotaram chatbots não explicam a queda dos empregos de início de carreira nas ocupações expostas~\cite{r19}. Nos Estados Unidos, o acompanhamento do Budget Lab de Yale não encontrou relação entre medidas de exposição e mudanças no emprego~\cite{r20}. No Brasil, Barbosa Filho, Feijó e Peruchetti mediram a exposição potencial das ocupações com o índice da OIT~\cite{r21}.
+
+Os estudos de Stanford e do Ibre medem coisas diferentes do que se mede aqui. O americano acompanha o estoque de empregados em folhas de pagamento; o do Ibre, a situação de ocupação e a renda das pessoas na pesquisa domiciliar. O Novo CAGED registra \emph{toda} admissão e \emph{todo} desligamento celetista, mês a mês, com ocupação, idade e tipo do desligamento. Ele permite observar diretamente as entradas e saídas do emprego formal, onde um efeito sobre os mais jovens deveria aparecer primeiro. Admissões são movimentações, e não pessoas: o mesmo trabalhador pode ser admitido mais de uma vez no ano.
 
 A pergunta deste artigo é: entre 2022 e 2026, as admissões celetistas em ocupações com maior exposição potencial à IA generativa evoluíram de forma diferente das admissões em ocupações menos expostas no Brasil? Essa diferença foi maior entre jovens e aparece também nas comparações dentro do mesmo setor?
 
@@ -90,6 +92,10 @@ O teste principal é $\hat\beta_{5,\mathrm{P4}}$ nas oito faixas etárias, com c
 A comparação dentro do setor usa a unidade ocupação $\times$ seção da CNAE, com efeitos fixos de ocupação $\times$ seção e de seção $\times$ período; as 19 seções com ao menos mil admissões de Q1 e de Q5 no ano-base reúnem 99,99\% das admissões. O teste direto entre idades usa só Q1 e Q5, só P0 e P4, e a faixa de 31 a 49 anos como referência, com efeitos fixos de ocupação $\times$ período, faixa $\times$ período e ocupação $\times$ faixa. A tendência anterior ao lançamento é estimada nas contagens trimestrais de 2021T1 a 2022T3, com efeitos fixos de ocupação $\times$ trimestre do ano e de trimestre-calendário; a extrapolação ($16\hat\delta$) é um cenário, com intervalo por \emph{bootstrap} por família (999 réplicas)~\cite{r13}.
 
 Para comparar categorias de um corte (sexo, porte, escolaridade, região), estima-se uma tripla diferença só com Q1 e Q5, P0 e P4, na unidade ocupação $\times$ categoria, com efeitos fixos de ocupação $\times$ categoria, ocupação $\times$ período e categoria $\times$ período. O coeficiente compara as duas categorias dentro da mesma ocupação. Esses testes foram definidos depois do congelamento e são exploratórios.
+
+\subsection{Gradiente e teletrabalho (emenda 3.2)}
+
+Duas análises complementares foram descritas numa emenda ao protocolo, versionada antes de rodar. A primeira publica os coeficientes dos quintis 2 a 4, já estimados na rodada, como descrição do gradiente. A segunda testa uma explicação alternativa: o quintil mais exposto é, em grande parte, trabalho de escritório, e o ano-base pega a retomada pós-pandemia. A medida é o índice de Dingel e Neiman~\cite{r22}, que indica se uma ocupação pode ser exercida em casa, levado à CBO pela mesma cadeia de correspondências das medidas americanas; ela cobre 85\% dos vínculos com nota. O modelo principal recebe interações entre a parcela teletrabalhável da ocupação, $\tau_o$, e cada período, e é comparado com o modelo sem controle na mesma amostra; como sensibilidade, usam-se efeitos fixos de faixa de $\tau_o$ $\times$ período. A emenda fixou a leitura: se a divergência perdesse a significância e caísse pela metade ou mais, o artigo diria que parte relevante dela acompanha o teletrabalho.
 
 \subsection{Protocolo}
 
@@ -229,6 +235,32 @@ Variante & Var. & $p$ \\
 \end{ruledtabular}
 \end{table}
 
+\subsection{Gradiente e teletrabalho}
+
+A divergência não cresce degrau a degrau com a exposição (Tabela~\ref{tab:grad}). O Q2 também diverge do Q1 ($-9{,}2\%$ em todas as idades), o Q3 fica perto de zero e o Q4 tem estimativa positiva e imprecisa. O contraste está concentrado no quintil mais exposto.
+
+\begin{table}[tb]\caption{Gradiente descritivo: variação das admissões de cada quintil em relação ao Q1, de P0 a P4, com intervalo de 95\%.}\label{tab:grad}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Quintil & Todas as idades & 22--25 \\
+\colrule
+\input{tabelas/tab_gradiente}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+O controle por teletrabalho muda o quadro (Tabela~\ref{tab:tele}). Na mesma amostra, a divergência de todas as idades passa de $-12{,}8\%$ para $-1{,}0\%$; entre 22 e 25 anos, de $-18{,}3\%$ para $-8{,}2\%$, sem significância. Com efeitos fixos por faixa de teletrabalho, o resultado é o mesmo. O coeficiente do teletrabalho em P4 é de $-0{,}157$ (EP 0,059): ocupações inteiramente teletrabalháveis tiveram crescimento das admissões cerca de 15\% menor que as não teletrabalháveis, com a exposição à IA constante. A razão é que as duas medidas quase coincidem nos extremos: a parcela teletrabalhável média é de 80\% no Q5 e de 1\% no Q1 (correlação de postos ponderada de 0,47 entre teletrabalho e nota da OIT no conjunto das ocupações). Pela regra fixada na emenda, parte relevante da divergência acompanha o teletrabalho.
+
+\begin{table}[tb]\caption{Divergência nas admissões (Q5 em relação a Q1, P0 a P4) sem e com controle pela parcela teletrabalhável da ocupação, na mesma amostra. Variação em \% e, entre parênteses, valor-p ajustado por Holm sobre as oito faixas (todas as idades: valor-p bruto).}\label{tab:tele}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Faixa & Sem controle & $\tau_o \times$ período & Faixas de $\tau_o$ \\
+\colrule
+\input{tabelas/tab_tele}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
 \subsection{Tendência anterior}
 
 A Fig.~\ref{fig:tri} mostra a trajetória trimestral entre 22 e 25 anos. Os coeficientes de 2021 são pequenos e de sinais mistos (de $-0{,}04$ a $+0{,}06$); o primeiro trimestre depois do lançamento já marca $-0{,}10$, e a divergência se aprofunda até cerca de $-0{,}2$ em 2025 e 2026. A janela antes do lançamento, porém, é curta (sete trimestres, em parte sobreposta à transição de cobertura do CAGED em 2021). As inclinações estimadas são pequenas e imprecisas: entre 22 e 25 anos, $\hat\delta = -0{,}006$ por trimestre (EP 0,009). Extrapolada por 16 trimestres, essa tendência levaria o coeficiente de $-0{,}196$ a $-0{,}100$, com intervalo de $-0{,}319$ a $+0{,}169$. Em todas as faixas, o intervalo do cenário inclui zero (Tabela~\ref{tab:pre}). Os dados não permitem descartar que uma tendência anterior, se persistisse, explicasse parte relevante da divergência.
@@ -260,17 +292,18 @@ Faixa & $\hat\delta$ (EP) & $\hat\beta$ & Cenário [IC 95\%] \\
 
 \section{Discussão}
 
-O resultado brasileiro difere do americano em dois pontos. Primeiro, a divergência existe e é grande, mas não há evidência de que se concentre nos mais jovens: ela é significativa de 22 a 40 anos, e o teste direto contra a faixa de 31 a 49 anos é inconclusivo para 22 a 25 anos e descarta diferenças de 10\% para 26 a 30. Segundo, ela aparece nos fluxos, nas admissões e nos desligamentos voluntários, e a PNAD não indica perda relativa no estoque agregado de ocupados. Em conjunto, os fatos são compatíveis com ocupações expostas em que as admissões e os pedidos de demissão cresceram menos, ou seja, com menor rotatividade. Isso admite várias explicações: empresas que preenchem menos vagas novas porque a IA aumentou a produtividade de quem já está empregado; trabalhadores que trocam menos de emprego numa área em que as perspectivas ficaram incertas; ou mudanças nessas ocupações sem relação com a IA.
+O resultado brasileiro difere do americano em dois pontos. Primeiro, a divergência existe e é grande, mas não há evidência de que se concentre nos mais jovens: ela é significativa de 22 a 40 anos, e o teste direto contra a faixa de 31 a 49 anos é inconclusivo para 22 a 25 anos e descarta diferenças de 10\% para 26 a 30. Segundo, ela aparece nos fluxos, nas admissões e nos desligamentos voluntários, e a PNAD não indica perda relativa no estoque agregado de ocupados. O controle por teletrabalho muda a leitura. No Brasil, as ocupações mais expostas à IA são, quase todas, trabalho de escritório que pode ser feito em casa, e, com os dados públicos, as duas coisas não se separam. Há duas interpretações possíveis. Na primeira, a divergência reflete um ciclo próprio do trabalho de escritório depois da pandemia (contratações fortes no ano-base, reorganização do trabalho remoto, juros altos), sem relação com a IA. Na segunda, a IA atinge exatamente as tarefas que fazem uma ocupação ser teletrabalhável (ler, escrever, organizar informação), e o controle absorve o próprio efeito que se queria medir. Os dados deste artigo não decidem entre elas. Em conjunto, os fatos são compatíveis com ocupações expostas em que as admissões e os pedidos de demissão cresceram menos, ou seja, com menor rotatividade. Isso admite várias explicações: empresas que preenchem menos vagas novas porque a IA aumentou a produtividade de quem já está empregado; trabalhadores que trocam menos de emprego numa área em que as perspectivas ficaram incertas; ou mudanças nessas ocupações sem relação com a IA.
 
 A comparação com a literatura depende do desenho. Brynjolfsson, Chandar e Chen medem o estoque de empregados em folhas de pagamento, por idade~\cite{r1}. Duque mede, na PNAD, a probabilidade de estar ocupado e a renda, com uma exposição prevista para cada pessoa a partir de um índice da OIT, e encontra efeitos concentrados entre 18 e 29 anos~\cite{r14}. Este artigo mede diretamente as entradas e saídas do emprego celetista, com outro recorte de exposição (quintis de ocupações) e de idade. Os resultados não se contradizem: uma porta de entrada mais estreita pode reduzir a probabilidade de ocupação dos jovens sem reduzir o estoque formal agregado das ocupações expostas.
 
-Três padrões são coerentes com um papel da tecnologia, sem prová-lo. A divergência é maior nos estabelecimentos grandes, onde a adoção de ferramentas digitais tende a ser mais rápida. Ela é maior entre admitidos com superior completo, que ocupam as funções mais expostas dentro de cada ocupação. E, numa análise exploratória, ela se concentra nas ocupações em que o uso da IA é mais de automação do que de complementação, o mesmo padrão encontrado nos Estados Unidos~\cite{r1}.
+Três padrões são coerentes com um papel da tecnologia, sem prová-lo, e todos valem também para a leitura do trabalho de escritório. A divergência é maior nos estabelecimentos grandes, onde a adoção de ferramentas digitais tende a ser mais rápida. Ela é maior entre admitidos com superior completo, que ocupam as funções mais expostas dentro de cada ocupação. E, numa análise exploratória, ela se concentra nas ocupações em que o uso da IA é mais de automação do que de complementação, o mesmo padrão encontrado nos Estados Unidos~\cite{r1}.
 
 \textbf{Limitações:}
 \begin{itemize}
 \item Os microdados públicos não identificam pessoa nem empresa; a comparação é entre ocupações dentro do setor, e não dentro da mesma empresa.
 \item A exposição é potencial; não há medida pública de adoção da IA por empresa no Brasil.
-\item A janela anterior ao lançamento é curta e coincide com a transição de cobertura do CAGED; o cenário de tendência não descarta explicações anteriores à IA.
+\item A janela anterior ao lançamento é curta e coincide com a transição de cobertura do CAGED; o cenário de tendência não descarta explicações anteriores à IA. A tendência anterior pode ser estendida com o CAGED antigo e com a RAIS, mas as quebras de série de 2020 e de 2022 exigem tratá-las como bases separadas; isso fica para uma próxima versão, junto com as transições individuais no painel da PNAD.
+\item A exposição à IA e o teletrabalho quase coincidem nas ocupações dos extremos; o desenho não separa os dois.
 \item Choques simultâneos e desiguais entre ocupações (juros, aprendizagem, trabalho por plataformas) podem confundir a comparação.
 \item Admissões e desligamentos são movimentações de vínculos, e não pessoas; a mesma pessoa pode aparecer mais de uma vez. O CAGED e a PNAD têm coberturas diferentes.
 \item O resultado depende da medida de exposição: com a de uso observado do AEI, a divergência entre 22 e 25 anos desaparece.
@@ -282,17 +315,17 @@ Três padrões são coerentes com um papel da tecnologia, sem prová-lo. A diver
 
 \begin{itemize}
 \item Entre nov/2021--out/2022 e nov/2025--out/2026, as admissões celetistas cresceram 18,2\% nas ocupações menos expostas à IA generativa e 2,4\% nas mais expostas, uma divergência de 13,4\%; entre 22 e 25 anos, as admissões nas mais expostas caíram 11,5\%.
-\item A divergência persiste dentro dos setores e com outras medidas de potencial de exposição, correspondências, pesos, calendário e revisões tardias, mas desaparece com a medida de uso observado.
+\item A divergência persiste dentro dos setores e com outras medidas de potencial de exposição, correspondências, pesos, calendário e revisões tardias, mas desaparece com a medida de uso observado e com o controle pela parcela teletrabalhável das ocupações.
+\item Exposição à IA e trabalho de escritório andam juntos no Brasil, e os dados públicos não separam um do outro: a divergência é compatível tanto com um efeito da IA quanto com um ciclo do trabalho de escritório depois da pandemia.
 \item Não há evidência de que ela seja maior entre jovens: o teste direto é inconclusivo para 22 a 25 anos e descarta diferenças de 10\% para 26 a 30 anos.
 \item Os desligamentos a pedido cresceram menos junto com as admissões, um padrão compatível com menor rotatividade. Menos admissões não significaram perda relativa de ocupados: no agregado, a PNAD não a indica.
-\item A janela anterior ao lançamento é curta e a extrapolação da tendência prévia produz intervalos que incluem zero; atribuir a divergência à IA exige dados de adoção que ainda não são públicos.
 \end{itemize}
 
 \section*{Nota de transparência e uso de inteligência artificial}
 O autor definiu a pergunta, aprovou cada decisão do protocolo e responde pelo conteúdo. O código, as estimativas e a primeira redação foram produzidos com assistência do Claude (Anthropic, modelo Opus 5.5). O protocolo passou por quatro rodadas de revisão metodológica com apoio de IA (modelo GPT 6.2 Sol Médio), e o artigo, por uma quinta rodada com o mesmo modelo; não houve avaliação por pareceristas humanos independentes. O autor é advogado e escreve a título pessoal; o texto não representa nenhuma instituição.
 
 \section*{Disponibilidade de dados e código}
-Código, protocolo (versões 1 a 3.1), manifesto de congelamento com o SHA-256 de cada entrada, tabelas de correspondência e resultados: \url{https://github.com/willianwistuba/ia-trabalho-br}. Os microdados do Novo CAGED, da RAIS e da PNAD Contínua, já convertidos, estão nas releases do mesmo repositório; as fontes originais são públicas~\cite{r6,r7,r9}.
+Código, protocolo (versões 1 a 3.1 e emenda 3.2), manifesto de congelamento com o SHA-256 de cada entrada, tabelas de correspondência e resultados: \url{https://github.com/willianwistuba/ia-trabalho-br}. Os microdados do Novo CAGED, da RAIS e da PNAD Contínua, já convertidos, estão nas releases do mesmo repositório; as fontes originais são públicas~\cite{r6,r7,r9}.
 
 \section*{Conflito de interesses}
 O autor declara não ter conflitos de interesses. O trabalho não teve financiamento. Este artigo não foi revisado por pares.
@@ -302,20 +335,26 @@ O autor declara não ter conflitos de interesses. O trabalho não teve financiam
 
 \begin{thebibliography}{99}
 \bibitem{r1} E. Brynjolfsson, B. Chandar e R. Chen, \emph{Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence}, Stanford Digital Economy Lab (versão de agosto de 2026). \href{https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf}{\nolinkurl{digitaleconomy.stanford.edu}}
-\bibitem{r2} P. Gmyrek, J. Berg, K. Kamiński, F. Konopczyński, A. Ładna, B. Nafradi, K. Rosłaniec e M. Troszyński, \emph{Generative AI and Jobs: A Refined Global Index of Occupational Exposure}, ILO Working Paper 140 (OIT, Genebra, 2025). \href{https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf}{\nolinkurl{ilo.org}}
-\bibitem{r3} T. Eloundou, S. Manning, P. Mishkin e D. Rock, GPTs are GPTs: Labor market impact potential of LLMs, Science \textbf{384}, 1306 (2024). \href{https://doi.org/10.1126/science.adj0998}{\nolinkurl{doi.org/10.1126/science.adj0998}}
-\bibitem{r4} K. Handa \emph{et al.}, Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations, arXiv:2503.04761 (2025); dados em \href{https://huggingface.co/datasets/Anthropic/EconomicIndex}{\nolinkurl{huggingface.co/datasets/Anthropic/EconomicIndex}}
-\bibitem{r5} H. B. G. Ganzeboom e D. J. Treiman, \emph{International Stratification and Mobility File: Conversion Tools}. \href{http://www.harryganzeboom.nl/ismf/index.htm}{\nolinkurl{harryganzeboom.nl/ismf}}
+\bibitem{r14} D. Duque, Inteligência artificial generativa e mercado de trabalho no Brasil: evidências iniciais sobre ocupação e renda, Blog do Ibre, FGV (27 abr. 2026). \href{https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre}{\nolinkurl{blogdoibre.fgv.br}}
+\bibitem{r15} D. Acemoglu, D. Autor, J. Hazell e P. Restrepo, Artificial intelligence and jobs: evidence from online vacancies, J.\ Labor Econ.\ \textbf{40}, S293 (2022). \href{https://doi.org/10.1086/718327}{\nolinkurl{doi.org/10.1086/718327}}
+\bibitem{r16} A. Humlum e E. Vestergaard, Large Language Models, Small Labor Market Effects, NBER Working Paper 33777 (2025). \href{https://doi.org/10.3386/w33777}{\nolinkurl{doi.org/10.3386/w33777}}
+\bibitem{r19} A. Humlum e E. Vestergaard, Still waters, rapid currents: early labor market transformation under generative AI, Brookings (6 out. 2026). \href{https://www.brookings.edu/articles/still-waters-rapid-currents-early-labor-market-transformation-under-generative-ai/}{\nolinkurl{brookings.edu}}
+\bibitem{r20} M. Gimbel, M. Kinder, J. Kendall e M. Lee, Evaluating the Impact of AI on the Labor Market: Current State of Affairs, The Budget Lab at Yale (1 out. 2025). \href{https://budgetlab.yale.edu/research/evaluating-impact-ai-labor-market-current-state-affairs}{\nolinkurl{budgetlab.yale.edu}}
+\bibitem{r21} F. de Holanda Barbosa Filho, J. Feijó e P. Peruchetti, Inteligência artificial e mercado de trabalho, Blog do Ibre, FGV (5 fev. 2026). \href{https://blogdoibre.fgv.br/posts/inteligencia-artificial-e-mercado-de-trabalho-0}{\nolinkurl{blogdoibre.fgv.br}}
 \bibitem{r6} Ministério do Trabalho e Emprego, Microdados do Novo CAGED, PDET. \href{https://pdet.mte.gov.br/microdados-rais-e-caged}{\nolinkurl{pdet.mte.gov.br}}
 \bibitem{r7} Ministério do Trabalho e Emprego, Microdados da RAIS (vínculos), PDET. \href{https://pdet.mte.gov.br/microdados-rais-e-caged}{\nolinkurl{pdet.mte.gov.br}}
 \bibitem{r8} Ministério do Trabalho e Emprego, RAIS 2022: aumento de cobertura e consequências para a série histórica (2023). \href{https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/rais/rais-2022/apresentacao_rais-2022_nota_tecnica.pdf}{\nolinkurl{gov.br/trabalho-e-emprego}}
 \bibitem{r9} IBGE, Pesquisa Nacional por Amostra de Domicílios Contínua, microdados trimestrais. \href{https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/}{\nolinkurl{ftp.ibge.gov.br}}
+\bibitem{r2} P. Gmyrek, J. Berg, K. Kamiński, F. Konopczyński, A. Ładna, B. Nafradi, K. Rosłaniec e M. Troszyński, \emph{Generative AI and Jobs: A Refined Global Index of Occupational Exposure}, ILO Working Paper 140 (OIT, Genebra, 2025). \href{https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf}{\nolinkurl{ilo.org}}
+\bibitem{r3} T. Eloundou, S. Manning, P. Mishkin e D. Rock, GPTs are GPTs: Labor market impact potential of LLMs, Science \textbf{384}, 1306 (2024). \href{https://doi.org/10.1126/science.adj0998}{\nolinkurl{doi.org/10.1126/science.adj0998}}
+\bibitem{r4} K. Handa \emph{et al.}, Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations, arXiv:2503.04761 (2025); dados em \href{https://huggingface.co/datasets/Anthropic/EconomicIndex}{\nolinkurl{huggingface.co/datasets/Anthropic/EconomicIndex}}
+\bibitem{r5} H. B. G. Ganzeboom e D. J. Treiman, \emph{International Stratification and Mobility File: Conversion Tools}. \href{http://www.harryganzeboom.nl/ismf/index.htm}{\nolinkurl{harryganzeboom.nl/ismf}}
+\bibitem{r17} V. M. Peixoto, \emph{ocupacoesBR}: conversões entre classificações ocupacionais brasileiras e internacionais, pacote R versão 0.8.2 (CRAN). \href{https://cran.r-project.org/package=ocupacoesBR}{\nolinkurl{cran.r-project.org/package=ocupacoesBR}}
 \bibitem{r10} J. M. C. Santos Silva e S. Tenreyro, The log of gravity, Rev.\ Econ.\ Stat.\ \textbf{88}, 641 (2006). \href{https://doi.org/10.1162/rest.88.4.641}{\nolinkurl{doi.org/10.1162/rest.88.4.641}}
+\bibitem{r18} A. Fischer \emph{et al.}, \emph{pyfixest}: estimação rápida de modelos com efeitos fixos em Python. \href{https://github.com/py-econometrics/pyfixest}{\nolinkurl{github.com/py-econometrics/pyfixest}}
 \bibitem{r11} S. Holm, A simple sequentially rejective multiple test procedure, Scand.\ J.\ Stat.\ \textbf{6}, 65 (1979).
 \bibitem{r12} D. Lakens, Equivalence tests, Soc.\ Psychol.\ Personal.\ Sci.\ \textbf{8}, 355 (2017). \href{https://doi.org/10.1177/1948550617697177}{\nolinkurl{doi.org/10.1177/1948550617697177}}
 \bibitem{r13} J. Roth, Pretest with caution: event-study estimates after testing for parallel trends, Am.\ Econ.\ Rev.\ Insights \textbf{4}, 305 (2022). \href{https://doi.org/10.1257/aeri.20210236}{\nolinkurl{doi.org/10.1257/aeri.20210236}}
-\bibitem{r14} D. Duque, Inteligência artificial generativa e mercado de trabalho no Brasil: evidências iniciais sobre ocupação e renda, Blog do Ibre, FGV (27 abr. 2026). \href{https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre}{\nolinkurl{blogdoibre.fgv.br}}
-\bibitem{r17} V. M. Peixoto, \emph{ocupacoesBR}: conversões entre classificações ocupacionais brasileiras e internacionais, pacote R versão 0.8.2 (CRAN). \href{https://cran.r-project.org/package=ocupacoesBR}{\nolinkurl{cran.r-project.org/package=ocupacoesBR}}
-\bibitem{r18} A. Fischer \emph{et al.}, \emph{pyfixest}: estimação rápida de modelos com efeitos fixos em Python. \href{https://github.com/py-econometrics/pyfixest}{\nolinkurl{github.com/py-econometrics/pyfixest}}
+\bibitem{r22} J. I. Dingel e B. Neiman, How many jobs can be done at home?, J.\ Public Econ.\ \textbf{189}, 104235 (2020). \href{https://doi.org/10.1016/j.jpubeco.2020.104235}{\nolinkurl{doi.org/10.1016/j.jpubeco.2020.104235}}
 \end{thebibliography}
 \end{document}
