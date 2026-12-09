@@ -1,6 +1,6 @@
 {
  "repo": "https://github.com/willianwistuba/ia-trabalho-br",
- "commit": "5a9c3c422c6a7129820b8f3017a6fa829072e646",
+ "commit": "5e839cd9292c47328f7cd969060c18a128f56841",
  "langs_order": [
   "pt",
   "en",
@@ -55,12 +55,14 @@
       "D. Lakens, Equivalence tests, Soc.\\ Psychol.\\ Personal.\\ Sci.\\ 8, 355 (2017). https://doi.org/10.1177/1948550617697177",
       "J. Roth, Pretest with caution: event-study estimates after testing for parallel trends, Am.\\ Econ.\\ Rev.\\ Insights 4, 305 (2022). https://doi.org/10.1257/aeri.20210236",
       "J. I. Dingel e B. Neiman, How many jobs can be done at home?, J.\\ Public Econ.\\ 189, 104235 (2020). https://doi.org/10.1016/j.jpubeco.2020.104235",
-      "National Center for O*NET Development, O*NET 25.0 Database, Work Activities (ago. 2020). https://www.onetcenter.org/db_releases.html"
+      "National Center for O*NET Development, O*NET 25.0 Database, Work Activities (ago. 2020). https://www.onetcenter.org/db_releases.html",
+      "Banco Central do Brasil, Saldo das operações de crédito por atividade econômica, Sistema Gerenciador de Séries Temporais. https://www3.bcb.gov.br/sgspub/",
+      "IBGE, Contas Nacionais Trimestrais, tabela 1846 do SIDRA. https://sidra.ibge.gov.br/tabela/1846"
      ],
      "iso": "por",
-     "pdf": "https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/5a9c3c422c6a7129820b8f3017a6fa829072e646/artigo/IATB-01_pt.pdf",
-     "sha256": "b64e6a131a40d687c15fc4fad5518d2de66e15981addfd1acbe74608a4271fb7",
-     "bytes": 207587
+     "pdf": "https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/5e839cd9292c47328f7cd969060c18a128f56841/artigo/IATB-01_pt.pdf",
+     "sha256": "cbda03bf11cdb1fe65340ea709fabe619dcdf63188f2588f12748b22d396ba88",
+     "bytes": 209463
     }
    },
    "references": [
@@ -86,7 +88,9 @@
     "D. Lakens, Equivalence tests, Soc.\\ Psychol.\\ Personal.\\ Sci.\\ 8, 355 (2017). https://doi.org/10.1177/1948550617697177",
     "J. Roth, Pretest with caution: event-study estimates after testing for parallel trends, Am.\\ Econ.\\ Rev.\\ Insights 4, 305 (2022). https://doi.org/10.1257/aeri.20210236",
     "J. I. Dingel e B. Neiman, How many jobs can be done at home?, J.\\ Public Econ.\\ 189, 104235 (2020). https://doi.org/10.1016/j.jpubeco.2020.104235",
-    "National Center for O*NET Development, O*NET 25.0 Database, Work Activities (ago. 2020). https://www.onetcenter.org/db_releases.html"
+    "National Center for O*NET Development, O*NET 25.0 Database, Work Activities (ago. 2020). https://www.onetcenter.org/db_releases.html",
+    "Banco Central do Brasil, Saldo das operações de crédito por atividade econômica, Sistema Gerenciador de Séries Temporais. https://www3.bcb.gov.br/sgspub/",
+    "IBGE, Contas Nacionais Trimestrais, tabela 1846 do SIDRA. https://sidra.ibge.gov.br/tabela/1846"
    ],
    "related": [
     {
@@ -95,7 +99,7 @@
      "type": "software"
     },
     {
-     "identifier": "https://github.com/willianwistuba/ia-trabalho-br/tree/5a9c3c422c6a7129820b8f3017a6fa829072e646",
+     "identifier": "https://github.com/willianwistuba/ia-trabalho-br/tree/5e839cd9292c47328f7cd969060c18a128f56841",
      "relation": "issupplementedby",
      "type": "software"
     }
