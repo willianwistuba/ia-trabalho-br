@@ -53,3 +53,12 @@ Emenda 3.3 versionada no commit `99b54a2`; emenda 3.4, depois da sexta revisão 
 25. **Divisão da CNAE (3.4 D).** 73 divisões, 99,5% das admissões no suporte. Dentro da divisão: −16,3% (todas), −17,9% (22 a 25).
 26. **Família da CBO (3.4 E).** 25 de 560 famílias têm ocupações em quintis diferentes. Agregado por família: −13,3% (todas), −17,8% (22 a 25).
 27. **Tipo de contrato nas admissões.** Não executado: no Novo CAGED, a maior parte das admissões vem com tipo de movimentação 97 (ignorado).
+
+## Execução da janela longa (emenda 3.3, parte A, e emenda 3.4, parte F; 9/12/2026)
+
+28. **Coleta.** RAIS de 2014 a 2018 coletada pelo GitHub Actions (`coleta-rais.yml`); até 2017, um arquivo por UF (27 por ano; o coletor passou a reconhecer esse formato); 2018 em seis arquivos regionais. Uma sonda (`sonda-rais.yml`) confirmou a leitura do formato antigo antes do fim da coleta.
+29. **Painel.** `scripts/rais_admissoes_v33.py`: admissões celetistas (mês de admissão de 1 a 12, tipos de vínculo celetistas) por CBO, faixa e bloco nov-out, R15 a R21. Admissões por bloco: de 16,5 milhões (R20) a 22,6 milhões (R15). A idade é a informada na RAIS do ano, não a da data da admissão.
+30. **Ponte.** Nov/2020 a out/2021: correlação de 0,98 entre RAIS e Novo CAGED por ocupação; razão RAIS/CAGED de 1,068 no Q1 e de 1,097 no Q5 (diferença de 2,7%, abaixo do limite de 5% fixado).
+31. **Resultados.** Coeficiente do Q5 (referência R19): todas as idades −0,126 em R15, +0,022 em R17, −0,175 em R20; 22 a 25 anos −0,222, −0,019 e −0,201. Tendência anual de 2015 a 2019 positiva (+0,035 em todas as idades; +0,059 em 22 a 25 anos), sem significância depois de Holm, exceto 14 a 17 anos; sem 2019, um pouco maior. Cenário β − 4δ com bootstrap conjunto por família (499 réplicas, mesmo sorteio nas duas bases): de −0,21 a −0,43 entre 18 e 49 anos, intervalos excluem zero. Leitura da emenda: a tendência de 2015 a 2019 não explica a divergência.
+32. **Recuperação sem P0 (3.4 F iii).** Controle por ln(R21/R19) na RAIS: −14,4% para −11,8% (todas; p 0,041) e −17,8% para −14,7% (22 a 25; Holm 0,037).
+33. **Desvio.** No bootstrap, δ é reestimado sem erros agrupados (só a estimativa pontual é usada em cada réplica), o que não altera os intervalos por percentis.

@@ -224,3 +224,28 @@ L.append("Retirando uma ocupação por vez (mín.\\ a máx.) & " + " & ".join(ce
 gravar("tab_alt", L)
 
 
+
+# ---------------------------------------------------------------- Emendas 3.3 e 3.4: janela longa na RAIS (coordenadas da figura e tabela)
+RC = pd.read_csv(RES / "rais_janela_coefs.csv")
+ordem = ["R15", "R16", "R17", "R18", "R19", "R20", "R21"]
+linhas_fig = []
+for fx, nome in (("todas", "Todas as idades"), ("22-25", "22 a 25 anos")):
+    g = RC[RC.faixa == fx].set_index("bloco")
+    pts = []
+    for b in ordem:
+        if b == "R19":
+            pts.append(f"({b},0) +- (0,0)")
+        else:
+            pts.append(f"({b},{g.loc[b, 'beta']:.3f}) +- (0,{1.96 * g.loc[b, 'ep']:.3f})")
+    linhas_fig.append("% " + nome)
+    linhas_fig.append(" ".join(pts))
+gravar("fig_rais_coords", linhas_fig)
+J3 = pd.read_csv(RES / "testes_rais_janela_v33.csv").set_index(["analise", "faixa"])
+J4 = pd.read_csv(RES / "testes_rais_janela_v34.csv").set_index(["analise", "faixa"])
+L = []
+for fx in ["18-21", "22-25", "26-30", "31-34", "35-40", "41-49", "todas"]:
+    d1 = J3.loc[("rais_tendencia_anual_2015_2019", fx)]
+    d2 = J4.loc[("rais_tendencia_anual_2015_2018", fx)]
+    c = J4.loc[("rais_cenario_bootstrap", fx)]
+    L.append(f"{rot(fx)} & {f3(d1.beta)} ({d1.ep:.3f}".replace(".", ",") + f") & {f3(d2.beta)} & {f3(c.beta)} [{f2(c.ic95_inf)}; {f2(c.ic95_sup)}] \\\\")
+gravar("tab_rais", L)
