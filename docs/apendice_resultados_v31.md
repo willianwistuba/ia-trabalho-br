@@ -1,4 +1,4 @@
-# Apêndice de resultados (saídas pré-especificadas na versão 3.1)
+# Material suplementar: apêndice de resultados
 
 Gerado por `scripts/apendice_v31.py` a partir dos arquivos de `resultados_v31/`. Nada é reestimado aqui. Variações em %, como $100(e^{\beta}-1)$. Valores-p de Holm com as famílias do protocolo (oito faixas; a linha "todas" fica fora da família e tem valor-p bruto).
 
@@ -135,3 +135,135 @@ Excesso da variação do estoque celetista da RAIS sobre o saldo do Novo CAGED n
 
 Cobertura da nota de exposição entre os ocupados (COD → ISCO-08): 98,5%.
 Séries trimestrais por quintil, formalidade e faixa desde 2019T1: `resultados_v31/pnad_trimestral.csv`.
+
+## 11. Emendas 3.8 e 3.9: testes adicionais
+
+Intervalos por *bootstrap* de famílias quando indicados; nos demais, PPML com erros agrupados por família.
+
+| Teste | Faixa | Var. | IC 95% | p |
+|---|---|---|---|---|
+| Peso igual por família | todas | -2,4 | [-13,2; +9,8] | 0,681 |
+| Sem as 5 maiores ocupações do Q1 | todas | -8,5 | [-17,7; +0,2] | 0,076 |
+| Sem as 5 maiores ocupações do Q1 e do Q5 | todas | -11,7 | [-20,0; -1,2] | 0,020 |
+| Sem as 5 maiores famílias do Q1 | todas | -6,0 | [-15,4; +2,6] | 0,194 |
+| Sem as 5 maiores famílias do Q5 | todas | -13,5 | [-22,8; -1,2] | 0,019 |
+| Sem as 5 maiores famílias de cada lado | todas | -6,2 | [-15,8; +4,9] | 0,256 |
+| Peso igual por família | 22-25 | -9,6 | [-20,5; +3,2] | 0,134 |
+| Sem as 5 maiores ocupações do Q1 | 22-25 | -17,1 | [-26,5; -8,5] | <0,001 |
+| Sem as 5 maiores ocupações do Q1 e do Q5 | 22-25 | -18,5 | [-26,6; -7,9] | <0,001 |
+| Sem as 5 maiores famílias do Q1 | 22-25 | -15,8 | [-26,1; -6,0] | 0,004 |
+| Sem as 5 maiores famílias do Q5 | 22-25 | -17,1 | [-26,9; -4,4] | 0,007 |
+| Sem as 5 maiores famílias de cada lado | 22-25 | -15,0 | [-26,6; -1,7] | 0,030 |
+| Peso pelo estoque de 2021 | todas | -15,2 | [-26,2; -5,2] | 0,006 |
+| Peso pelo estoque de 2021 | 22-25 | -19,4 | [-29,0; -11,9] | <0,001 |
+| Salário médio até 1,5 mínimo (3.8) | todas | -14,1 | [-22,7; -4,7] | 0,004 |
+| Salário médio acima de 1,5 mínimo (3.8) | todas | -9,3 | [-18,0; +0,3] | 0,058 |
+| Mordida (salário médio), controle (3.8) | todas | -11,8 | [-19,4; -3,6] | 0,006 |
+| Base da comparação do mínimo (3.8) | todas | -13,4 | [-21,1; -5,0] | 0,002 |
+| Salário médio até 1,5 mínimo (3.8) | 22-25 | -15,9 | [-25,1; -5,5] | 0,004 |
+| Salário médio acima de 1,5 mínimo (3.8) | 22-25 | -28,6 | [-36,6; -19,6] | <0,001 |
+| Mordida (salário médio), controle (3.8) | 22-25 | -17,5 | [-25,7; -8,5] | <0,001 |
+| Base da comparação do mínimo (3.8) | 22-25 | -17,8 | [-25,0; -9,9] | <0,001 |
+| Base da comparação sem Seção N | todas | -13,4 | [-21,1; -5,0] | 0,002 |
+| Sem a Seção N | todas | -11,2 | [-18,4; -3,5] | 0,005 |
+| Base da comparação sem Seção N | 22-25 | -17,8 | [-25,0; -9,9] | <0,001 |
+| Sem a Seção N | 22-25 | -16,0 | [-22,3; -9,2] | <0,001 |
+| Decis 9 e 10 dentro de 3 faixas de τ | todas | -3,6 | [-12,1; +5,6] | 0,427 |
+| Decis 9 e 10 dentro de 3 faixas de τ | 22-25 | -5,5 | [-16,5; +7,1] | 0,377 |
+| Decis 9 e 10 dentro de 3 faixas de τ | 26-30 | -7,3 | [-16,2; +2,6] | 0,144 |
+| Decis 9 e 10 dentro de 5 faixas de τ | todas | -1,6 | [-14,0; +12,7] | 0,819 |
+| Decis 9 e 10 dentro de 5 faixas de τ | 22-25 | -1,0 | [-14,6; +14,8] | 0,894 |
+| Decis 9 e 10 dentro de 5 faixas de τ | 26-30 | -1,8 | [-14,1; +12,2] | 0,788 |
+| Decis 9 e 10 só com τ ≥ 0,5 | todas | -5,0 | [-13,6; +4,6] | 0,299 |
+| Decis 9 e 10 só com τ ≥ 0,5 | 22-25 | -8,0 | [-19,0; +4,7] | 0,206 |
+| Base da comparação do trabalho em casa | todas | -12,6 | [-20,3; -4,0] | 0,005 |
+| Controle: parcela em casa em P0 | todas | -4,8 | [-13,0; +4,2] | 0,282 |
+| Controle: parcela em casa e variação | todas | -6,1 | [-14,4; +3,0] | 0,180 |
+| Ocupações com menos de 5% em casa | todas | -10,5 | [-17,1; -3,5] | 0,004 |
+| Base da comparação do trabalho em casa | 22-25 | -17,4 | [-25,2; -8,8] | <0,001 |
+| Controle: parcela em casa em P0 | 22-25 | -7,7 | [-16,4; +1,9] | 0,111 |
+| Controle: parcela em casa e variação | 22-25 | -8,8 | [-17,4; +0,6] | 0,067 |
+| Ocupações com menos de 5% em casa | 22-25 | -14,7 | [-20,0; -9,1] | <0,001 |
+| Base da comparação do trabalho em casa | 26-30 | -17,3 | [-24,6; -9,2] | <0,001 |
+| Controle: parcela em casa em P0 | 26-30 | -11,2 | [-20,9; -0,2] | 0,046 |
+| Controle: parcela em casa e variação | 26-30 | -12,7 | [-22,2; -1,9] | 0,022 |
+| Ocupações com menos de 5% em casa | 26-30 | -16,7 | [-23,2; -9,7] | <0,001 |
+| Base da comparação do mínimo (3.9) | todas | -13,4 | [-21,1; -5,0] | 0,002 |
+| Controle: fração até 1,10 mínimo (3.9) | todas | -13,4 | [-21,2; -4,9] | 0,003 |
+| Controle: fração até 1,25 mínimo (3.9) | todas | -13,2 | [-20,5; -5,1] | 0,002 |
+| Mordida até 50% (3.9) | todas | -10,8 | [-20,5; +0,1] | 0,052 |
+| Mordida acima de 50% (3.9) | todas | -15,7 | [-26,8; -2,9] | 0,018 |
+| Base da comparação do mínimo (3.9) | 22-25 | -17,8 | [-25,0; -9,9] | <0,001 |
+| Controle: fração até 1,10 mínimo (3.9) | 22-25 | -16,8 | [-23,1; -10,0] | <0,001 |
+| Controle: fração até 1,25 mínimo (3.9) | 22-25 | -18,3 | [-25,5; -10,5] | <0,001 |
+| Mordida até 50% (3.9) | 22-25 | -17,7 | [-23,9; -10,9] | <0,001 |
+| Mordida acima de 50% (3.9) | 22-25 | -18,3 | [-30,2; -4,4] | 0,012 |
+
+### Teste direto entre idades com outras referências (razão dos totais, *bootstrap* de famílias)
+
+| Contraste | Var. | IC 95% |
+|---|---|---|
+| 22-25 contra 31-34 | -4,3 | [-15,6; +3,1] |
+| 22-25 contra 41-49 | -12,9 | [-26,3; -3,9] |
+| 22-25 contra 50+ | -10,3 | [-29,9; +2,9] |
+| 22-25 contra 31-49 | -6,4 | [-18,8; +1,2] |
+| 26-30 contra 31-34 | -4,7 | [-8,9; -1,6] |
+| 26-30 contra 41-49 | -13,3 | [-21,1; -8,5] |
+| 26-30 contra 50+ | -10,7 | [-25,1; -1,2] |
+| 26-30 contra 31-49 | -6,8 | [-12,8; -3,4] |
+
+### Série mensal (todas)
+
+Médias do coeficiente: jan–jun/2022 +0,008; jul–out/2022 -0,043; nov/2022–jan/2023 -0,055. Fração anterior ao lançamento: 0,80. Quebra por mínimos quadrados (nov/2021 a dez/2023): 05/2022. Série completa: `resultados_v31/revisao9_mensal.csv`.
+
+### Série mensal (22-25)
+
+Médias do coeficiente: jan–jun/2022 +0,003; jul–out/2022 -0,053; nov/2022–jan/2023 -0,045. Fração anterior ao lançamento: 1,17. Quebra por mínimos quadrados (nov/2021 a dez/2023): 05/2022. Série completa: `resultados_v31/revisao9_mensal.csv`.
+
+### Contrastes históricos na RAIS (Q5 × Q1, razão dos totais)
+
+| Faixa | De | Até | Anos | Var. |
+|---|---|---|---|---|
+| todas | R15 | R18 | 3 | +16,4 |
+| todas | R15 | R19 | 4 | +13,5 |
+| todas | R16 | R19 | 3 | +5,8 |
+| todas | R16 | R20 | 4 | -11,2 |
+| todas | R17 | R20 | 3 | -17,8 |
+| todas | R17 | R21 | 4 | -7,9 |
+| todas | R18 | R21 | 3 | -8,3 |
+| 22-25 | R15 | R18 | 3 | +25,5 |
+| 22-25 | R15 | R19 | 4 | +24,8 |
+| 22-25 | R16 | R19 | 3 | +12,5 |
+| 22-25 | R16 | R20 | 4 | -7,9 |
+| 22-25 | R17 | R20 | 3 | -16,6 |
+| 22-25 | R17 | R21 | 4 | -6,9 |
+| 22-25 | R18 | R21 | 3 | -9,2 |
+
+### Validação cruzada por família (erro quadrático médio ponderado fora da amostra)
+
+| Amostra | Faixa | D e τ | D, τ e nota | Variação do erro ao acrescentar a nota |
+|---|---|---|---|---|
+| todos_quintis | todas | 0,0606 | 0,0615 | +1,5% |
+| todos_quintis | 22-25 | 0,0798 | 0,0807 | +1,1% |
+| q1_q5 | todas | 0,0414 | 0,0498 | +20,3% |
+| q1_q5 | 22-25 | 0,0541 | 0,0621 | +14,7% |
+
+### Trabalho em casa e mordida do mínimo
+
+- Empregados com carteira que trabalham no domicílio (PNAD, V4022 = 4 ou 5): 2,7% em P0; Q1 0,2% e Q5 5,9% (P4: 0,1% e 5,5%),
+- Admissões de P0 até 1,10 mínimo: Q1 31,0%, Q5 35,5%; até 1,25: Q1 53,4%, Q5 51,2%,
+
+### Estoque celetista em 31/12 por porte do estabelecimento (RAIS): razão Q5/Q1 em relação a 2021
+
+| Porte | Faixa | 2019 | 2020 | 2021 | 2022 |
+|---|---|---|---|---|---|
+| todos | todas | +3,9 | -0,7 | +0,0 | -3,2 |
+| todos | 22-25 | +5,2 | -2,2 | +0,0 | -1,1 |
+| 50+ | todas | +3,9 | -2,6 | +0,0 | -2,2 |
+| 50+ | 22-25 | +6,0 | -4,3 | +0,0 | -0,9 |
+| 100+ | todas | +3,4 | -3,2 | +0,0 | -1,9 |
+| 100+ | 22-25 | +6,1 | -4,8 | +0,0 | -1,1 |
+| 250+ | todas | +2,3 | -4,4 | +0,0 | -1,5 |
+| 250+ | 22-25 | +5,8 | -5,3 | +0,0 | -1,3 |
+| ate_49 | todas | +3,5 | +1,6 | +0,0 | -4,6 |
+| ate_49 | 22-25 | +3,0 | +0,4 | +0,0 | -1,9 |

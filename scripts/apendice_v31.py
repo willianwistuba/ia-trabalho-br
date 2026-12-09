@@ -15,7 +15,7 @@ FX = ["14-17", "18-21", "22-25", "26-30", "31-34", "35-40", "41-49", "50+", "tod
 pct = lambda b: 100 * (np.exp(b) - 1)
 f1 = lambda x: f"{x:+.1f}".replace(".", ",")
 f3 = lambda x: ("<0,001" if x < 0.001 else f"{x:.3f}".replace(".", ","))
-out = ["# Apêndice de resultados (saídas pré-especificadas na versão 3.1)", "",
+out = ["# Material suplementar: apêndice de resultados", "",
        "Gerado por `scripts/apendice_v31.py` a partir dos arquivos de `resultados_v31/`. Nada é reestimado aqui. "
        "Variações em %, como $100(e^{\\beta}-1)$. Valores-p de Holm com as famílias do protocolo (oito faixas; a linha "
        "\"todas\" fica fora da família e tem valor-p bruto).", ""]
@@ -97,5 +97,65 @@ cob = json.load(open(RES / "pnad_cobertura.json"))
 out.extend(["## 10. PNAD", "", f"Cobertura da nota de exposição entre os ocupados (COD → ISCO-08): {100 * cob['cobertura_ocupados_com_nota']:.1f}%.".replace(".", ",", 1),
             "Séries trimestrais por quintil, formalidade e faixa desde 2019T1: `resultados_v31/pnad_trimestral.csv`.", ""])
 
+
+# ---------------------------------------------------------------- emendas 3.8 e 3.9
+T9 = pd.read_csv(RES / "testes_revisao9_v38.csv")
+ROT9 = {"peso_igual_por_familia": "Peso igual por família", "peso_estoque_2021": "Peso pelo estoque de 2021",
+        "concentr_sem_top5_ocup_q1": "Sem as 5 maiores ocupações do Q1", "concentr_sem_top5_ocup_q1_e_q5": "Sem as 5 maiores ocupações do Q1 e do Q5",
+        "concentr_sem_top5_familias_q1": "Sem as 5 maiores famílias do Q1", "concentr_sem_top5_familias_q5": "Sem as 5 maiores famílias do Q5",
+        "concentr_sem_top5_familias_q1_e_q5": "Sem as 5 maiores famílias de cada lado", "terceirizacao_com_N_mesma_base": "Base da comparação sem Seção N",
+        "terceirizacao_sem_secao_N": "Sem a Seção N", "minimo_controle_mordida": "Mordida (salário médio), controle (3.8)",
+        "minimo_estrato_ate_1,5": "Salário médio até 1,5 mínimo (3.8)", "minimo_estrato_acima_1,5": "Salário médio acima de 1,5 mínimo (3.8)",
+        "minimo_base_mesma_amostra": "Base da comparação do mínimo (3.8)", "minimo39_base_mesma_amostra": "Base da comparação do mínimo (3.9)",
+        "minimo39_controle_ate110": "Controle: fração até 1,10 mínimo (3.9)", "minimo39_controle_ate125": "Controle: fração até 1,25 mínimo (3.9)",
+        "minimo39_estrato_mordida_ate_50": "Mordida até 50% (3.9)", "minimo39_estrato_mordida_acima_50": "Mordida acima de 50% (3.9)",
+        "casa_base_mesma_amostra": "Base da comparação do trabalho em casa", "casa_controle_P0": "Controle: parcela em casa em P0",
+        "casa_controle_P0_e_variacao": "Controle: parcela em casa e variação", "casa_estrato_abaixo_5pct": "Ocupações com menos de 5% em casa",
+        "suporte_decis9e10_dentro_tau_3faixas": "Decis 9 e 10 dentro de 3 faixas de τ", "suporte_decis9e10_dentro_tau_5faixas": "Decis 9 e 10 dentro de 5 faixas de τ",
+        "suporte_decis9e10_so_tau_alto": "Decis 9 e 10 só com τ ≥ 0,5"}
+out.extend(["## 11. Emendas 3.8 e 3.9: testes adicionais", "",
+            "Intervalos por *bootstrap* de famílias quando indicados; nos demais, PPML com erros agrupados por família.", "",
+            "| Teste | Faixa | Var. | IC 95% | p |", "|---|---|---|---|---|"])
+for r in T9.itertuples():
+    if r.analise.startswith("direto_"):
+        continue
+    lo = getattr(r, "ic_boot_inf", np.nan); hi = getattr(r, "ic_boot_sup", np.nan)
+    if pd.isna(lo):
+        lo, hi = r.ic95_inf, r.ic95_sup
+    out.append(f"| {ROT9.get(r.analise, r.analise)} | {r.faixa} | {f1(r.efeito_pct)} | [{f1(lo)}; {f1(hi)}] | {f3(r.p)} |")
+out.extend(["", "### Teste direto entre idades com outras referências (razão dos totais, *bootstrap* de famílias)", "",
+            "| Contraste | Var. | IC 95% |", "|---|---|---|"])
+for r in T9[T9.analise.str.startswith("direto_")].itertuples():
+    out.append(f"| {r.analise.replace('direto_', '').replace('_vs_', ' contra ')} | {f1(r.efeito_pct)} | [{f1(r.ic_boot_inf)}; {f1(r.ic_boot_sup)}] |")
+for fx in ("todas", "22-25"):
+    m = json.load(open(RES / f"revisao9_mensal_resumo_{fx}.json"))
+    out.extend(["", f"### Série mensal ({fx})", "",
+                ("Médias do coeficiente: jan–jun/2022 " + f"{m['media_jan_jun22']:+.3f}" + "; jul–out/2022 " + f"{m['media_jul_out22']:+.3f}"
+                 + "; nov/2022–jan/2023 " + f"{m['media_nov22_jan23']:+.3f}").replace(".", ",") + ". Fração anterior ao lançamento: " + f"{m['fracao_antes']:.2f}".replace(".", ",")
+                + f". Quebra por mínimos quadrados (nov/2021 a dez/2023): {str(m['quebra_2021_2023'])[4:]}/{str(m['quebra_2021_2023'])[:4]}. Série completa: `resultados_v31/revisao9_mensal.csv`."])
+pl = pd.read_csv(RES / "revisao9_placebos_rais.csv")
+out.extend(["", "### Contrastes históricos na RAIS (Q5 × Q1, razão dos totais)", "", "| Faixa | De | Até | Anos | Var. |", "|---|---|---|---|---|"])
+for r in pl.itertuples():
+    out.append(f"| {r.faixa} | {r.de} | {r.ate} | {r.anos} | {f1(r.contraste_pct)} |")
+pr = json.load(open(RES / "revisao9_preditiva.json"))
+out.extend(["", "### Validação cruzada por família (erro quadrático médio ponderado fora da amostra)", "",
+            "| Amostra | Faixa | D e τ | D, τ e nota | Variação do erro ao acrescentar a nota |", "|---|---|---|---|---|"])
+for k, v in pr.items():
+    a, fx = k.split("|")
+    out.append(f"| {a} | {fx} | {v['erro']['D_tau']:.4f} | {v['erro']['D_tau_nota']:.4f} | {f1(-v['reducao_nota_pct'])}% |".replace(".", ",", 2))
+cs = json.load(open(RES / "revisao9_casa_resumo.json"))
+mm = json.load(open(RES / "revisao9_mordida_microdados_resumo.json"))
+out.extend(["", "### Trabalho em casa e mordida do mínimo", "",
+            f"- Empregados com carteira que trabalham no domicílio (PNAD, V4022 = 4 ou 5): {cs['casa_total_P0_pct']:.1f}% em P0; Q1 {cs['Q1_casa_P0_pct']:.1f}% e Q5 {cs['Q5_casa_P0_pct']:.1f}% (P4: {cs['Q1_casa_P4_pct']:.1f}% e {cs['Q5_casa_P4_pct']:.1f}%).".replace(".", ","),
+            f"- Admissões de P0 até 1,10 mínimo: Q1 {mm['Q1_ate110_pct']:.1f}%, Q5 {mm['Q5_ate110_pct']:.1f}%; até 1,25: Q1 {mm['Q1_ate125_pct']:.1f}%, Q5 {mm['Q5_ate125_pct']:.1f}%.".replace(".", ","), ""])
+ra = RES / "revisao9_rais_estoque_porte.csv"
+if ra.exists():
+    rr = pd.read_csv(ra)
+    out.extend(["### Estoque celetista em 31/12 por porte do estabelecimento (RAIS): razão Q5/Q1 em relação a 2021", "",
+                "| Porte | Faixa | " + " | ".join(str(a) for a in sorted(rr.ano.unique())) + " |", "|---|---|" + "---|" * rr.ano.nunique()])
+    for (po, fx), g in rr.groupby(["porte", "faixa"], sort=False):
+        v = g.set_index("ano").razao_q5_q1_vs_2021_pct
+        out.append(f"| {po} | {fx} | " + " | ".join(f1(v[a]) for a in sorted(rr.ano.unique())) + " |")
+    out.append("")
 (R / "docs" / "apendice_resultados_v31.md").write_text("\n".join(out), encoding="utf-8")
 print("gravado docs/apendice_resultados_v31.md")
