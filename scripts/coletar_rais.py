@@ -75,6 +75,9 @@ def converter(txt: Path, alvo: Path):
         for bloco in leitor:
             mapa = {norm(c): c for c in bloco.columns}
             out = {}
+            if total == 0:
+                faltam = [n for n, poss in COLUNAS.items() if not any(x in mapa for x in poss)]
+                print(f"  {txt.name}: colunas sem correspondência {faltam}; cabeçalho {list(bloco.columns)[:8]}...", flush=True)
             for novo, poss in COLUNAS.items():
                 col = next((mapa[p] for p in poss if p in mapa), None)
                 out[novo] = bloco[col] if col else pd.Series([None] * len(bloco), index=bloco.index, dtype="string")
@@ -118,7 +121,12 @@ def main():
             subprocess.run(["curl", "-sfL", "--retry", "5", "--retry-delay", "30", "-o", str(comp), f"{FTP}/{a.ano}/{nome}"], check=True)
             subprocess.run(["7z", "x", "-y", f"-o{tmp}", str(comp)], check=True, stdout=subprocess.DEVNULL)
             comp.unlink()
-            for txt in [p for p in tmp.iterdir() if p.suffix.lower() in (".txt", ".csv")]:
+            # a partir da RAIS 2023, os arquivos extraídos podem vir sem a extensão .txt ou dentro de subpastas
+            extraidos = [p for p in tmp.rglob("*") if p.is_file() and p.suffix.lower() not in (".7z", ".zip")]
+            print(f"{nome}: extraídos {[str(p.relative_to(tmp)) + f' ({p.stat().st_size:,} B)' for p in extraidos]}", flush=True)
+            if not extraidos:
+                sys.exit(f"{nome}: nenhum arquivo extraído")
+            for txt in extraidos:
                 n = converter(txt, dest / (txt.stem + ".parquet"))
                 print(f"{nome} -> {txt.stem}.parquet: {n:,} vínculos".replace(",", "."), flush=True)
                 txt.unlink()

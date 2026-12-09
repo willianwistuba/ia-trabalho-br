@@ -1,2 +1,2 @@
-disparo 2026-12-09T07:57:19Z estoque em estabelecimentos maiores (emenda 3.8)
+disparo 2026-12-09T10:01:11Z nova tentativa: arquivos extraídos sem .txt (2023+)
 anos=2023,2024,2025
