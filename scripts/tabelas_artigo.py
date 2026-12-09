@@ -276,3 +276,17 @@ for d in range(2, 11):
         cel.append(num(100 * (np.exp(r.beta) - 1)) + ("$^{*}$" if abs(r.beta / r.ep) > 1.96 else ""))
     L.append(f"{d}º & " + " & ".join(cel) + " \\\\")
 gravar("tab_decis", L)
+
+# ---------------------------------------------------------------- Emenda 3.7: modelo de ciclo calibrado antes de 2022
+CI = pd.read_csv(RES / "revisao8_ciclo.csv")
+nomes = {"ibcbr": "IBC-Br", "admissoes_totais": "Admissões"}
+L = []
+for ind in ("ibcbr", "admissoes_totais"):
+    for jan in ("2015_2019", "2015_2021"):
+        for mod in ("ciclo", "ciclo_tendencia"):
+            cel = []
+            for fx in ("todas", "22-25"):
+                r = CI[(CI.indicador == ind) & (CI.janela == jan) & (CI.modelo == mod) & (CI.faixa == fx)].iloc[0]
+                cel.append(f3(r.previsto) + " (" + f"{100 * r.parcela_explicada:+.0f}".replace("-", "$-$").replace("+", "") + "\\%)")
+            L.append(f"{nomes[ind]} & {jan.replace('_', '--')} & {'sim' if mod == 'ciclo_tendencia' else 'não'} & " + " & ".join(cel) + " \\\\")
+gravar("tab_ciclo", L)

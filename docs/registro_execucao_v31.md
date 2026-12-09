@@ -84,3 +84,11 @@ Emenda versionada no commit `7d2f0ae`, antes de estimar. Script: `scripts/credit
 43. **Medida.** C de 0,035 (extrativas, imobiliárias) a 0,98 (eletricidade, gás e água). Estrato de alta dependência: transformação, eletricidade, construção, comércio e transporte.
 44. **Resultados.** Interação por desvio-padrão: +0,026 (EP 0,031) em todas as idades; +0,028 (0,034) em 22 a 25 anos. Estrato baixo: −18,9%; alto: −11,4%; diferença +0,089 (EP 0,063; p 0,16). Trajetória crescente de P1 a P4 nos dois estratos. Leitura da emenda: a medida não dá apoio ao canal de crédito.
 45. **Desvio.** A API do Banco Central recusa pedidos muito próximos; o script passou a fazer pausas e novas tentativas. Todas as séries tinham valor em dez/2021.
+
+## Execução da emenda 3.7 (9/12/2026)
+
+Emenda versionada no commit `5049703`, antes das análises, depois da oitava rodada (cega, GPT 6.2 em conversa temporária). Script: `scripts/revisao8_v37.py`; IBC-Br gravado em `data/raw/ciclo/`.
+
+46. **Ciclo.** θ positivo em todas as especificações (Q5 contrata relativamente mais quando a atividade acelera). Previsão de P0 a P4 só com o ciclo: −0,014 a −0,068, isto é, 10% a 35% do observado. Com tendência estimada em 2015–2021 (inclui a pandemia): 25% a 70%; com tendência de 2015–2019: sinal contrário. Validação (θ de 2015–2019): sinal correto em 2020 e 2021; prevê de 24% a 47% da queda de 2020. Leitura da emenda: a sensibilidade cíclica, nessa forma, não explica a divergência; o modelo linear subestima choques grandes. O IBC-Br disponível vai até set/2026.
+47. **Bootstrap por família.** Todas as idades: IC 95% de −0,254 a −0,036 (p 0,010), EP 0,054 (assintótico 0,047). 22 a 25: −0,321 a −0,101 (p < 0,001). Retirada de famílias: −0,112 a −0,166 (todas). Leitura: a inferência não depende de poucas famílias, segundo a regra.
+48. **Diagnósticos.** Só 34,7% dos vínculos do Q5 da OIT estão no Q5 do uso observado (AEI); 49,5% no Q4. Exclusões: 0,09% a 0,25% das admissões de Q1 e Q5.
