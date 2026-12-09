@@ -1,6 +1,6 @@
 {
  "repo": "https://github.com/willianwistuba/ia-trabalho-br",
- "commit": "b8fb8482e95678ef1c7d658e85927bf54f43a871",
+ "commit": "f953ae87d2b842f529f5ebd368ec553a86fa1264",
  "langs_order": [
   "pt",
   "en",
@@ -23,56 +23,68 @@
    "langs": {
     "pt": {
      "title": "Ocupações expostas à IA generativa e o emprego formal no Brasil: admissões e desligamentos de 2022 a 2026",
-     "abstract": "Comparamos a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT, com os microdados do Novo CAGED (jan/2020 a out/2026), a RAIS e a PNAD Contínua. O estudo é descritivo: compara grupos de ocupações e não mede o uso de IA pelas empresas. A exposição vem do índice da OIT de 2025, levado a 99,5% dos vínculos celetistas por uma correspondência CBO–ISCO validada ocupação a ocupação, e o protocolo foi congelado antes da rodada definitiva. Entre nov/2021–out/2022 e nov/2025–out/2026, as admissões cresceram 18,2% no quintil menos exposto e 2,4% no mais exposto, uma divergência relativa de 13,4% (IC 95%: 5,0% a 21,0%). Entre 22 e 25 anos, as admissões no quintil mais exposto caíram 11,5% em números absolutos. A divergência persiste na comparação dentro dos setores. No teste direto contra a faixa de 31 a 49 anos, o resultado para 22 a 25 anos é inconclusivo, e para 26 a 30 anos os dados descartam diferenças de 10% ou mais. Os desligamentos a pedido também cresceram menos no quintil mais exposto, um padrão compatível com menor rotatividade. A janela anterior ao lançamento é curta, e a extrapolação da tendência prévia produz intervalos que incluem zero; por isso as diferenças não são atribuídas à adoção da IA.",
+     "abstract": "Este artigo compara a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT, com os microdados do Novo CAGED (jan/2020 a out/2026), a RAIS e a PNAD Contínua. O estudo é descritivo: compara grupos de ocupações e não mede o uso de IA pelas empresas. A exposição vem do índice da OIT de 2025, levado a 99,5% dos vínculos celetistas por uma correspondência CBO–ISCO validada ocupação a ocupação, com protocolo congelado antes da rodada definitiva. Entre nov/2021–out/2022 e nov/2025–out/2026, as admissões cresceram 18,2% no quintil menos exposto e 2,4% no mais exposto, uma divergência relativa de 13,4% (IC 95%: 5,0% a 21,0%) que persiste dentro dos setores. Entre 22 e 25 anos, as admissões no quintil mais exposto caíram 11,5%. O teste direto contra a faixa de 31 a 49 anos não mostra divergência maior entre jovens, e os desligamentos a pedido também cresceram menos, um padrão compatível com menor rotatividade. Numa análise complementar registrada antes de rodar, a divergência desaparece quando se controla pela parcela teletrabalhável das ocupações: no Brasil, exposição à IA e trabalho de escritório andam juntos, e os dados não os separam. Por isso, e pela janela anterior curta, as diferenças não são atribuídas à adoção da IA.",
      "keywords": [
       "inteligência artificial generativa",
       "mercado de trabalho",
       "Novo CAGED",
       "exposição ocupacional",
-      "admissões",
-      "rotatividade"
+      "rotatividade",
+      "teletrabalho"
      ],
      "references": [
       "E. Brynjolfsson, B. Chandar e R. Chen, Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence, Stanford Digital Economy Lab (versão de agosto de 2026). https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf",
-      "P. Gmyrek, J. Berg, K. Kamiński, F. Konopczyński, A. Ładna, B. Nafradi, K. Rosłaniec e M. Troszyński, Generative AI and Jobs: A Refined Global Index of Occupational Exposure, ILO Working Paper 140 (OIT, Genebra, 2025). https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf",
-      "T. Eloundou, S. Manning, P. Mishkin e D. Rock, GPTs are GPTs: Labor market impact potential of LLMs, Science 384, 1306 (2024). https://doi.org/10.1126/science.adj0998",
-      "K. Handa et al., Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations, arXiv:2503.04761 (2025); dados em https://huggingface.co/datasets/Anthropic/EconomicIndex",
-      "H. B. G. Ganzeboom e D. J. Treiman, International Stratification and Mobility File: Conversion Tools. http://www.harryganzeboom.nl/ismf/index.htm",
+      "D. Duque, Inteligência artificial generativa e mercado de trabalho no Brasil: evidências iniciais sobre ocupação e renda, Blog do Ibre, FGV (27 abr. 2026). https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre",
+      "D. Acemoglu, D. Autor, J. Hazell e P. Restrepo, Artificial intelligence and jobs: evidence from online vacancies, J.\\ Labor Econ.\\ 40, S293 (2022). https://doi.org/10.1086/718327",
+      "A. Humlum e E. Vestergaard, Large Language Models, Small Labor Market Effects, NBER Working Paper 33777 (2025). https://doi.org/10.3386/w33777",
+      "A. Humlum e E. Vestergaard, Still waters, rapid currents: early labor market transformation under generative AI, Brookings (6 out. 2026). https://www.brookings.edu/articles/still-waters-rapid-currents-early-labor-market-transformation-under-generative-ai/",
+      "M. Gimbel, M. Kinder, J. Kendall e M. Lee, Evaluating the Impact of AI on the Labor Market: Current State of Affairs, The Budget Lab at Yale (1 out. 2025). https://budgetlab.yale.edu/research/evaluating-impact-ai-labor-market-current-state-affairs",
+      "F. de Holanda Barbosa Filho, J. Feijó e P. Peruchetti, Inteligência artificial e mercado de trabalho, Blog do Ibre, FGV (5 fev. 2026). https://blogdoibre.fgv.br/posts/inteligencia-artificial-e-mercado-de-trabalho-0",
       "Ministério do Trabalho e Emprego, Microdados do Novo CAGED, PDET. https://pdet.mte.gov.br/microdados-rais-e-caged",
       "Ministério do Trabalho e Emprego, Microdados da RAIS (vínculos), PDET. https://pdet.mte.gov.br/microdados-rais-e-caged",
       "Ministério do Trabalho e Emprego, RAIS 2022: aumento de cobertura e consequências para a série histórica (2023). https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/rais/rais-2022/apresentacao_rais-2022_nota_tecnica.pdf",
       "IBGE, Pesquisa Nacional por Amostra de Domicílios Contínua, microdados trimestrais. https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/",
+      "P. Gmyrek, J. Berg, K. Kamiński, F. Konopczyński, A. Ładna, B. Nafradi, K. Rosłaniec e M. Troszyński, Generative AI and Jobs: A Refined Global Index of Occupational Exposure, ILO Working Paper 140 (OIT, Genebra, 2025). https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf",
+      "T. Eloundou, S. Manning, P. Mishkin e D. Rock, GPTs are GPTs: Labor market impact potential of LLMs, Science 384, 1306 (2024). https://doi.org/10.1126/science.adj0998",
+      "K. Handa et al., Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations, arXiv:2503.04761 (2025); dados em https://huggingface.co/datasets/Anthropic/EconomicIndex",
+      "H. B. G. Ganzeboom e D. J. Treiman, International Stratification and Mobility File: Conversion Tools. http://www.harryganzeboom.nl/ismf/index.htm",
+      "V. M. Peixoto, ocupacoesBR: conversões entre classificações ocupacionais brasileiras e internacionais, pacote R versão 0.8.2 (CRAN). https://cran.r-project.org/package=ocupacoesBR",
       "J. M. C. Santos Silva e S. Tenreyro, The log of gravity, Rev.\\ Econ.\\ Stat.\\ 88, 641 (2006). https://doi.org/10.1162/rest.88.4.641",
+      "A. Fischer et al., pyfixest: estimação rápida de modelos com efeitos fixos em Python. https://github.com/py-econometrics/pyfixest",
       "S. Holm, A simple sequentially rejective multiple test procedure, Scand.\\ J.\\ Stat.\\ 6, 65 (1979).",
       "D. Lakens, Equivalence tests, Soc.\\ Psychol.\\ Personal.\\ Sci.\\ 8, 355 (2017). https://doi.org/10.1177/1948550617697177",
       "J. Roth, Pretest with caution: event-study estimates after testing for parallel trends, Am.\\ Econ.\\ Rev.\\ Insights 4, 305 (2022). https://doi.org/10.1257/aeri.20210236",
-      "D. Duque, Inteligência artificial generativa e mercado de trabalho no Brasil: evidências iniciais sobre ocupação e renda, Blog do Ibre, FGV (27 abr. 2026). https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre",
-      "V. M. Peixoto, ocupacoesBR: conversões entre classificações ocupacionais brasileiras e internacionais, pacote R versão 0.8.2 (CRAN). https://cran.r-project.org/package=ocupacoesBR",
-      "A. Fischer et al., pyfixest: estimação rápida de modelos com efeitos fixos em Python. https://github.com/py-econometrics/pyfixest"
+      "J. I. Dingel e B. Neiman, How many jobs can be done at home?, J.\\ Public Econ.\\ 189, 104235 (2020). https://doi.org/10.1016/j.jpubeco.2020.104235"
      ],
      "iso": "por",
-     "pdf": "https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/b8fb8482e95678ef1c7d658e85927bf54f43a871/artigo/IATB-01_pt.pdf",
-     "sha256": "05e0d30c06b914e1d62ad2ac9fd248e1ae7ecf657153192aebc0ceb1867e82b3",
-     "bytes": 173326
+     "pdf": "https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/f953ae87d2b842f529f5ebd368ec553a86fa1264/artigo/IATB-01_pt.pdf",
+     "sha256": "7a763c60ead415a0c8f55a74fa09c824810adc34304bc7a01f0fbac4b6f6de7e",
+     "bytes": 181841
     }
    },
    "references": [
     "E. Brynjolfsson, B. Chandar e R. Chen, Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence, Stanford Digital Economy Lab (versão de agosto de 2026). https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf",
-    "P. Gmyrek, J. Berg, K. Kamiński, F. Konopczyński, A. Ładna, B. Nafradi, K. Rosłaniec e M. Troszyński, Generative AI and Jobs: A Refined Global Index of Occupational Exposure, ILO Working Paper 140 (OIT, Genebra, 2025). https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf",
-    "T. Eloundou, S. Manning, P. Mishkin e D. Rock, GPTs are GPTs: Labor market impact potential of LLMs, Science 384, 1306 (2024). https://doi.org/10.1126/science.adj0998",
-    "K. Handa et al., Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations, arXiv:2503.04761 (2025); dados em https://huggingface.co/datasets/Anthropic/EconomicIndex",
-    "H. B. G. Ganzeboom e D. J. Treiman, International Stratification and Mobility File: Conversion Tools. http://www.harryganzeboom.nl/ismf/index.htm",
+    "D. Duque, Inteligência artificial generativa e mercado de trabalho no Brasil: evidências iniciais sobre ocupação e renda, Blog do Ibre, FGV (27 abr. 2026). https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre",
+    "D. Acemoglu, D. Autor, J. Hazell e P. Restrepo, Artificial intelligence and jobs: evidence from online vacancies, J.\\ Labor Econ.\\ 40, S293 (2022). https://doi.org/10.1086/718327",
+    "A. Humlum e E. Vestergaard, Large Language Models, Small Labor Market Effects, NBER Working Paper 33777 (2025). https://doi.org/10.3386/w33777",
+    "A. Humlum e E. Vestergaard, Still waters, rapid currents: early labor market transformation under generative AI, Brookings (6 out. 2026). https://www.brookings.edu/articles/still-waters-rapid-currents-early-labor-market-transformation-under-generative-ai/",
+    "M. Gimbel, M. Kinder, J. Kendall e M. Lee, Evaluating the Impact of AI on the Labor Market: Current State of Affairs, The Budget Lab at Yale (1 out. 2025). https://budgetlab.yale.edu/research/evaluating-impact-ai-labor-market-current-state-affairs",
+    "F. de Holanda Barbosa Filho, J. Feijó e P. Peruchetti, Inteligência artificial e mercado de trabalho, Blog do Ibre, FGV (5 fev. 2026). https://blogdoibre.fgv.br/posts/inteligencia-artificial-e-mercado-de-trabalho-0",
     "Ministério do Trabalho e Emprego, Microdados do Novo CAGED, PDET. https://pdet.mte.gov.br/microdados-rais-e-caged",
     "Ministério do Trabalho e Emprego, Microdados da RAIS (vínculos), PDET. https://pdet.mte.gov.br/microdados-rais-e-caged",
     "Ministério do Trabalho e Emprego, RAIS 2022: aumento de cobertura e consequências para a série histórica (2023). https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/rais/rais-2022/apresentacao_rais-2022_nota_tecnica.pdf",
     "IBGE, Pesquisa Nacional por Amostra de Domicílios Contínua, microdados trimestrais. https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/",
+    "P. Gmyrek, J. Berg, K. Kamiński, F. Konopczyński, A. Ładna, B. Nafradi, K. Rosłaniec e M. Troszyński, Generative AI and Jobs: A Refined Global Index of Occupational Exposure, ILO Working Paper 140 (OIT, Genebra, 2025). https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf",
+    "T. Eloundou, S. Manning, P. Mishkin e D. Rock, GPTs are GPTs: Labor market impact potential of LLMs, Science 384, 1306 (2024). https://doi.org/10.1126/science.adj0998",
+    "K. Handa et al., Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations, arXiv:2503.04761 (2025); dados em https://huggingface.co/datasets/Anthropic/EconomicIndex",
+    "H. B. G. Ganzeboom e D. J. Treiman, International Stratification and Mobility File: Conversion Tools. http://www.harryganzeboom.nl/ismf/index.htm",
+    "V. M. Peixoto, ocupacoesBR: conversões entre classificações ocupacionais brasileiras e internacionais, pacote R versão 0.8.2 (CRAN). https://cran.r-project.org/package=ocupacoesBR",
     "J. M. C. Santos Silva e S. Tenreyro, The log of gravity, Rev.\\ Econ.\\ Stat.\\ 88, 641 (2006). https://doi.org/10.1162/rest.88.4.641",
+    "A. Fischer et al., pyfixest: estimação rápida de modelos com efeitos fixos em Python. https://github.com/py-econometrics/pyfixest",
     "S. Holm, A simple sequentially rejective multiple test procedure, Scand.\\ J.\\ Stat.\\ 6, 65 (1979).",
     "D. Lakens, Equivalence tests, Soc.\\ Psychol.\\ Personal.\\ Sci.\\ 8, 355 (2017). https://doi.org/10.1177/1948550617697177",
     "J. Roth, Pretest with caution: event-study estimates after testing for parallel trends, Am.\\ Econ.\\ Rev.\\ Insights 4, 305 (2022). https://doi.org/10.1257/aeri.20210236",
-    "D. Duque, Inteligência artificial generativa e mercado de trabalho no Brasil: evidências iniciais sobre ocupação e renda, Blog do Ibre, FGV (27 abr. 2026). https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre",
-    "V. M. Peixoto, ocupacoesBR: conversões entre classificações ocupacionais brasileiras e internacionais, pacote R versão 0.8.2 (CRAN). https://cran.r-project.org/package=ocupacoesBR",
-    "A. Fischer et al., pyfixest: estimação rápida de modelos com efeitos fixos em Python. https://github.com/py-econometrics/pyfixest"
+    "J. I. Dingel e B. Neiman, How many jobs can be done at home?, J.\\ Public Econ.\\ 189, 104235 (2020). https://doi.org/10.1016/j.jpubeco.2020.104235"
    ],
    "related": [
     {
@@ -81,7 +93,7 @@
      "type": "software"
     },
     {
-     "identifier": "https://github.com/willianwistuba/ia-trabalho-br/tree/b8fb8482e95678ef1c7d658e85927bf54f43a871",
+     "identifier": "https://github.com/willianwistuba/ia-trabalho-br/tree/f953ae87d2b842f529f5ebd368ec553a86fa1264",
      "relation": "issupplementedby",
      "type": "software"
     }
