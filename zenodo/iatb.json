@@ -1,6 +1,6 @@
 {
  "repo": "https://github.com/willianwistuba/ia-trabalho-br",
- "commit": "b137861f2a556e2022b70533ad88a73b6677f2ce",
+ "commit": "b8fb8482e95678ef1c7d658e85927bf54f43a871",
  "langs_order": [
   "pt",
   "en",
@@ -22,8 +22,8 @@
    ],
    "langs": {
     "pt": {
-     "title": "Exposição à IA generativa e dinâmica do emprego no Brasil",
-     "abstract": "Comparamos a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT, com os microdados do Novo CAGED (jan/2020 a out/2026), a RAIS e a PNAD Contínua. A exposição vem do índice da OIT de 2025, levado a 99,5% dos vínculos celetistas por uma correspondência CBO–ISCO validada ocupação a ocupação, e o protocolo foi congelado antes da rodada definitiva. Entre nov/2021–out/2022 e nov/2025–out/2026, as admissões cresceram 18,2% no quintil menos exposto e 2,4% no mais exposto, uma divergência relativa de 13,4% (IC 95%: 5,0% a 21,0%). Entre 22 e 25 anos, as admissões no quintil mais exposto caíram 11,5% em números absolutos. A divergência persiste na comparação dentro dos setores. No teste direto contra a faixa de 31 a 49 anos, o resultado para 22 a 25 anos é inconclusivo, e para 26 a 30 anos os dados descartam diferenças de 10% ou mais. Os desligamentos a pedido também cresceram menos no quintil mais exposto, um padrão compatível com menor rotatividade. A janela anterior ao lançamento é curta, e a extrapolação da tendência prévia produz intervalos que incluem zero; por isso as diferenças não são atribuídas à adoção da IA.",
+     "title": "Ocupações expostas à IA generativa e o emprego formal no Brasil: admissões e desligamentos de 2022 a 2026",
+     "abstract": "Comparamos a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT, com os microdados do Novo CAGED (jan/2020 a out/2026), a RAIS e a PNAD Contínua. O estudo é descritivo: compara grupos de ocupações e não mede o uso de IA pelas empresas. A exposição vem do índice da OIT de 2025, levado a 99,5% dos vínculos celetistas por uma correspondência CBO–ISCO validada ocupação a ocupação, e o protocolo foi congelado antes da rodada definitiva. Entre nov/2021–out/2022 e nov/2025–out/2026, as admissões cresceram 18,2% no quintil menos exposto e 2,4% no mais exposto, uma divergência relativa de 13,4% (IC 95%: 5,0% a 21,0%). Entre 22 e 25 anos, as admissões no quintil mais exposto caíram 11,5% em números absolutos. A divergência persiste na comparação dentro dos setores. No teste direto contra a faixa de 31 a 49 anos, o resultado para 22 a 25 anos é inconclusivo, e para 26 a 30 anos os dados descartam diferenças de 10% ou mais. Os desligamentos a pedido também cresceram menos no quintil mais exposto, um padrão compatível com menor rotatividade. A janela anterior ao lançamento é curta, e a extrapolação da tendência prévia produz intervalos que incluem zero; por isso as diferenças não são atribuídas à adoção da IA.",
      "keywords": [
       "inteligência artificial generativa",
       "mercado de trabalho",
@@ -51,9 +51,9 @@
       "A. Fischer et al., pyfixest: estimação rápida de modelos com efeitos fixos em Python. https://github.com/py-econometrics/pyfixest"
      ],
      "iso": "por",
-     "pdf": "https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/b137861f2a556e2022b70533ad88a73b6677f2ce/artigo/IATB-01_pt.pdf",
-     "sha256": "1a406e1221179dc02bf54355e046b8f566139f3d1da615e6569e568e95e14b17",
-     "bytes": 172504
+     "pdf": "https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/b8fb8482e95678ef1c7d658e85927bf54f43a871/artigo/IATB-01_pt.pdf",
+     "sha256": "05e0d30c06b914e1d62ad2ac9fd248e1ae7ecf657153192aebc0ceb1867e82b3",
+     "bytes": 173326
     }
    },
    "references": [
@@ -81,7 +81,7 @@
      "type": "software"
     },
     {
-     "identifier": "https://github.com/willianwistuba/ia-trabalho-br/tree/b137861f2a556e2022b70533ad88a73b6677f2ce",
+     "identifier": "https://github.com/willianwistuba/ia-trabalho-br/tree/b8fb8482e95678ef1c7d658e85927bf54f43a871",
      "relation": "issupplementedby",
      "type": "software"
     }
