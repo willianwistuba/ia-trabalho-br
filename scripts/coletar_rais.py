@@ -57,7 +57,8 @@ def norm(s):
 
 
 def listar(ano):
-    r = subprocess.run(["curl", "-sf", "--retry", "5", "--list-only", f"{FTP}/{ano}/"], capture_output=True, text=True)
+    r = subprocess.run(["curl", "-sf", "--retry", "5", "--list-only", f"{FTP}/{ano}/"], capture_output=True)
+    r.stdout = r.stdout.decode("latin-1")
     return sorted({n.strip() for n in r.stdout.splitlines() if re.match(r"RAIS_VINC_PUB.*\.(7z|zip)$", n.strip(), re.I)})
 
 
