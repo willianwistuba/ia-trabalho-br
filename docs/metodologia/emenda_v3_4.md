@@ -1,6 +1,6 @@
 # Emenda 3.4 ao protocolo (respostas à sexta rodada de revisão)
 
-Data: 9/12/2026. Versionada **antes** das análises novas descritas aqui. A sexta rodada foi uma revisão cega, feita por outra IA sobre o artigo e o protocolo 3.3, sem acesso às conversas de desenvolvimento.
+Data: 9/12/2026. Versionada **antes** das análises novas descritas aqui. A sexta rodada foi pedida como revisão cega do artigo e do protocolo 3.3. **Correção posterior (9/12/2026):** ela foi feita com o mesmo modelo das rodadas anteriores (GPT 6.2 Sol Médio) e na mesma conversa, e por isso não é independente.
 
 ## 1. Correções de texto (sem análise nova)
 

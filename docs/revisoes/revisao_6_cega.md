@@ -1,3 +1,5 @@
+> Nota (9/12/2026): revisão feita com o modelo GPT 6.2 Sol Médio, pedida como leitura cega, mas na mesma conversa em que o modelo já havia feito as rodadas anteriores. Não é uma revisão independente.
+
 # Parecer cego — revisão maior
 
 O artigo documenta uma divergência relevante: **as admissões cresceram 18,2% no quintil menos exposto à IA generativa e 2,4% no mais exposto**. Entre 22 e 25 anos, houve também **queda de 11,5% nas admissões do quintil mais exposto**. Esses resultados justificam o artigo como estudo descritivo. A principal fragilidade está na interpretação: **o quintil de referência pode ter tido uma expansão incomum, e o controle por teletrabalhabilidade compara grupos que quase não se sobrepõem nos extremos**. São duas questões distintas, com testes diferentes.

@@ -41,7 +41,7 @@ A emenda (`docs/metodologia/emenda_v3_2.md`) foi versionada no commit `fde2604`,
 
 ## Execução das emendas 3.3 (partes B a D) e 3.4 (9/12/2026)
 
-Emenda 3.3 versionada no commit `99b54a2`; emenda 3.4, depois da sexta revisão (cega, com outro modelo de IA), no `8a211e8`. Ambas antes das análises.
+Emenda 3.3 versionada no commit `99b54a2`; emenda 3.4, depois da sexta revisão (mesmo modelo, GPT 6.2 Sol Médio, pedida como cega, mas na mesma conversa das anteriores; não independente), no `8a211e8`. Ambas antes das análises.
 
 18. **Influência (3.3 B).** `scripts/alternativas_v33.py`. Retirando uma ocupação por vez: todas as idades de −10,7% a −15,1%; 22 a 25 anos de −16,1% a −19,7%. Sem telemarketing e sem as cinco maiores do Q5: significativo de 22 a 34 anos; 35 a 40 sem as cinco maiores: Holm 0,053.
 19. **CNPJ (3.3 C).** PNAD, empregadores e conta própria com CNPJ: +17,1% no Q5 em relação ao Q1 (p bruto 0,0006); empregados com carteira: +1,4% (n.s.). Leitura da emenda: compatível com substituição de carteira por CNPJ. Nenhuma faixa resiste a Holm.
