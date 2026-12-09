@@ -38,3 +38,18 @@ A emenda (`docs/metodologia/emenda_v3_2.md`) foi versionada no commit `fde2604`,
     - Resultado: com o controle contínuo, a divergência de todas as idades passa de −12,8% para −1,0% (p 0,87), e a de 22 a 25 anos, de −18,3% para −8,2% (Holm 1,00). Coeficiente do teletrabalho em P4 (todas as idades): −0,157 (EP 0,059).
     - Leitura, pela regra fixada na emenda: parte relevante da divergência acompanha o teletrabalho. O artigo passou a dizer isso no resumo, na discussão e nas conclusões.
 17. **Literatura (parte C).** Entraram, conferidas na fonte: Acemoglu, Autor, Hazell e Restrepo (2022); Humlum e Vestergaard (NBER WP 33777, 2025, e texto na Brookings de out/2026); Gimbel et al. (Budget Lab de Yale, 2025); Barbosa Filho, Feijó e Peruchetti (Blog do Ibre, 2026); Dingel e Neiman (2020). As referências passaram a ser numeradas pela ordem da primeira citação.
+
+## Execução das emendas 3.3 (partes B a D) e 3.4 (9/12/2026)
+
+Emenda 3.3 versionada no commit `99b54a2`; emenda 3.4, depois da sexta revisão (cega, com outro modelo de IA), no `8a211e8`. Ambas antes das análises.
+
+18. **Influência (3.3 B).** `scripts/alternativas_v33.py`. Retirando uma ocupação por vez: todas as idades de −10,7% a −15,1%; 22 a 25 anos de −16,1% a −19,7%. Sem telemarketing e sem as cinco maiores do Q5: significativo de 22 a 34 anos; 35 a 40 sem as cinco maiores: Holm 0,053.
+19. **CNPJ (3.3 C).** PNAD, empregadores e conta própria com CNPJ: +17,1% no Q5 em relação ao Q1 (p bruto 0,0006); empregados com carteira: +1,4% (n.s.). Leitura da emenda: compatível com substituição de carteira por CNPJ. Nenhuma faixa resiste a Holm.
+20. **Volta ao normal (3.3 D).** Controle por g_o não altera a divergência (−13,4% para −13,2%).
+21. **Erro corrigido em `holm_por_familia`.** Com tabelas concatenadas (índices repetidos), a atribuição por rótulo deixava a linha "todas" dentro da família. A função passou a trabalhar por posição; os arquivos `testes_alternativas_v33.csv` e `testes_revisao6_v34.csv` foram regravados. Os arquivos da rodada definitiva não eram concatenados e não mudam.
+22. **Referência Q3 (3.4 A).** Q5 contra Q3: −11,4% (todas; p 0,004), −13,6% (22 a 25; Holm 0,010). O Q1 cresceu sobretudo pela seção N (33% do aumento), C e F, e pelo Sudeste (52%).
+23. **Teletrabalho (3.4 B).** 99,6% dos vínculos do Q5 em τ ≥ 0,5; nenhum vínculo do Q1. No estrato τ ≥ 0,5 (10,2 milhões de vínculos), exposição alta contra baixa: −4,8% (n.s.); 26 a 30 anos −10,4% (Holm 0,064). No estrato τ = 0: nenhuma diferença.
+24. **Idade sem aprendizes (3.4 C).** Teste direto 14 a 17 anos: +26,2% sem aprendizes, contra +45,2% com eles. Demais faixas praticamente iguais.
+25. **Divisão da CNAE (3.4 D).** 73 divisões, 99,5% das admissões no suporte. Dentro da divisão: −16,3% (todas), −17,9% (22 a 25).
+26. **Família da CBO (3.4 E).** 25 de 560 famílias têm ocupações em quintis diferentes. Agregado por família: −13,3% (todas), −17,8% (22 a 25).
+27. **Tipo de contrato nas admissões.** Não executado: no Novo CAGED, a maior parte das admissões vem com tipo de movimentação 97 (ignorado).
