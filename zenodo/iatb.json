@@ -1,7 +1,6 @@
 {
- "series": "IA e Trabalho no Brasil",
  "repo": "https://github.com/willianwistuba/ia-trabalho-br",
- "commit": "ccec54311d5ed3793f4843cc14ab9a92e77b2c90",
+ "commit": "b137861f2a556e2022b70533ad88a73b6677f2ce",
  "langs_order": [
   "pt",
   "en",
@@ -12,7 +11,7 @@
  "notes": [
   {
    "code": "IATB-01",
-   "slug": "IATB-01",
+   "slug": "exposicao-ia-emprego-brasil",
    "part": 1,
    "pronto": false,
    "faltam": [
@@ -52,9 +51,9 @@
       "A. Fischer et al., pyfixest: estimação rápida de modelos com efeitos fixos em Python. https://github.com/py-econometrics/pyfixest"
      ],
      "iso": "por",
-     "pdf": "https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/ccec54311d5ed3793f4843cc14ab9a92e77b2c90/artigo/IATB-01_pt.pdf",
-     "sha256": "69febbc8cdfc3486cf7c1748ad1122e9bbe0a51c674e23509cb614a05f6daf7f",
-     "bytes": 172710
+     "pdf": "https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/b137861f2a556e2022b70533ad88a73b6677f2ce/artigo/IATB-01_pt.pdf",
+     "sha256": "1a406e1221179dc02bf54355e046b8f566139f3d1da615e6569e568e95e14b17",
+     "bytes": 172504
     }
    },
    "references": [
@@ -82,7 +81,7 @@
      "type": "software"
     },
     {
-     "identifier": "https://github.com/willianwistuba/ia-trabalho-br/tree/ccec54311d5ed3793f4843cc14ab9a92e77b2c90",
+     "identifier": "https://github.com/willianwistuba/ia-trabalho-br/tree/b137861f2a556e2022b70533ad88a73b6677f2ce",
      "relation": "issupplementedby",
      "type": "software"
     }
