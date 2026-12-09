@@ -578,6 +578,45 @@ if "pnadlocal" in ETAPAS:
             teste("casa_estrato_abaixo_5pct", fx, float(t.loc["g5_P4", "Estimate"]), float(t.loc["g5_P4", "Std. Error"]),
                   ocup_q5=int(d2[d2.g == 5].cbo2002.nunique()), ocup_q1=int(d2[d2.g == 1].cbo2002.nunique()))
 
+# ---------------------------------------------------------------- emenda 3.9: mordida do mínimo com microdados
+if "minimo39" in ETAPAS:
+    src = Path("/home/claude/dados_caged")
+    x = duckdb.sql(f"""
+        SELECT cbo2002, competencia_mov AS comp, salario FROM read_parquet('{src}/caged_*.parquet')
+        WHERE saldo = 1 AND salario > 0 AND competencia_mov BETWEEN 202111 AND 202210""").df()
+    x["sm"] = np.where(x.comp // 100 == 2021, 1100.0, 1212.0)
+    x["r"] = x.salario / x.sm
+    b = x.groupby("cbo2002").agg(n=("r", "size"), ate110=("r", lambda v: (v <= 1.10).mean()), ate125=("r", lambda v: (v <= 1.25).mean()))
+    b.to_csv(OUT / "revisao9_mordida_microdados.csv")
+    resumo = dict(admissoes=int(len(x)))
+    for g in (1, 5):
+        oc = [c for c in b.index if q.get(c) == g]
+        resumo[f"Q{g}_ate110_pct"] = float(100 * np.average(b.loc[oc, "ate110"], weights=b.loc[oc, "n"]))
+        resumo[f"Q{g}_ate125_pct"] = float(100 * np.average(b.loc[oc, "ate125"], weights=b.loc[oc, "n"]))
+        alto = [c for c in oc if b.loc[c, "ate125"] > 0.5]
+        resumo[f"Q{g}_adm_em_ocup_mordida_alta_pct"] = float(100 * b.loc[alto, "n"].sum() / b.loc[oc, "n"].sum())
+    json.dump(resumo, open(OUT / "revisao9_mordida_microdados_resumo.json", "w"), indent=1)
+    print(resumo, flush=True)
+    ok = [c for c in OK15 if c in b.index]
+    for fx in ("todas", "22-25"):
+        d = painel(fx, ok)
+        d["g"] = d.cbo2002.map(q)
+        t = ajustar(d, q5p(d))
+        teste("minimo39_base_mesma_amostra", fx, float(t.loc["g5_P4", "Estimate"]), float(t.loc["g5_P4", "Std. Error"]))
+        for med in ("ate110", "ate125"):
+            d["m"] = d.cbo2002.map(b[med])
+            t = ajustar(d, q5p(d) | {f"m_{p}": d.m * (d.per == p) for p in PER[1:]})
+            teste(f"minimo39_controle_{med}", fx, float(t.loc["g5_P4", "Estimate"]), float(t.loc["g5_P4", "Std. Error"]))
+        for est, cond in (("mordida_ate_50", lambda c: b.loc[c, "ate125"] <= 0.5), ("mordida_acima_50", lambda c: b.loc[c, "ate125"] > 0.5)):
+            oke = [c for c in ok if cond(c)]
+            d2 = painel(fx, oke)
+            d2["g"] = d2.cbo2002.map(q)
+            if d2.g.nunique() < 2:
+                continue
+            t = ajustar(d2, q5p(d2))
+            teste(f"minimo39_estrato_{est}", fx, float(t.loc["g5_P4", "Estimate"]), float(t.loc["g5_P4", "Std. Error"]),
+                  ocup_q1=int(d2[d2.g == 1].cbo2002.nunique()), ocup_q5=int(d2[d2.g == 5].cbo2002.nunique()))
+
 # ---------------------------------------------------------------- N. estoque da RAIS em estabelecimentos maiores
 if "raisgrande" in ETAPAS:
     src = Path("/home/claude/dados_rais")
