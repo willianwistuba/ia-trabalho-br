@@ -129,3 +129,101 @@ ponte = {"razao_rais_caged_por_quintil": (porq.rais / porq.caged).round(4).to_di
 json.dump(ponte, open(OUT / "rais_ponte.json", "w"), indent=1)
 print(json.dumps(ponte, indent=1))
 print("gravado testes_rais_janela_v33.csv")
+
+# ================================================================ Emenda 3.4, parte F
+# (i) inclinação sem R19; (ii) cenário com bootstrap por família (mesmo sorteio nas duas bases);
+# (iii) controle de recuperação sem P0: g'_o = ln(A_R21 / A_R19), na RAIS.
+import time  # noqa: E402
+
+NBOOT = int(next((a.split("=")[1] for a in sys.argv if a.startswith("--boot=")), "499"))
+rng = np.random.default_rng(20261209)
+cag = pd.read_parquet(P / "caged_cbo_idade.parquet", columns=["comp", "cbo2002", "idade", "adm"])
+cag["per"] = periodo(cag.comp).values
+cag = cag[cag.per.isin(["P0", "P1", "P2", "P3", "P4"])]
+cag["faixa"] = faixa(cag.idade).astype(str)
+CFL = cag.groupby(["cbo2002", "per", "faixa"], observed=True).adm.sum().reset_index()
+del cag
+linhas2 = []
+
+
+def delta_R(d2):
+    t2 = pf.fepois("y ~ tend | cbo2002 + bloco", data=d2, vcov="iid").tidy()
+    return float(t2.loc["tend", "Estimate"])
+
+
+rec = FL[FL.bloco.isin(["R19", "R21"])].groupby(["cbo2002", "bloco"]).adm.sum().unstack(fill_value=0)
+g2 = np.log(rec.R21.where(rec.R21 > 0) / rec.R19.where(rec.R19 > 0)).dropna()
+g2 = g2.clip(g2.quantile(0.01), g2.quantile(0.99))
+PERC = ["P0", "P1", "P2", "P3", "P4"]
+
+for fx in FAIXAS + ["todas"]:
+    # (i) sem R19
+    d3 = painel(fx, BLOCOS[:4])
+    d3 = d3[d3.grupo.isin([1, 5])].copy()
+    d3["tend"] = (d3.grupo == 5) * d3.bloco.str[1:].astype(int).sub(18)
+    t3 = pf.fepois("y ~ tend | cbo2002 + bloco", data=d3, vcov={"CRV1": "fam"}).tidy()
+    linhas2.append(dict(analise="rais_tendencia_anual_2015_2018", faixa=fx, beta=float(t3.loc["tend", "Estimate"]), ep=float(t3.loc["tend", "Std. Error"])))
+    # (ii) bootstrap conjunto por família
+    d2 = painel(fx, BLOCOS[:5])
+    d2 = d2[d2.grupo.isin([1, 5])].copy()
+    d2["tend"] = (d2.grupo == 5) * d2.bloco.str[1:].astype(int).sub(19)
+    dc = CFL if fx == "todas" else CFL[CFL.faixa == fx]
+    dc = dc[dc.per.isin(["P0", "P4"])].groupby(["cbo2002", "per"]).adm.sum().unstack(fill_value=0)
+    dc["grupo"] = dc.index.map(q)
+    dc = dc[dc.grupo.isin([1, 5])]
+    dc["fam"] = dc.index.str[:4]
+    famc = dc.groupby(["fam", "grupo"])[["P0", "P4"]].sum()
+    fams = sorted(set(d2.fam) | set(dc.fam))
+    g2fam = {f: g for f, g in d2.groupby("fam")}
+    t0, res = time.time(), []
+    for b in range(NBOOT):
+        sorteio = rng.choice(fams, size=len(fams), replace=True)
+        cont = pd.Series(sorteio).value_counts()
+        tot = famc.reset_index().merge(cont.rename("k"), left_on="fam", right_index=True)
+        tot = tot.assign(P0=tot.P0 * tot.k, P4=tot.P4 * tot.k).groupby("grupo")[["P0", "P4"]].sum()
+        bb = np.log(tot.loc[5, "P4"] / tot.loc[5, "P0"]) - np.log(tot.loc[1, "P4"] / tot.loc[1, "P0"])
+        partes = []
+        for i, f in enumerate(sorteio):
+            if f in g2fam:
+                x = g2fam[f].copy()
+                x["cbo2002"] = x.cbo2002 + f"_{i}"
+                partes.append(x)
+        try:
+            dd = delta_R(pd.concat(partes))
+            res.append(bb - 4 * dd)
+        except Exception:
+            continue
+    res = np.array(res)
+    bP4, dl = float(principal_csv.loc[fx, "beta"]), [x for x in linhas if x["analise"] == "rais_tendencia_anual_2015_2019" and x["faixa"] == fx][0]["beta"]
+    linhas2.append(dict(analise="rais_cenario_bootstrap", faixa=fx, beta=bP4 - 4 * dl, ep=float(res.std(ddof=1)),
+                        ic95_inf=float(np.percentile(res, 2.5)), ic95_sup=float(np.percentile(res, 97.5)), n_boot=len(res)))
+    print(f"  bootstrap {fx}: {len(res)} réplicas em {time.time() - t0:.0f}s; IC [{np.percentile(res, 2.5):+.3f}; {np.percentile(res, 97.5):+.3f}]", flush=True)
+    # (iii) recuperação sem P0
+    d = CFL if fx == "todas" else CFL[CFL.faixa == fx]
+    d = d.groupby(["cbo2002", "per"]).adm.sum().clip(lower=0).unstack(fill_value=0).reindex(columns=PERC, fill_value=0).stack().rename("y").reset_index()
+    d = d[d.cbo2002.isin(g2.index)]
+    d["grupo"] = d.cbo2002.map(q)
+    d = d[d.grupo.notna()]
+    d = d[d.groupby("cbo2002").y.transform("sum") > 0].copy()
+    d["grupo"] = d.grupo.astype(int)
+    d["fam"] = d.cbo2002.str[:4]
+    d["g"] = d.cbo2002.map(g2)
+    for modo in ("base", "controle"):
+        X = {f"q{g}_{t}": ((d.grupo == g) & (d.per == t)).astype(np.int8) for g in (2, 3, 4, 5) for t in PERC[1:]}
+        if modo == "controle":
+            X.update({f"x_{t}": d.g * (d.per == t) for t in PERC[1:]})
+        dd = pd.concat([d, pd.DataFrame(X, index=d.index)], axis=1)
+        tt = pf.fepois(f"y ~ {' + '.join(X)} | cbo2002 + per", data=dd, vcov={"CRV1": "fam"}).tidy()
+        linhas2.append(dict(analise=f"rais_recuperacao_sem_P0_{modo}", faixa=fx, beta=float(tt.loc["q5_P4", "Estimate"]), ep=float(tt.loc["q5_P4", "Std. Error"])))
+
+T2 = pd.DataFrame(linhas2)
+T2["efeito_pct"] = 100 * (np.exp(T2.beta) - 1)
+T2["p"] = 2 * stats.norm.sf(np.abs(T2.beta / T2.ep))
+for c in ("ic95_inf", "ic95_sup"):
+    if c not in T2:
+        T2[c] = np.nan
+T2["ic95_inf"] = T2.ic95_inf.fillna(T2.beta - 1.96 * T2.ep)
+T2["ic95_sup"] = T2.ic95_sup.fillna(T2.beta + 1.96 * T2.ep)
+T2["p_holm"] = holm_por_familia(T2)
+T2.to_csv(OUT / "testes_rais_janela_v34.csv", index=False)
+print(T2[["analise", "faixa", "beta", "ep", "ic95_inf", "ic95_sup", "p_holm"]].round(4).to_string())
