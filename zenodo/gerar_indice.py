@@ -15,7 +15,7 @@ REPO = "willianwistuba/ia-trabalho-br"
 LANGS = ["pt", "en", "es", "de", "fr"]
 ISO3 = {"pt": "por", "en": "eng", "es": "spa", "de": "deu", "fr": "fra"}
 ARTIGOS = [  # um item por artigo da série; parte define o vínculo "continues"
-    {"code": "IATB-01", "part": 1},
+    {"code": "IATB-01", "slug": "exposicao-ia-emprego-brasil", "part": 1}  # code: nome interno dos arquivos em artigo/,
 ]
 
 
@@ -83,7 +83,7 @@ def main():
                      sha256=hashlib.sha256(pdf.read_bytes()).hexdigest(), bytes=pdf.stat().st_size)
             langs[l] = d
         notas.append({
-            "code": code, "slug": code, "part": art["part"],
+            "code": code, "slug": art.get("slug", code), "part": art["part"],
             "pronto": not faltam, "faltam": faltam, "langs": langs,
             "references": langs.get("pt", next(iter(langs.values())))["references"] if langs else [],
             "related": [
@@ -91,7 +91,7 @@ def main():
                 {"identifier": f"https://github.com/{REPO}/tree/{sha}", "relation": "issupplementedby", "type": "software"},
             ],
         })
-    saida = {"series": "IA e Trabalho no Brasil", "repo": f"https://github.com/{REPO}",
+    saida = {"repo": f"https://github.com/{REPO}",
              "commit": sha, "langs_order": LANGS, "notes": notas}
     (RAIZ / "zenodo/iatb.json").write_text(json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")
     for n in notas:

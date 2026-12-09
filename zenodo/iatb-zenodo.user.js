@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Zenodo Envio com Um Toque (IA e Trabalho no Brasil)
+// @name         Zenodo Envio com Um Toque (Exposição à IA e emprego no Brasil)
 // @namespace    ia-trabalho-br
 // @version      1.0.0
-// @description  Cria o rascunho completo de um artigo da série IA e Trabalho no Brasil no Zenodo (metadados nos 5 idiomas + 5 PDFs, conferidos por SHA-256) com um toque e publica com um segundo toque. Usa a sua sessão logada; não precisa de token.
+// @description  Cria o rascunho completo de o artigo sobre exposição à IA generativa e emprego no Brasil no Zenodo (metadados nos 5 idiomas + 5 PDFs, conferidos por SHA-256) com um toque e publica com um segundo toque. Usa a sua sessão logada; não precisa de token.
 // @match        https://zenodo.org/*
 // @run-at       document-idle
 // @grant        GM_xmlhttpRequest
@@ -366,7 +366,7 @@
       #iatbz.min > :not(h4){display:none}` }));
 
     panel = el('div', { id: 'iatbz' });
-    const h = el('h4', { textContent: 'Zenodo · IA e Trabalho no Brasil', title: 'Clique para minimizar' });
+    const h = el('h4', { textContent: 'Zenodo · IA e emprego no Brasil', title: 'Clique para minimizar' });
     h.onclick = () => panel.classList.toggle('min');
     sel = el('select'); sel.onchange = showInfo;
     info = el('div');
