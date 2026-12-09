@@ -6,18 +6,18 @@
 \usepackage{pgfplots}\pgfplotsset{compat=1.16}\usetikzlibrary{babel}
 \usepackage{hyperref}\usepackage{orcidlink}
 \hypersetup{colorlinks=true,urlcolor=fraccent,linkcolor=fraccent,citecolor=fraccent,
-  pdfauthor={Willian Wistuba Melo da Cunha},pdftitle={Exposição à IA generativa e dinâmica do emprego no Brasil},
+  pdfauthor={Willian Wistuba Melo da Cunha},pdftitle={Ocupações expostas à IA generativa e o emprego formal no Brasil: admissões e desligamentos de 2022 a 2026},
   pdfkeywords={inteligência artificial generativa; mercado de trabalho; Novo CAGED; exposição ocupacional; admissões; rotatividade},pdflang={pt-BR}}
 \AtBeginDocument{\renewcommand{\figurename}{Fig.}\renewcommand{\tablename}{Tabela}%
   \renewcommand{\refname}{Referências}\renewcommand{\abstractname}{Resumo}}
 \begin{document}
 \preprint{Artigo de pesquisa}
-\title{Exposição à IA generativa e dinâmica do emprego no Brasil}
+\title{Ocupações expostas à IA generativa e o emprego formal no Brasil:\\ admissões e desligamentos de 2022 a 2026}
 \author{Willian Wistuba Melo da Cunha\,\orcidlink{0009-0008-2875-6607}}
 \affiliation{Pesquisa própria, sem vínculo institucional}
 
 \begin{abstract}
-Comparamos a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT, com os microdados do Novo CAGED (jan/2020 a out/2026), a RAIS e a PNAD Contínua. A exposição vem do índice da OIT de 2025, levado a 99,5\% dos vínculos celetistas por uma correspondência CBO--ISCO validada ocupação a ocupação, e o protocolo foi congelado antes da rodada definitiva. Entre nov/2021--out/2022 e nov/2025--out/2026, as admissões cresceram 18,2\% no quintil menos exposto e 2,4\% no mais exposto, uma divergência relativa de 13,4\% (IC 95\%: 5,0\% a 21,0\%). Entre 22 e 25 anos, as admissões no quintil mais exposto caíram 11,5\% em números absolutos. A divergência persiste na comparação dentro dos setores. No teste direto contra a faixa de 31 a 49 anos, o resultado para 22 a 25 anos é inconclusivo, e para 26 a 30 anos os dados descartam diferenças de 10\% ou mais. Os desligamentos a pedido também cresceram menos no quintil mais exposto, um padrão compatível com menor rotatividade. A janela anterior ao lançamento é curta, e a extrapolação da tendência prévia produz intervalos que incluem zero; por isso as diferenças não são atribuídas à adoção da IA.
+Comparamos a evolução das admissões celetistas em ocupações muito e pouco expostas à inteligência artificial generativa, antes e depois do lançamento do ChatGPT, com os microdados do Novo CAGED (jan/2020 a out/2026), a RAIS e a PNAD Contínua. O estudo é descritivo: compara grupos de ocupações e não mede o uso de IA pelas empresas. A exposição vem do índice da OIT de 2025, levado a 99,5\% dos vínculos celetistas por uma correspondência CBO--ISCO validada ocupação a ocupação, e o protocolo foi congelado antes da rodada definitiva. Entre nov/2021--out/2022 e nov/2025--out/2026, as admissões cresceram 18,2\% no quintil menos exposto e 2,4\% no mais exposto, uma divergência relativa de 13,4\% (IC 95\%: 5,0\% a 21,0\%). Entre 22 e 25 anos, as admissões no quintil mais exposto caíram 11,5\% em números absolutos. A divergência persiste na comparação dentro dos setores. No teste direto contra a faixa de 31 a 49 anos, o resultado para 22 a 25 anos é inconclusivo, e para 26 a 30 anos os dados descartam diferenças de 10\% ou mais. Os desligamentos a pedido também cresceram menos no quintil mais exposto, um padrão compatível com menor rotatividade. A janela anterior ao lançamento é curta, e a extrapolação da tendência prévia produz intervalos que incluem zero; por isso as diferenças não são atribuídas à adoção da IA.
 \\[4pt]\noindent\textbf{Palavras-chave:} inteligência artificial generativa; mercado de trabalho; Novo CAGED; exposição ocupacional; admissões; rotatividade.
 \\[2pt]\noindent\textbf{ORCID:} \href{https://orcid.org/0009-0008-2875-6607}{0009-0008-2875-6607}
 \\[2pt]\noindent\textbf{Contato:} \href{mailto:profwistuba01@gmail.com}{profwistuba01@gmail.com}
@@ -42,7 +42,7 @@ O desfecho principal são as admissões do Novo CAGED~\cite{r6}, de jan/2020 a o
 
 \subsection{Exposição à IA}
 
-A medida principal é a nota média de exposição do índice da OIT de 2025, por grupo de base da ISCO-08~\cite{r2}. Para comparação com o estudo americano, usamos também a medida $\beta$ de Eloundou et al.~\cite{r3} e o uso observado no Anthropic Economic Index (AEI)~\cite{r4}. As medidas concordam: a correlação de postos ponderada pelo emprego entre OIT e Eloundou é de 0,86; entre as quatro medidas, de 0,78 a 0,86.
+A medida principal é a nota média de exposição do índice da OIT de 2025, por grupo de base da ISCO-08~\cite{r2}. A nota indica quanto das tarefas de uma ocupação a IA generativa poderia, em tese, realizar: é uma característica da ocupação, e não uma medida de uso da tecnologia. Para comparação com o estudo americano, usamos também a medida $\beta$ de Eloundou et al.~\cite{r3} e o uso observado no Anthropic Economic Index (AEI)~\cite{r4}. As medidas concordam: a correlação de postos ponderada pelo emprego entre OIT e Eloundou é de 0,86; entre as quatro medidas, de 0,78 a 0,86.
 
 \subsection{Da CBO à ISCO-08}
 
@@ -99,7 +99,7 @@ O protocolo (versão 3.1), o código e o SHA-256 de cada arquivo de entrada fora
 
 \subsection{Trajetórias}
 
-A Fig.~\ref{fig:traj} mostra as admissões em índice. Em todas as idades, as do Q1 cresceram 18,2\% de P0 a P4, e as do Q5, 2,4\%: uma diferença de 15,8 pontos percentuais nas taxas de crescimento, ou de $-13{,}4\%$ na razão entre elas. Entre 22 e 25 anos, as admissões do Q5 \emph{caíram} 11,5\% em termos absolutos (de 782 mil para 692 mil por ano), enquanto as do Q1 subiram 7,6\%. A separação aparece logo em P1 e se mantém.
+A Fig.~\ref{fig:traj} mostra as admissões em índice. Em todas as idades, as do Q1 cresceram 18,2\% de P0 a P4, e as do Q5, 2,4\%: uma diferença de 15,8 pontos percentuais nas taxas de crescimento, ou de $-13{,}4\%$ na razão entre elas. Entre 22 e 25 anos, as admissões do Q5 \emph{caíram} 11,5\% em termos absolutos (de 782 mil para 692 mil por ano), enquanto as do Q1 subiram 7,6\%. A separação aparece logo em P1 e se mantém. A coincidência com o lançamento do ChatGPT, por si só, não permite atribuir a diferença à IA (subseção sobre a tendência anterior).
 
 \begin{figure}[tb]\centering
 \begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.6cm,
@@ -260,7 +260,7 @@ Faixa & $\hat\delta$ (EP) & $\hat\beta$ & Cenário [IC 95\%] \\
 
 \section{Discussão}
 
-O resultado brasileiro difere do americano em dois pontos. Primeiro, a divergência existe e é grande, mas não há evidência de que se concentre nos mais jovens: ela é significativa de 22 a 40 anos, e o teste direto contra a faixa de 31 a 49 anos é inconclusivo para 22 a 25 anos e descarta diferenças de 10\% para 26 a 30. Segundo, ela aparece nos fluxos, nas admissões e nos desligamentos voluntários, e a PNAD não indica perda relativa no estoque agregado de ocupados. Em conjunto, os fatos são compatíveis com ocupações expostas que contratam menos e perdem menos gente por pedido de demissão, ou seja, com menor rotatividade. Isso admite várias explicações: empresas que preenchem menos vagas novas porque a IA aumentou a produtividade de quem já está empregado; trabalhadores que trocam menos de emprego numa área em que as perspectivas ficaram incertas; ou mudanças nessas ocupações sem relação com a IA.
+O resultado brasileiro difere do americano em dois pontos. Primeiro, a divergência existe e é grande, mas não há evidência de que se concentre nos mais jovens: ela é significativa de 22 a 40 anos, e o teste direto contra a faixa de 31 a 49 anos é inconclusivo para 22 a 25 anos e descarta diferenças de 10\% para 26 a 30. Segundo, ela aparece nos fluxos, nas admissões e nos desligamentos voluntários, e a PNAD não indica perda relativa no estoque agregado de ocupados. Em conjunto, os fatos são compatíveis com ocupações expostas em que as admissões e os pedidos de demissão cresceram menos, ou seja, com menor rotatividade. Isso admite várias explicações: empresas que preenchem menos vagas novas porque a IA aumentou a produtividade de quem já está empregado; trabalhadores que trocam menos de emprego numa área em que as perspectivas ficaram incertas; ou mudanças nessas ocupações sem relação com a IA.
 
 A comparação com a literatura depende do desenho. Brynjolfsson, Chandar e Chen medem o estoque de empregados em folhas de pagamento, por idade~\cite{r1}. Duque mede, na PNAD, a probabilidade de estar ocupado e a renda, com uma exposição prevista para cada pessoa a partir de um índice da OIT, e encontra efeitos concentrados entre 18 e 29 anos~\cite{r14}. Este artigo mede diretamente as entradas e saídas do emprego celetista, com outro recorte de exposição (quintis de ocupações) e de idade. Os resultados não se contradizem: uma porta de entrada mais estreita pode reduzir a probabilidade de ocupação dos jovens sem reduzir o estoque formal agregado das ocupações expostas.
 
@@ -284,7 +284,7 @@ Três padrões são coerentes com um papel da tecnologia, sem prová-lo. A diver
 \item Entre nov/2021--out/2022 e nov/2025--out/2026, as admissões celetistas cresceram 18,2\% nas ocupações menos expostas à IA generativa e 2,4\% nas mais expostas, uma divergência de 13,4\%; entre 22 e 25 anos, as admissões nas mais expostas caíram 11,5\%.
 \item A divergência persiste dentro dos setores e com outras medidas de potencial de exposição, correspondências, pesos, calendário e revisões tardias, mas desaparece com a medida de uso observado.
 \item Não há evidência de que ela seja maior entre jovens: o teste direto é inconclusivo para 22 a 25 anos e descarta diferenças de 10\% para 26 a 30 anos.
-\item Os desligamentos a pedido cresceram menos junto com as admissões, um padrão compatível com menor rotatividade; no agregado, o estoque de ocupados medido pela PNAD não indica perda relativa.
+\item Os desligamentos a pedido cresceram menos junto com as admissões, um padrão compatível com menor rotatividade. Menos admissões não significaram perda relativa de ocupados: no agregado, a PNAD não a indica.
 \item A janela anterior ao lançamento é curta e a extrapolação da tendência prévia produz intervalos que incluem zero; atribuir a divergência à IA exige dados de adoção que ainda não são públicos.
 \end{itemize}
 
@@ -298,7 +298,7 @@ Código, protocolo (versões 1 a 3.1), manifesto de congelamento com o SHA-256 d
 O autor declara não ter conflitos de interesses. O trabalho não teve financiamento. Este artigo não foi revisado por pares.
 
 \section*{Como citar}
-{\small CUNHA, Willian Wistuba Melo da. Exposição à IA generativa e dinâmica do emprego no Brasil. Artigo de pesquisa, 9 dez. 2026. Disponível em: \url{https://github.com/willianwistuba/ia-trabalho-br}.}
+{\small CUNHA, Willian Wistuba Melo da. Ocupações expostas à IA generativa e o emprego formal no Brasil: admissões e desligamentos de 2022 a 2026. Artigo de pesquisa, 9 dez. 2026. Disponível em: \url{https://github.com/willianwistuba/ia-trabalho-br}.}
 
 \begin{thebibliography}{99}
 \bibitem{r1} E. Brynjolfsson, B. Chandar e R. Chen, \emph{Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence}, Stanford Digital Economy Lab (versão de agosto de 2026). \href{https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf}{\nolinkurl{digitaleconomy.stanford.edu}}

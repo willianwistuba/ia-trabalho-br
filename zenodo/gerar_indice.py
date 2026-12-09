@@ -41,6 +41,7 @@ def texto(t):
     t = re.sub(r"\\(?:url|nolinkurl)\{([^}]*)\}", r"\1", t)
     for _ in range(3):
         t = re.sub(r"\\(?:emph|textbf|textit|mathrm|text)\{([^{}]*)\}", r"\1", t)
+    t = t.replace("\\\\", " ")
     rep = {r"\%": "%", "{,}": ",", r"\&": "&", r"\_": "_", r"\#": "#", r"\$": "$",
            "---": "-", "--": "–", r"\,": " ", "~": " ", r"\textperiodcentered{}": "·",
            "``": '"', "''": '"', r"\ldots": "…"}
