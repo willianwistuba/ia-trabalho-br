@@ -188,5 +188,8 @@ out.extend(["", "### Cinco maiores famílias de cada grupo (22 a 25 anos; todas 
 for r in FA[FA.faixa == "22-25"].itertuples():
     out.append(f"| Q{r.q} | {r.familia} | {r.exemplo if isinstance(r.exemplo, str) else ''} | {r.P0:,.0f} | {r.P4:,.0f} | ".replace(",", ".") + f"{f1(r.var_pct)} | {f1(r.part_variacao_grupo_pct)} |")
 out.append("")
+tc = R / "docs" / "tabelas_complementares.md"
+if tc.exists():
+    out.extend(tc.read_text(encoding="utf-8").splitlines())
 (R / "docs" / "apendice_resultados_v31.md").write_text("\n".join(out), encoding="utf-8")
 print("gravado docs/apendice_resultados_v31.md")
