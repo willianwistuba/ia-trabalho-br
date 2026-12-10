@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Se usar este trabalho, cite o preprint."
+title: "Ocupações expostas à IA generativa e o emprego formal no Brasil: admissões e desligamentos de 2022 a 2026"
+type: software
+authors:
+  - family-names: "Wistuba Melo da Cunha"
+    given-names: "Willian"
+    orcid: "https://orcid.org/0009-0008-2875-6607"
+repository-code: "https://github.com/willianwistuba/ia-trabalho-br"
+license: CC-BY-4.0
+preferred-citation:
+  type: article
+  title: "Ocupações expostas à IA generativa e o emprego formal no Brasil: admissões e desligamentos de 2022 a 2026"
+  authors:
+    - family-names: "Wistuba Melo da Cunha"
+      given-names: "Willian"
+      orcid: "https://orcid.org/0009-0008-2875-6607"
+  doi: "10.5281/zenodo.25044934"
+  date-published: "2026-12-10"
+  publisher:
+    name: "Zenodo"
+  version: "v1"

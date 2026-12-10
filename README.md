@@ -2,6 +2,14 @@
 
 Estudos sobre os efeitos da inteligência artificial generativa no mercado de trabalho brasileiro, com dados públicos e código aberto.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25044934.svg)](https://doi.org/10.5281/zenodo.25044934)
+
+## Artigo publicado (preprint)
+
+CUNHA, Willian Wistuba Melo da. *Ocupações expostas à IA generativa e o emprego formal no Brasil: admissões e desligamentos de 2022 a 2026*. Preprint, versão 1, 10 dez. 2026. Zenodo. DOI: [10.5281/zenodo.25044934](https://doi.org/10.5281/zenodo.25044934). Não revisado por pares.
+
+Versões em português, inglês, espanhol, alemão e francês (`artigo/IATB-01_<idioma>.pdf`), com o protocolo 3.11 e o material suplementar. O DOI de conceito, que aponta sempre para a versão mais recente, é [10.5281/zenodo.25044933](https://doi.org/10.5281/zenodo.25044933).
+
 O primeiro estudo parte da pergunta de Brynjolfsson, Chandar e Chen, *Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence* (Stanford Digital Economy Lab, versão de agosto de 2026), aplicada ao Brasil:
 
 > Há sinais de que a IA generativa esteja afetando o emprego formal brasileiro, conforme a exposição de cada ocupação à IA? Se há, em quais grupos de trabalhadores?
