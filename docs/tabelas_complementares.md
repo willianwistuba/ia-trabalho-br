@@ -54,7 +54,7 @@ Tabelas que constavam do corpo do artigo e foram trazidas para cá; o texto as c
 | 9º | -16,6^* | -18,8^* |
 | 10º | -12,4^* | -15,8^* |
 
-### Tabela S5. Divergência prevista de P0 a P4 (diferença logarítmica Q5 menos Q1) por modelos de ciclo estimados na RAIS antes de 2022, e parcela da divergência observada (-0,144 em todas as idades; -0,196 entre 22 e 25 anos).
+### Tabela S5. Divergência prevista de P0 a P4 (diferença logarítmica Q5 menos Q1) por modelos de ciclo estimados na RAIS antes de 2022, e parcela da divergência observada (-0,144 em todas as idades; -0,196 entre 22 e 25 anos). Com o IBC-Br, a média de P4 usa onze meses (nov/2025 a set/2026), porque o dado de outubro de 2026 só sai em dezembro; a de P0 usa doze. A variante com admissões totais inclui as próprias admissões de Q1 e Q5.
 
 | Ciclo | Janela | Tend. | Todas | 22–25 |
 |---|---|---|---|---|

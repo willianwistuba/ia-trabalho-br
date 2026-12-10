@@ -18,7 +18,7 @@ f3 = lambda x: ("<0,001" if x < 0.001 else f"{x:.3f}".replace(".", ","))
 out = ["# Material suplementar: apêndice de resultados", "",
        "Gerado por `scripts/apendice_v31.py` a partir dos arquivos de `resultados_v31/`. Nada é reestimado aqui. "
        "Variações em %, como $100(e^{\\beta}-1)$. Valores-p de Holm com as famílias do protocolo (oito faixas; a linha "
-       "\"todas\" fica fora da família e tem valor-p bruto).", ""]
+       "\"todas\" fica fora da família e tem valor-p bruto). O IC de Bonferroni usa, em todas as tabelas, o nível de 99,375% (oito testes); no teste direto entre idades, com cinco contrastes, é uma escolha conservadora (o nível de cinco testes seria 99%).", ""]
 
 P = pd.read_csv(RES / "testes_principal_setor_idade.csv")
 
@@ -82,6 +82,12 @@ for r in sb.itertuples():
     icx = f"[{f1(r.ic95_inf)}; {f1(r.ic95_sup)}]" if pd.notna(getattr(r, "ic95_inf", np.nan)) else "-"
     out.append(f"| {r.faixa} | {f1(r.efeito_pct)} | {f3(r.p_score)} | {f3(r.p_score_holm) if pd.notna(r.p_score_holm) else '-'} | "
                f"{f3(r.p_assint)} | {f3(r.p_holm_assint)} | {icx} |")
+out.append("")
+dg = pd.read_csv(RES / "revisao13_diagnostico_score_bootstrap.csv")
+out.extend(["Diagnóstico por faixa (9/12/2026): estatística do escore (t), seu máximo possível com os mesmos escores, parcela da soma dos quadrados dos escores do lado positivo e número efetivo de famílias no escore.", "",
+            "| Faixa | t | t máximo | t / máximo | Parcela positiva | Famílias efetivas | p (bootstrap) |", "|---|---|---|---|---|---|---|"])
+for r in dg.itertuples():
+    out.append(f"| {r.faixa} | {r.t:+.2f} | {r.t_max:.2f} | {r.t_sobre_max:+.2f} | {r.parcela_S2_positiva:.2f} | {r.G_efetivo:.1f} | {f3(r.p_boot)} |".replace(".", ","))
 out.append("")
 out.extend(["Nota (diagnóstico de 9/12/2026): em 14 a 17 anos, o valor-p do *score bootstrap* não é confiável. A divergência depende de uma só família do Q5 (4110, auxiliares de escritório e assistentes administrativos): sem ela, +9,8% e p 0,49. Em todas as faixas, o número efetivo de famílias no escore fica entre 2,6 e 5,0 (arquivo `resultados_v31/revisao13_diagnostico_score_bootstrap.csv`); com quase todo o peso do mesmo lado, como em 14 a 17 anos (95%), a troca aleatória de sinais raramente reproduz o valor observado e o valor-p fica pequeno demais.", ""])
 
@@ -187,7 +193,8 @@ FA = pd.read_csv(RES / "revisao11_familias.csv")
 out.extend(["", "### Cinco maiores famílias de cada grupo (22 a 25 anos; todas as idades no artigo)", "",
             "| Grupo | Família | Ocupação mais frequente | P0 | P4 | Var. % | Parte da variação do grupo % |", "|---|---|---|---|---|---|---|"])
 for r in FA[FA.faixa == "22-25"].itertuples():
-    out.append(f"| Q{r.q} | {r.familia} | {r.exemplo if isinstance(r.exemplo, str) else ''} | {r.P0:,.0f} | {r.P4:,.0f} | ".replace(",", ".") + f"{f1(r.var_pct)} | {f1(r.part_variacao_grupo_pct)} |")
+    ex = r.exemplo if isinstance(r.exemplo, str) and r.exemplo.strip() else {"4223": "Operador de telemarketing"}.get(str(r.familia), "")
+    out.append(f"| Q{r.q} | {r.familia} | {ex} | " + f"{r.P0:,.0f} | {r.P4:,.0f} | ".replace(",", ".") + f"{f1(r.var_pct)} | {f1(r.part_variacao_grupo_pct)} |")
 out.append("")
 tc = R / "docs" / "tabelas_complementares.md"
 if tc.exists():

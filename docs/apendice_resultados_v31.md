@@ -1,6 +1,6 @@
 # Material suplementar: apêndice de resultados
 
-Gerado por `scripts/apendice_v31.py` a partir dos arquivos de `resultados_v31/`. Nada é reestimado aqui. Variações em %, como $100(e^{\beta}-1)$. Valores-p de Holm com as famílias do protocolo (oito faixas; a linha "todas" fica fora da família e tem valor-p bruto).
+Gerado por `scripts/apendice_v31.py` a partir dos arquivos de `resultados_v31/`. Nada é reestimado aqui. Variações em %, como $100(e^{\beta}-1)$. Valores-p de Holm com as famílias do protocolo (oito faixas; a linha "todas" fica fora da família e tem valor-p bruto). O IC de Bonferroni usa, em todas as tabelas, o nível de 99,375% (oito testes); no teste direto entre idades, com cinco contrastes, é uma escolha conservadora (o nível de cinco testes seria 99%).
 
 ## 1. Teste principal (admissões, Q5 × Q1, P0 a P4)
 
@@ -120,6 +120,20 @@ O protocolo cita 621 famílias com emprego (todas as ocupações com vínculos e
 | 41-49 | -5,6 | 0,379 | 0,758 | 0,287 | 0,627 | - |
 | 50+ | -8,3 | 0,436 | 0,758 | 0,329 | 0,627 | - |
 | todas | -13,4 | 0,014 | - | 0,002 | 0,002 | [-22,5; -3,9] |
+
+Diagnóstico por faixa (9/12/2026): estatística do escore (t), seu máximo possível com os mesmos escores, parcela da soma dos quadrados dos escores do lado positivo e número efetivo de famílias no escore.
+
+| Faixa | t | t máximo | t / máximo | Parcela positiva | Famílias efetivas | p (bootstrap) |
+|---|---|---|---|---|---|---|
+| 14-17 | +3,19 | 4,36 | +0,73 | 0,95 | 4,1 | <0,001 |
+| 18-21 | -1,24 | 3,45 | -0,36 | 0,12 | 2,6 | 0,246 |
+| 22-25 | -2,82 | 4,06 | -0,69 | 0,03 | 4,8 | <0,001 |
+| 26-30 | -2,62 | 3,86 | -0,68 | 0,03 | 5,0 | 0,002 |
+| 31-34 | -2,20 | 4,13 | -0,53 | 0,06 | 5,0 | 0,021 |
+| 35-40 | -2,06 | 3,77 | -0,55 | 0,04 | 3,4 | 0,026 |
+| 41-49 | -0,92 | 4,07 | -0,23 | 0,14 | 4,6 | 0,379 |
+| 50+ | -0,86 | 3,47 | -0,25 | 0,13 | 3,0 | 0,436 |
+| todas | -2,28 | 3,86 | -0,59 | 0,04 | 5,0 | 0,014 |
 
 Nota (diagnóstico de 9/12/2026): em 14 a 17 anos, o valor-p do *score bootstrap* não é confiável. A divergência depende de uma só família do Q5 (4110, auxiliares de escritório e assistentes administrativos): sem ela, +9,8% e p 0,49. Em todas as faixas, o número efetivo de famílias no escore fica entre 2,6 e 5,0 (arquivo `resultados_v31/revisao13_diagnostico_score_bootstrap.csv`); com quase todo o peso do mesmo lado, como em 14 a 17 anos (95%), a troca aleatória de sinais raramente reproduz o valor observado e o valor-p fica pequeno demais.
 
@@ -322,8 +336,8 @@ Excesso absoluto médio de 2022 e 2023: até 49 empregados 2,7; 50 ou mais 6,1; 
 | Q1 | 8485 | Açougueiro | 40.706 | 45.766 | +12,4 | +8,0 |
 | Q1 | demais |  | 244.601 | 256.901 | +5,0 | +19,4 |
 | Q5 | 4110 | Auxiliar de escritório | 300.040 | 271.905 | -9,4 | +31,2 |
-| Q5 | 4221 | Recepcionista. em geral | 99.955 | 102.050 | +2,1 | -2,3 |
-| Q5 | 4223 |  | 93.376 | 62.090 | -33,5 | +34,7 |
+| Q5 | 4221 | Recepcionista, em geral | 99.955 | 102.050 | +2,1 | -2,3 |
+| Q5 | 4223 | Operador de telemarketing | 93.376 | 62.090 | -33,5 | +34,7 |
 | Q5 | 3541 | Assistente de vendas | 62.215 | 57.039 | -8,3 | +5,7 |
 | Q5 | 2124 | Analista de desenvolvimento de sistemas | 32.319 | 25.454 | -21,2 | +7,6 |
 | Q5 | demais |  | 193.886 | 173.019 | -10,8 | +23,1 |
@@ -384,7 +398,7 @@ Tabelas que constavam do corpo do artigo e foram trazidas para cá; o texto as c
 | 9º | -16,6^* | -18,8^* |
 | 10º | -12,4^* | -15,8^* |
 
-### Tabela S5. Divergência prevista de P0 a P4 (diferença logarítmica Q5 menos Q1) por modelos de ciclo estimados na RAIS antes de 2022, e parcela da divergência observada (-0,144 em todas as idades; -0,196 entre 22 e 25 anos).
+### Tabela S5. Divergência prevista de P0 a P4 (diferença logarítmica Q5 menos Q1) por modelos de ciclo estimados na RAIS antes de 2022, e parcela da divergência observada (-0,144 em todas as idades; -0,196 entre 22 e 25 anos). Com o IBC-Br, a média de P4 usa onze meses (nov/2025 a set/2026), porque o dado de outubro de 2026 só sai em dezembro; a de P0 usa doze. A variante com admissões totais inclui as próprias admissões de Q1 e Q5.
 
 | Ciclo | Janela | Tend. | Todas | 22–25 |
 |---|---|---|---|---|
