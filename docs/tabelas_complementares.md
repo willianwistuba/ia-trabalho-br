@@ -1,5 +1,5 @@
 
-## 13. Tabelas complementares do artigo
+## 14. Tabelas complementares do artigo
 
 Tabelas que constavam do corpo do artigo e foram trazidas para cá; o texto as cita como Tabelas S1 a S5.
 

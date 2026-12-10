@@ -1,6 +1,6 @@
 # Material suplementar: apêndice de resultados
 
-Gerado por `scripts/apendice_v31.py` a partir dos arquivos de `resultados_v31/`. Nada é reestimado aqui. Variações em %, como $100(e^{\beta}-1)$. Valores-p de Holm com as famílias do protocolo (oito faixas; a linha "todas" fica fora da família e tem valor-p bruto). O IC de Bonferroni usa, em todas as tabelas, o nível de 99,375% (oito testes); no teste direto entre idades, com cinco contrastes, é uma escolha conservadora (o nível de cinco testes seria 99%).
+Gerado por `scripts/apendice_v31.py` a partir dos arquivos de `resultados_v31/`. Nada é reestimado aqui. Variações em %, como $100(e^{\beta}-1)$. Valores-p de Holm com as famílias do protocolo (oito faixas; a linha "todas" fica fora da família e tem valor-p bruto). Usam as oito faixas como família de Holm as seções 1, 2, 4 e 8; o teste direto entre idades (seção 3) usa os cinco contrastes; nas demais tabelas, a família é a de cada análise, como no protocolo. O IC de Bonferroni usa, em todas as tabelas, o nível de 99,375% (oito testes); no teste direto entre idades, com cinco contrastes, é uma escolha conservadora (o nível de cinco testes seria 99%).
 
 ## 1. Teste principal (admissões, Q5 × Q1, P0 a P4)
 
@@ -343,7 +343,7 @@ Excesso absoluto médio de 2022 e 2023: até 49 empregados 2,7; 50 ou mais 6,1; 
 | Q5 | demais |  | 193.886 | 173.019 | -10,8 | +23,1 |
 
 
-## 14. Uso da Anthropic por trabalhador (emenda 3.11)
+## 13. Uso da Anthropic por trabalhador (emenda 3.11)
 
 Parcela das conversas do AEI (release de 27/03/2025) ligada a cada ocupação, dividida pelo emprego da ocupação no OEWS de maio de 2024, como no estudo americano; ocupações sem uso registrado ficam fora dos quintis. A linha de conferência refaz a medida sem divisão pelo emprego da versão 3.1.
 
@@ -357,7 +357,7 @@ Parcela das conversas do AEI (release de 27/03/2025) ligada a cada ocupação, d
 Diagnóstico: 37% dos vínculos de 2021 do Q5 da OIT ficam no Q5 da nova medida e 19% no Q4; 27% dos vínculos do Q1 da OIT e 0% dos do Q5 estão em ocupações sem uso registrado; 9,1% de todos os vínculos com medida estão nessa categoria. Dos 790 códigos SOC 2018 com uso, 763 têm emprego no OEWS (1,2% do uso fica sem emprego e sai da medida).
 
 
-## 13. Tabelas complementares do artigo
+## 14. Tabelas complementares do artigo
 
 Tabelas que constavam do corpo do artigo e foram trazidas para cá; o texto as cita como Tabelas S1 a S5.
 

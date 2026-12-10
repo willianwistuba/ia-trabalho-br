@@ -146,3 +146,7 @@ Emenda versionada no commit `58a56e9`, antes das análises, depois da décima pr
 ## Emenda 3.11 (9/12/2026)
 
 75. **Uso da Anthropic por trabalhador.** Emenda registrada no commit e69a681, antes de rodar. Script `scripts/emenda311_uso_por_trabalhador.py`; emprego do OEWS de maio de 2024 em `data/raw/exposicao/bls_oews/` (o site do BLS recusou o download automático, e o arquivo foi baixado manualmente). A conferência refaz a medida da versão 3.1 e reproduz o resultado antigo ($-2,6\%$ entre 22 e 25 anos). Com a medida por trabalhador: $-16,2\%$ entre 22 e 25 anos (IC 95%: $-25,9\%$ a $-5,2\%$; p 0,005) e $-14,9\%$ em todas as idades (IC: $-23,5\%$ a $-5,4\%$). 37% dos vínculos do Q5 da OIT ficam no Q5 da nova medida; 27% dos vínculos do Q1 da OIT estão em ocupações sem uso registrado, fora dos quintis. Pela regra fixada, o texto passou a dizer que, com a medida do estudo americano, a divergência também aparece. Protocolo consolidado passou à versão 3.11 (`docs/metodologia/protocolo_v3_11.tex`), com a seção da emenda; suplemento com a seção 14.
+
+## 14ª revisão cega (9/12/2026)
+
+76. **Correções de texto, sem análise nova.** Parecer em `docs/revisoes/revisao_14_cega_gpt_6_2_sol_medio.md` (GPT 6.2 Sol, esforço médio); triagem em `docs/revisoes/revisao_14_triagem.md`. Nenhum número do artigo mudou; corrigidas a ordem dos limites de dois intervalos e várias formulações mais fortes que a evidência. O protocolo 3.11 registra agora, no estado da execução, o desvio de 14 a 17 anos e as trocas de correspondência não executadas.

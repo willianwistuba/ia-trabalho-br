@@ -18,7 +18,7 @@ f3 = lambda x: ("<0,001" if x < 0.001 else f"{x:.3f}".replace(".", ","))
 out = ["# Material suplementar: apêndice de resultados", "",
        "Gerado por `scripts/apendice_v31.py` a partir dos arquivos de `resultados_v31/`. Nada é reestimado aqui. "
        "Variações em %, como $100(e^{\\beta}-1)$. Valores-p de Holm com as famílias do protocolo (oito faixas; a linha "
-       "\"todas\" fica fora da família e tem valor-p bruto). O IC de Bonferroni usa, em todas as tabelas, o nível de 99,375% (oito testes); no teste direto entre idades, com cinco contrastes, é uma escolha conservadora (o nível de cinco testes seria 99%).", ""]
+       "\"todas\" fica fora da família e tem valor-p bruto). Usam as oito faixas como família de Holm as seções 1, 2, 4 e 8; o teste direto entre idades (seção 3) usa os cinco contrastes; nas demais tabelas, a família é a de cada análise, como no protocolo. O IC de Bonferroni usa, em todas as tabelas, o nível de 99,375% (oito testes); no teste direto entre idades, com cinco contrastes, é uma escolha conservadora (o nível de cinco testes seria 99%).", ""]
 
 P = pd.read_csv(RES / "testes_principal_setor_idade.csv")
 
@@ -199,7 +199,7 @@ out.append("")
 import json as _json
 e11 = pd.read_csv(RES / "emenda311_testes.csv")
 d11 = _json.load(open(RES / "emenda311_diag.json"))
-out.extend(["", "## 14. Uso da Anthropic por trabalhador (emenda 3.11)", "",
+out.extend(["", "## 13. Uso da Anthropic por trabalhador (emenda 3.11)", "",
             "Parcela das conversas do AEI (release de 27/03/2025) ligada a cada ocupação, dividida pelo emprego da ocupação no OEWS de maio de 2024, como no estudo americano; ocupações sem uso registrado ficam fora dos quintis. A linha de conferência refaz a medida sem divisão pelo emprego da versão 3.1.", "",
             "| Medida | Faixa | Var. | IC 95% | p |", "|---|---|---|---|---|"])
 for r in e11.itertuples():
