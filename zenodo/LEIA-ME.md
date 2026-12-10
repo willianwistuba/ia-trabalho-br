@@ -14,3 +14,7 @@ Fluxo para cada artigo ou versão nova:
 O botão "Criar rascunho" só é liberado quando os 5 idiomas estão no índice.
 
 Instalação e atualização: abrir no navegador o endereço bruto do script (https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/main/zenodo/iatb-zenodo.user.js); o Tampermonkey oferece instalar ou atualizar. A versão 1.1.0 usa uma chave nova de ajustes, então começa com o tipo *Preprint*; confira em "Ajustes" antes do primeiro toque.
+
+## ORCID
+
+`ferramentas/orcid-adicionar-doi.user.js`: userscript para https://orcid.org/my-orcid. Abre um painel no canto inferior esquerdo; cole um ou mais DOIs e clique em "Adicionar". O script busca os metadados no DataCite (ou no Crossref), abre "Add work with a DOI", escolhe o tipo de obra (ex.: Preprint), completa periódico, data e título traduzido no idioma escolhido, e para para você conferir e clicar em "Add this work to your ORCID record". Com "salvar direto" marcado, salva sozinho (obrigatório para vários DOIs de uma vez). Pula obras cujo título já está no seu ORCID. Todos os campos são localizados pelos ids dos elementos (`cy-menu-add-works`, `cy-add-work-doi`, `external-id-input`, `save-work-button` etc.).
