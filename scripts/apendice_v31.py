@@ -196,6 +196,19 @@ for r in FA[FA.faixa == "22-25"].itertuples():
     ex = r.exemplo if isinstance(r.exemplo, str) and r.exemplo.strip() else {"4223": "Operador de telemarketing"}.get(str(r.familia), "")
     out.append(f"| Q{r.q} | {r.familia} | {ex} | " + f"{r.P0:,.0f} | {r.P4:,.0f} | ".replace(",", ".") + f"{f1(r.var_pct)} | {f1(r.part_variacao_grupo_pct)} |")
 out.append("")
+import json as _json
+e11 = pd.read_csv(RES / "emenda311_testes.csv")
+d11 = _json.load(open(RES / "emenda311_diag.json"))
+out.extend(["", "## 14. Uso da Anthropic por trabalhador (emenda 3.11)", "",
+            "Parcela das conversas do AEI (release de 27/03/2025) ligada a cada ocupação, dividida pelo emprego da ocupação no OEWS de maio de 2024, como no estudo americano; ocupações sem uso registrado ficam fora dos quintis. A linha de conferência refaz a medida sem divisão pelo emprego da versão 3.1.", "",
+            "| Medida | Faixa | Var. | IC 95% | p |", "|---|---|---|---|---|"])
+for r in e11.itertuples():
+    nome = "Uso por trabalhador (3.11)" if r.analise.endswith("trabalhador") else "Parcela de uso, sem divisão (conferência da 3.1)"
+    out.append(f"| {nome} | {r.faixa} | {f1(r.efeito_pct)} | [{f1(pct(r.ic95_inf))}; {f1(pct(r.ic95_sup))}] | {f3(r.p)} |")
+out.extend(["", f"Diagnóstico: {100*d11['q5_oit_no_q5_nova']:.0f}% dos vínculos de 2021 do Q5 da OIT ficam no Q5 da nova medida e {100*d11['q5_oit_no_q4_nova']:.0f}% no Q4; "
+            f"{100*d11['q1_oit_uso_zero']:.0f}% dos vínculos do Q1 da OIT e {100*d11['q5_oit_uso_zero']:.0f}% dos do Q5 estão em ocupações sem uso registrado; "
+            f"{f'{100*d11["vinculos_2021_uso_zero_parcela"]:.1f}'.replace('.', ',')}% de todos os vínculos com medida estão nessa categoria. "
+            f"Dos {d11['soc_com_uso']} códigos SOC 2018 com uso, {d11['soc_com_uso_e_emprego']} têm emprego no OEWS ({f'{100*d11["uso_sem_emprego_parcela"]:.1f}'.replace('.', ',')}% do uso fica sem emprego e sai da medida).", ""])
 tc = R / "docs" / "tabelas_complementares.md"
 if tc.exists():
     out.extend(tc.read_text(encoding="utf-8").splitlines())
