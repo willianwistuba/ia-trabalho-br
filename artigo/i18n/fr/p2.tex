@@ -1,0 +1,175 @@
+
+\section{Résultats}
+
+\subsection{Trajectoires}
+
+La Fig.~\ref{fig:traj} présente les embauches en indice. Tous âges confondus, celles du Q1 ont augmenté de 18,2\% de P0 à P4, et celles du Q5 de 2,4\% : un écart de 15,8 points de pourcentage dans les taux de croissance, soit $-13{,}4\%$ dans le rapport des facteurs de croissance ($1{,}024/1{,}182 - 1$). Chez les 22--25 ans, les embauches du Q5 ont \emph{baissé} de 11,5\% en valeur absolue (de 782 mille à 692 mille par an), tandis que celles du Q1 ont augmenté de 7,6\%. La population âgée de 22 à 25 ans a diminué de 5,7\% entre 2021T4--\allowbreak{}2022T3 et 2025T4--\allowbreak{}2026T3 (PNAD Contínua, fenêtres se terminant en septembre) ; par habitant de la tranche, la baisse du Q5 est de 6,2\%, et le Q1 progresse de 14,1\%. Le rapport entre les groupes ne dépend pas de cet ajustement, car la population est la même pour les deux. L'écart apparaît dès P1 et se maintient ; la série mensuelle suggère une baisse antérieure au lancement de ChatGPT, d'ampleur incertaine (sous-section sur la date de début).
+
+\begin{figure}[tb]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.6cm,
+  symbolic x coords={P0,P1,P2,P3,P4},xtick=data,
+  ylabel={Embauches (P0 = 100)},ymin=84,ymax=124,
+  grid=major,grid style={line width=.2pt,draw=gray!30},
+  y tick label style={/pgf/number format/use comma},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1,at={(0.02,0.98)},anchor=north west},legend columns=2]
+\addplot[color=fraccent,very thick,mark=*] coordinates {(P0,100) (P1,102.8) (P2,114.7) (P3,119.2) (P4,118.2)};
+\addlegendentry{Q1, tous âges}
+\addplot[color=frhot,very thick,mark=square*] coordinates {(P0,100) (P1,94.3) (P2,102.1) (P3,104.7) (P4,102.4)};
+\addlegendentry{Q5, tous âges}
+\addplot[color=fraccent,thick,dashed,mark=o] coordinates {(P0,100) (P1,101.1) (P2,111.6) (P3,112.3) (P4,107.6)};
+\addlegendentry{Q1, 22--25}
+\addplot[color=frhot,thick,dashed,mark=square] coordinates {(P0,100) (P1,91.5) (P2,95.7) (P3,94.0) (P4,88.5)};
+\addlegendentry{Q5, 22--25}
+\end{axis}\end{tikzpicture}
+\caption{Embauches CLT en indice (P0 = 100) dans le quintile le moins exposé (Q1, bleu) et le plus exposé (Q5, orange), tous âges (traits pleins) et chez les 22--25 ans (tirets). Périodes de 12 mois, de novembre à octobre ; P0 = nov.\ 2021 à oct.\ 2022. Source : Novo CAGED.}\label{fig:traj}
+\end{figure}
+
+\subsection{Divergence nationale et au sein du secteur}
+
+Le Tableau~\ref{tab:principal} présente le test principal. Avec des erreurs asymptotiques, la divergence est significative, après correction de Holm sur les huit tranches, de 22 à 40 ans : $-17{,}8\%$ chez les 22--25 ans et $-18{,}2\%$ chez les 26--30 ans. Au niveau agrégé, elle est de $-13{,}4\%$ (valeur p brute de 0,002). Dans les tranches de 41 ans ou plus et de 18 à 21 ans, le résultat n'est pas concluant. Chez les 14--17 ans, le signe s'inverse (+22,9\%, $p$ ajusté de 0,10). Dans aucune tranche les données n'excluent des divergences de 10\% : l'effet minimal détectable, avec une puissance de 80\%, est de 12 à 26 points logarithmiques dans le test individuel. Avec le \emph{score bootstrap} groupé, les valeurs p changent (plus élevées dans presque toutes les tranches), et la règle du texte les retient : la divergence reste significative après Holm chez les 22--25 ans ($p$ ajusté de 0,004 ; IC à 95\% de $-26{,}7\%$ à $-9{,}5\%$) et chez les 26--30 ans (0,012), mais plus chez les 31--40 ans (0,10) ; au niveau agrégé, la valeur p est de 0,014 (IC de $-22{,}5\%$ à $-3{,}9\%$). Chez les 14--17 ans, le \emph{score bootstrap} donne une valeur p plus petite que la valeur asymptotique (0,002 après Holm), mais le résultat ne tient pas : l'inversion dépend d'une seule famille du Q5, celle des employés de bureau et assistants administratifs (4110), dont les embauches dans cette tranche sont passées de 175 mille à 244 mille ; sans elle, la divergence tombe à $+9{,}8\%$, avec une valeur p de 0,49. Comme presque tout le poids du score se trouve du même côté et que le nombre effectif de familles est d'environ quatre, l'inversion aléatoire des signes du \emph{bootstrap} reproduit rarement la valeur observée, et la valeur p devient trop petite. L'inversion est traitée comme non significative, par un écart consigné à la règle de l'amendement 3.8, qui conduirait à retenir la valeur du \emph{bootstrap}. Le même diagnostic pour les autres tranches figure à la section 8 du matériel supplémentaire : chez les 22--30 ans et au niveau agrégé, le score se concentre aussi sur quatre à cinq familles effectives, et les valeurs p du \emph{bootstrap} sont des approximations ; la divergence chez les 22--25 ans résiste toutefois au retrait des cinq plus grandes familles de chaque groupe.
+
+\begin{table}[tb]\caption{Divergence des embauches, Q5 par rapport à Q1, de P0 à P4 : variation relative en \%, intervalle à 95\% asymptotique, valeurs p ajustées par Holm sur les huit tranches avec erreurs asymptotiques ($p_{\mathrm{H}}$) et par \emph{score bootstrap} groupé ($p_{\mathrm{B}}$ ; pour les 14--17 ans, voir le texte), et la même comparaison au sein du secteur. Valeurs p à trois décimales en dessous de 0,1 et à deux au-dessus. $^{a}$Tous âges : résultat agrégé, hors de la famille de Holm ; valeur p brute.}\label{tab:principal}
+\begin{ruledtabular}
+\begin{tabular}{lrcrrr}
+Âge & Var. & IC 95\% & $p_{\mathrm{H}}$ & $p_{\mathrm{B}}$ & Secteur \\
+\colrule
+\input{tabelas/tab_principal}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+La comparaison au sein du secteur modifie peu le tableau (dernière colonne du Tableau~\ref{tab:principal} et Fig.~\ref{fig:coef}). Au niveau agrégé, le contraste est de $-13{,}4\%$ dans l'échantillon de support commun et de $-14{,}4\%$ avec des effets fixes sectoriels. La divergence ne s'explique donc pas uniquement par des chocs communs à chaque section de la CNAE, comme une mauvaise année pour le commerce ou une bonne année pour la construction. Des chocs touchant différemment les professions d'une même section, pour des raisons étrangères à l'IA, restent possibles.
+
+\begin{figure}[tb]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.4cm,
+  symbolic x coords={14--17,18--21,22--25,26--30,31--34,35--40,41--49,50+},xtick=data,
+  x tick label style={font=\scriptsize,rotate=30,anchor=east},
+  ylabel={$\hat\beta_{5,\mathrm{P4}}$},ymin=-0.32,ymax=0.42,
+  grid=major,grid style={line width=.2pt,draw=gray!30},
+  y tick label style={/pgf/number format/use comma,/pgf/number format/fixed},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1,at={(0.98,0.98)},anchor=north east}]
+\addplot[color=fraccent,only marks,mark=*,error bars/.cd,y dir=both,y explicit] coordinates {
+ (14--17,0.206) +- (0,0.181) (18--21,-0.080) +- (0,0.125) (22--25,-0.196) +- (0,0.092) (26--30,-0.201) +- (0,0.089)
+ (31--34,-0.152) +- (0,0.092) (35--40,-0.139) +- (0,0.086) (41--49,-0.058) +- (0,0.107) (50+,-0.087) +- (0,0.175)};
+\addlegendentry{National}
+\addplot[color=frhot,only marks,mark=square*,mark options={xshift=4pt},error bars/.cd,y dir=both,y explicit] coordinates {
+ (14--17,0.192) +- (0,0.196) (18--21,-0.098) +- (0,0.137) (22--25,-0.184) +- (0,0.097) (26--30,-0.208) +- (0,0.075)
+ (31--34,-0.167) +- (0,0.070) (35--40,-0.147) +- (0,0.071) (41--49,-0.083) +- (0,0.080) (50+,-0.145) +- (0,0.107)};
+\addlegendentry{Au sein du secteur}
+\addplot[color=gray,dashed,thin] coordinates {(14--17,0) (50+,0)};
+\end{axis}\end{tikzpicture}
+\caption{Coefficient du Q5 en P4 (différence logarithmique par rapport au Q1 et à P0), par tranche d'âge, avec intervalles à 95\% asymptotiques et ponctuels (sans correction pour comparaisons multiples) : comparaison nationale (bleu) et au sein de la section de la CNAE (orange). Source : Novo CAGED.}\label{fig:coef}
+\end{figure}
+
+\subsection{La divergence est-elle plus forte chez les jeunes ?}
+
+La réponse dépend de la tranche (Tableau~\ref{tab:idade}). Le test direct compare, entre Q5 et Q1, la variation du rapport entre les embauches de chaque tranche et celles de la tranche 31--49 ans. Pour les 22--25 ans, le contraste est de $-3{,}0\%$, avec un intervalle de $-11{,}7\%$ à $+6{,}6\%$ : le résultat n'est pas concluant et n'exclut pas une divergence supplémentaire de plus de 10\% dans cette tranche. Pour les 26--30 ans, le modèle exclut des écarts de 10\% ou plus par rapport à la référence ($p$ ajusté de 0,047 dans le test d'équivalence), mais cette conclusion dépend de l'estimande : dans le rapport des totaux avec \emph{bootstrap} par famille, le même contraste est de $-6{,}8\%$ (IC de $-12{,}8\%$ à $-3{,}4\%$), ce qui exclut zéro sans exclure $-10\%$. Les deux estimandes diffèrent parce que le modèle utilise des effets fixes profession $\times$ tranche et pondère les professions par les embauches des deux tranches, tandis que le rapport des totaux additionne les embauches de chaque groupe. Chez les 18--21 ans et à partir de 50 ans, les résultats ne sont pas non plus concluants. L'exception est la tranche 14--17 ans, dans laquelle les embauches du Q5 ont progressé de 45\% de plus que dans la référence. L'apprentissage en explique une partie : refait avec les seules embauches de non-apprentis, le même test direct donne $+26{,}2\%$ ($p < 0{,}001$), contre $+45{,}2\%$ avec eux ; dans le contraste national de la tranche, la divergence passe de $+22{,}9\%$ à $+6{,}6\%$ ($p = 0{,}52$). Le test ne montre pas de divergence plus forte chez les plus jeunes, mais l'absence de significativité n'est pas une preuve d'absence : chez les 22--25 ans, un écart supplémentaire de plus de 10\% ne peut pas être exclu. La réponse dépend aussi de la tranche de référence. Dans le rapport des totaux avec \emph{bootstrap} par famille (amendement 3.8), l'écart supplémentaire des 22--25 ans est de $-6{,}4\%$ face aux 31--49 ans (IC de $-18{,}8\%$ à $+1{,}2\%$), de $-4{,}3\%$ face aux 31--34 ans, de $-12{,}9\%$ face aux 41--49 ans (IC de $-26{,}3\%$ à $-3{,}9\%$) et de $-10{,}3\%$ face aux 50 ans ou plus (non concluant). Seul le contraste face aux 41--49 ans exclut zéro ; face aux 50 ans ou plus, l'intervalle va de $-29{,}9\%$ à $+2{,}9\%$, et, face aux 31--34 ans, ne pas rejeter l'hypothèse ne démontre pas l'égalité. Ces références alternatives ont été choisies après les résultats et ne sont pas corrigées pour la multiplicité. Au sein du secteur, la tranche des 50 ans ou plus présente aussi une divergence significative ($-13{,}5\%$ ; $p$ de Holm 0,031). L'étude documente une divergence présente chez les jeunes, mais ne montre pas qu'elle y soit particulièrement intense. En outre, l'âge n'est pas la même chose que le début de carrière ; les microdonnées publiques ne permettent pas de mesurer l'expérience sur la période récente.
+
+\begin{table}[tb]\caption{Test direct entre âges : variation différentielle (Q5 par rapport à Q1, de P0 à P4) du rapport entre les embauches de la tranche et celles de la tranche 31--49 ans. Variation en \%, intervalle à 95\% et valeurs p ajustées par Holm (cinq contrastes) du test de différence et du test d'équivalence avec une marge de $\pm 10\%$.}\label{tab:idade}
+\begin{ruledtabular}
+\begin{tabular}{lrcrr}
+Âge & Var. & IC 95\% & $p_{\mathrm{diff}}$ & $p_{\mathrm{équiv}}$ \\
+\colrule
+\input{tabelas/tab_idade}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Embauches, sorties et rotation}
+
+Les sorties du Q5 ont elles aussi moins augmenté que celles du Q1 : $-9{,}9\%$ au niveau agrégé (valeur p brute de 0,029) et $-13{,}3\%$ chez les 26--30 ans ($p$ ajusté de 0,019). Par type, l'écart tient aux démissions ($-20{,}2\%$, $p$ ajusté de 0,015) et aux fins de contrat à durée déterminée ($-12{,}4\%$ ; 0,004). Dans les licenciements sans motif, il n'y a pas de divergence ($+1{,}5\%$, IC à 95\% de $-8{,}5\%$ à $+12{,}7\%$). En taux rapportés au stock CLT fixe du 31/12/2021 (qui mesurent des mouvements par contrat de base, et non la rotation rapportée au stock de chaque année), les embauches du Q5 chez les 22--25 ans sont passées de 0,69 à 0,61 par contrat et par an, tandis que celles du Q1 sont passées de 1,04 à 1,12. Dans les comptages, l'ensemble est compatible avec une moindre mobilité dans les professions exposées : moins d'entrées et moins de sorties volontaires. Avec le stock de chaque année estimé à partir du solde du CAGED, toutefois, les taux d'embauche des deux groupes divergent à peine (sous-section sur l'amendement 3.5), et une partie de l'écart dans les comptages peut provenir d'une croissance inégale de l'emploi. Moins de démissions peut aussi refléter moins d'opportunités ailleurs ou davantage d'insécurité.
+
+\subsection{Stock et informalité (PNAD)}
+
+La PNAD mesure autre chose : le stock de personnes en emploi, formelles et informelles, et non les flux de contrats CLT. Avec une inférence fondée sur le plan de sondage, le nombre de personnes en emploi a davantage augmenté dans le Q5 que dans le Q1 de P0 à P4 : $+6{,}7\%$ au total (IC à 95\% : $+3{,}1\%$ à $+10{,}4\%$) et $+1{,}4\%$ chez les informels (non significatif). Chez les formels, l'écart agrégé est de $+4{,}5\%$ (IC ponctuel à 95\% de $+0{,}6\%$ à $+8{,}6\%$ ; valeur p brute de 0,024, hors correction par tranches). Chez les formels de 22 à 25 ans, il est de $-2{,}4\%$, avec un intervalle de $-10{,}9\%$ à $+7{,}0\%$, qui admet aussi bien une baisse qu'une hausse. Au niveau agrégé, la PNAD n'indique pas de perte relative de personnes en emploi dans les professions exposées ; chez les formels de 22 à 25 ans, le résultat n'est pas concluant. Dans la même comparaison, les salariés du secteur privé sous contrat formel n'ont pas davantage augmenté dans le Q5 ($+1{,}4\%$ ; IC : $-3{,}3\%$ à $+6{,}3\%$), mais les employeurs et indépendants disposant d'un CNPJ (immatriculation d'entreprise) ont augmenté de 17,1\% de plus (IC : $+7{,}0\%$ à $+28{,}1\%$ ; valeur p brute de 0,0006). Le résultat décrit un changement dans la composition des personnes en emploi de ces professions. Selon la règle fixée dans l'amendement 3.3, il est compatible avec le remplacement d'une partie de l'embauche sous contrat par une contractualisation en tant que personne morale, ce qui reste une hypothèse : la même hausse peut provenir de l'entrepreneuriat, de la formalisation d'indépendants ou de changements fiscaux. Par tranche d'âge, aucun écart ne résiste à la correction de Holm. La PNAD ne suit pas les trajectoires individuelles et ne permet donc pas d'affirmer s'il y a eu ou non des transitions vers l'informalité.
+
+\subsection{Salaires à l'embauche}
+
+Le salaire médian réel à l'embauche dans le Q5 a progressé de 3,0\% à 4,6\% de moins que dans le Q1 dans les tranches à partir de 22 ans, toutes significatives après Holm ; chez les 18--21 ans, de 1,3\% de moins. La divergence proportionnelle est plus forte dans les embauches que dans le salaire médian des personnes embauchées ; la comparaison ne décompose pas l'ajustement entre quantité et prix. La médiane reflète qui a été embauché et peut varier avec la composition des embauches. Elle utilise les déclarations dans les délais et hors délais, sans retrancher celles annulées ensuite.
+
+\subsection{Hétérogénéité}
+
+Le Tableau~\ref{tab:het} présente la divergence par découpage, avec Holm au sein de chaque dimension. Les estimations ponctuelles sont en général plus fortes dans les grands établissements (de $+1{,}8\%$ et $-3{,}5\%$ dans ceux de 9 salariés au plus à $-27{,}3\%$ dans ceux de mille ou plus) et avec le niveau d'études des embauchés ($-4{,}7\%$ jusqu'au primaire et $-33{,}8\%$ avec un diplôme du supérieur), et elles sont plus fortes chez les femmes et dans le Sud-Est. Les niveaux de chaque groupe changent la lecture de certains découpages. Parmi les embauchés diplômés du supérieur, le Q1 a progressé de 43,5\% à partir d'une petite base (55 mille embauches en P0, contre 885 mille dans le Q5), et le Q5 a baissé de 5,0\% : la divergence de $-33{,}8\%$ vient surtout du Q1. Dans les établissements de mille salariés ou plus, au contraire, le Q5 a baissé de 20,6\% et le Q1 a progressé de 9,1\%.
+
+\begin{table}[tb]\caption{Divergence des embauches (Q5 par rapport à Q1, P0 à P4, tous âges), par découpage. Variation en \% et valeur p ajustée par Holm au sein de chaque dimension ; paires séparées par un point-virgule.}\label{tab:het}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Découpage & Var. & $p_{\mathrm{Holm}}$ \\
+\colrule
+\input{tabelas/tab_het}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Les tests directs du Tableau~\ref{tab:hetdir}, qui comparent les catégories au sein de la même profession, confirment ces écarts après Holm : $-27{,}0\%$ pour un diplôme du supérieur par rapport au secondaire, $-15{,}9\%$ pour les établissements de mille salariés ou plus par rapport à ceux de 9 au plus, $-8{,}8\%$ pour les femmes par rapport aux hommes et $-9{,}3\%$ pour le Sud-Est par rapport aux autres régions. Ces tests ont été définis après le gel, et les contrastes de taille et de région ont été choisis après avoir vu le Tableau~\ref{tab:het} ; ils sont exploratoires.
+
+\begin{table}[tb]\caption{Écart direct entre catégories (exploratoire) : rapport entre la divergence Q5 $\times$ Q1 dans la première et dans la seconde catégorie, au sein de la même profession, tous âges. Variation en \%, intervalle à 95\% et valeur p ajustée par Holm sur les six contrastes.}\label{tab:hetdir}
+\begin{ruledtabular}
+\begin{tabular}{lrcr}
+Contraste & Var. & IC 95\% & $p_{\mathrm{Holm}}$ \\
+\colrule
+\input{tabelas/tab_hetdir}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Automatisation et complémentarité}
+
+Parmi les professions dont l'usage de l'IA est supérieur à la médiane, celles du tiers supérieur en automatisation ont connu une baisse relative de 15\% des embauches (tous âges), et celles du tiers supérieur en complémentarité, pratiquement aucune ($-1\%$). L'écart direct entre les deux groupes est de $-14{,}1\%$ (IC à 95\% : $-19{,}6\%$ à $-8{,}2\%$). Ce résultat est exploratoire et n'identifie aucun mécanisme : les modes d'usage d'un modèle en 2025 ne mesurent pas l'adoption par les entreprises brésiliennes, et les deux groupes peuvent différer par le secteur, la qualification et le télétravail.
+
+\subsection{Robustesse}
+
+Chez les 22--25 ans, la divergence se situe entre $-14{,}3\%$ et $-21{,}2\%$ dans presque toutes les variantes (Tableau~\ref{tab:rob} ; l'exposition observée, qui donne la borne de $-21{,}2\%$, ne figurait pas dans le protocole). L'exception est la mesure d'\emph{usage} observé d'Anthropic : $-2{,}6\%$, avec une valeur p brute de 0,50. Cette mesure est la part des conversations avec Claude liée aux tâches de chaque profession, sans division par l'emploi de la profession ; l'étude américaine divise cette part par l'emploi de chaque profession et traite à part les professions sans usage enregistré~\cite{r1}, de sorte que les deux mesures ne sont pas équivalentes. Elle forme un Q5 d'une autre composition : seuls 35\% des contrats du Q5 de l'OIT restent dans le Q5 de l'usage observé, et 50\% passent au Q4. Avec la mesure au format américain (amendement 3.11, exploratoire, avec une règle de lecture fixée avant l'exécution), la divergence chez les 22--25 ans est de $-16{,}2\%$ (IC à 95\% : $-25{,}9\%$ à $-5{,}2\%$ ; valeur p brute de 0,005), et de $-14{,}9\%$ tous âges. Cette mesure forme aussi des groupes différents de ceux de l'OIT : 37\% des contrats du Q5 de l'OIT restent dans son Q5, et les professions sans usage enregistré (27\% des contrats du Q1 de l'OIT, aucun du Q5) restent hors des quintiles. Selon la règle fixée, avec la mesure d'usage par travailleur de l'étude américaine, la divergence apparaît aussi ; le résultat de $-2{,}6\%$ tenait au mode de calcul, et non à l'usage en lui-même. Le test des correspondances alternatives ne modifie que les sept professions de confiance moyenne disposant d'une alternative explicite. Les révisions tardives des déclarations ne modifient pas le résultat : sur les mêmes neuf mois, la version avec trois mois de révision et la version complète diffèrent d'au plus 0,005 point logarithmique entre les tranches.
+
+\begin{table}[tb]\caption{Robustesse de la divergence des embauches chez les 22--25 ans (Q5 par rapport à Q1, P0 à P4) : variation en \% et valeur p brute. Les deux dernières lignes utilisent les mêmes neuf mois (novembre à juillet), avec la révision complète et avec trois mois de révision.}\label{tab:rob}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Variante & Var. & $p$ \\
+\colrule
+\input{tabelas/tab_rob}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Gradient et télétravail}
+
+La divergence ne croît pas palier par palier avec l'exposition (Tableau~\ref{tab:grad}). Le Q2 diverge aussi du Q1 ($-9{,}2\%$ tous âges), le Q3 reste proche de zéro et le Q4 a une estimation positive et imprécise. Le contraste se concentre dans le quintile le plus exposé.
+
+\begin{table}[tb]\caption{Gradient descriptif : variation des embauches de chaque quintile par rapport au Q1, de P0 à P4, avec intervalle à 95\%.}\label{tab:grad}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Quintile & Tous âges & 22--25 \\
+\colrule
+\input{tabelas/tab_gradiente}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Le contrôle du télétravail change le tableau (Tableau~\ref{tab:tele}). Sur le même échantillon, la divergence estimée tous âges passe de $-12{,}8\%$ à $-1{,}0\%$ ; chez les 22--25 ans, de $-18{,}3\%$ à $-8{,}2\%$, et elle perd sa significativité. Perdre la significativité ne démontre pas l'absence d'écart : les intervalles avec contrôle sont larges et admettent des divergences de plus de 15\%. Avec des effets fixes par tranche de télétravail, le résultat est le même. Le coefficient du télétravail en P4 est de $-0{,}157$ (ET 0,059) : dans le modèle, un écart d'un point sur l'indice (de pas du tout à entièrement télétravaillable) correspond à une croissance des embauches inférieure d'environ 14,5\%, à exposition à l'IA constante. L'indice mesure la possibilité de travailler à domicile, à partir de caractéristiques antérieures à l'IA générative, et non le télétravail pratiqué ; le coefficient n'est pas un effet du télétravail. La raison est que les deux mesures se confondent presque aux extrêmes : la part télétravaillable moyenne est de 80\% dans le Q5 et de 1\% dans le Q1 (corrélation de rangs pondérée de 0,47 entre télétravail et note de l'OIT sur l'ensemble des professions). Le recouvrement est presque nul aux extrêmes : 99,6\% des contrats du Q5 relèvent de professions avec $\tau_o \ge 0{,}5$, et aucun du Q1. Au sein de groupes de travail similaires, la comparaison perd de sa force : parmi les professions avec $\tau_o \ge 0{,}5$ (10,2 millions de contrats), celles dont l'exposition dépasse la médiane du groupe ont eu des embauches inférieures de $4{,}8\%$ (n.s.), avec $-10{,}4\%$ chez les 26--30 ans ($p$ ajusté de 0,064) ; parmi les professions non télétravaillables, aucun écart. Selon la règle fixée dans l'amendement, une part notable de la divergence suit le télétravail, et le support commun est trop restreint pour séparer les deux mesures.
+
+\begin{table*}[tb]\caption{Divergence des embauches (Q5 par rapport à Q1, P0 à P4) sans et avec contrôle de la part télétravaillable de la profession, sur le même échantillon (85\% des contrats dotés d'une note). Variation en \%, intervalle à 95\% et valeur p ajustée par Holm sur les huit tranches (tous âges : valeur p brute).}\label{tab:tele}
+\begin{ruledtabular}
+\begin{tabular}{lcrcrcr}
+Âge & Sans contrôle & $p$ & $\tau_o \times$ période & $p$ & Tranches de $\tau_o$ & $p$ \\
+\colrule
+\input{tabelas/tab_tele}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Autres explications alternatives}
+
+Le Tableau~\ref{tab:alt} réunit les tests des amendements 3.3 et 3.4, tous avec une règle de lecture fixée avant l'exécution. La divergence ne dépend pas du Q1 comme référence : face au Q3, elle est de $-11{,}4\%$ tous âges et de $-13{,}6\%$ chez les 22--25 ans. La croissance du Q1 est venue surtout des services administratifs (section N, 33\% de la hausse), de l'industrie et de la construction, ainsi que du Sud-Est (52\%) ; le Q4 est le quintile qui a le plus progressé (32\%). Retirer n'importe quelle profession, une à la fois, laisse la divergence entre $-10{,}7\%$ et $-15{,}1\%$ ; sans le télémarketing ou sans les cinq plus grandes professions du Q5, elle reste significative chez les 22--34 ans. Chez les 35--40 ans, sans les cinq plus grandes (employé de bureau, assistant administratif, réceptionniste, téléopérateur en émission d'appels et superviseur administratif), la valeur p ajustée est de 0,053 : selon la règle de l'amendement 3.3, le résultat de cette tranche dépend de peu de professions. Additionner les embauches par famille de la CBO, ce qui absorberait les migrations entre codes voisins, ne change pas le résultat. Dans la comparaison au sein de la division de la CNAE (73 divisions, 99,5\% des embauches), la divergence est un peu plus forte. Le contrôle de la croissance des embauches pendant l'année de base ne la modifie pas non plus ; ce contrôle contenant P0, il est lu comme une borne.
+
+\begin{table*}[tb]\caption{Explications alternatives : divergence des embauches (Q5 par rapport au groupe de référence, P0 à P4). Variation en \% et valeur p ajustée par Holm sur les huit tranches (tous âges : valeur p brute).}\label{tab:alt}
+\begin{ruledtabular}
+\begin{tabular}{lrrrr}
+ & \multicolumn{2}{c}{Tous âges} & \multicolumn{2}{c}{22--25} \\
+Variante & Var. & $p$ & Var. & $p$ \\
+\colrule
+\input{tabelas/tab_alt}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}

@@ -15,7 +15,11 @@ REPO = "willianwistuba/ia-trabalho-br"
 LANGS = ["pt", "en", "es", "de", "fr"]
 ISO3 = {"pt": "por", "en": "eng", "es": "spa", "de": "deu", "fr": "fra"}
 ARTIGOS = [  # um item por artigo da série; parte define o vínculo "continues"
-    {"code": "IATB-01", "slug": "exposicao-ia-emprego-brasil", "part": 1}  # code: nome interno dos arquivos em artigo/,
+    {"code": "IATB-01", "slug": "exposicao-ia-emprego-brasil", "part": 1, "date": "2026-12-10",  # code: nome interno dos arquivos em artigo/
+     "extras": [  # anexos além dos PDFs do artigo: (caminho no repositório, nome no Zenodo)
+         ("docs/metodologia/protocolo_v3_11.pdf", "exposicao-ia-emprego-brasil_protocolo_v3.11_PT.pdf"),
+         ("docs/apendice_resultados_v31.pdf", "exposicao-ia-emprego-brasil_material_suplementar_PT.pdf"),
+     ]},
 ]
 
 
@@ -83,8 +87,15 @@ def main():
             d.update(iso=ISO3[l], pdf=f"https://raw.githubusercontent.com/{REPO}/{sha}/{rel}",
                      sha256=hashlib.sha256(pdf.read_bytes()).hexdigest(), bytes=pdf.stat().st_size)
             langs[l] = d
+        extras = []
+        for rel, key in art.get("extras", []):
+            f = RAIZ / rel
+            if git("status", "--porcelain", "--", rel) or not git("ls-files", "--", rel):
+                sys.exit(f"{rel} não está commitado ou tem alterações locais: faça commit antes de gerar o índice.")
+            extras.append({"key": key, "url": f"https://raw.githubusercontent.com/{REPO}/{sha}/{rel}",
+                           "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "bytes": f.stat().st_size})
         notas.append({
-            "code": code, "slug": art.get("slug", code), "part": art["part"],
+            "code": code, "slug": art.get("slug", code), "part": art["part"], "date": art.get("date"), "extras": extras,
             "pronto": not faltam, "faltam": faltam, "langs": langs,
             "references": langs.get("pt", next(iter(langs.values())))["references"] if langs else [],
             "related": [

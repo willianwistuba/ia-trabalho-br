@@ -1,0 +1,119 @@
+\documentclass[aps,pre,twocolumn,nofootinbib,floatfix,preprintnumbers,10pt]{revtex4-2}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{textcomp}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{mathptmx}\usepackage{amsmath,amssymb}\usepackage{microtype}\usepackage{array}\usepackage{graphicx}
+\usepackage{xcolor}\definecolor{fraccent}{HTML}{1D3FD8}\definecolor{frhot}{HTML}{E8480C}\definecolor{frink}{HTML}{111318}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}\usetikzlibrary{babel}
+\usepackage{hyperref}\usepackage{orcidlink}
+\hypersetup{colorlinks=true,urlcolor=fraccent,linkcolor=fraccent,citecolor=fraccent,
+  pdfauthor={Willian Wistuba Melo da Cunha},pdftitle={Ocupaciones expuestas a la IA generativa y el empleo formal en Brasil: contrataciones y desvinculaciones de 2022 a 2026},
+  pdfkeywords={inteligencia artificial generativa; mercado laboral; Novo CAGED; exposición ocupacional; digitalización; teletrabajo},pdflang={es}}
+\AtBeginDocument{\renewcommand{\figurename}{Fig.}\renewcommand{\tablename}{Tabla}%
+  \renewcommand{\refname}{Referencias}\renewcommand{\abstractname}{Resumen}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\preprint{Artículo de investigación}
+\title{Ocupaciones expuestas a la IA generativa y el empleo formal en Brasil:\\ contrataciones y desvinculaciones de 2022 a 2026}
+\author{Willian Wistuba Melo da Cunha\,\orcidlink{0009-0008-2875-6607}}
+\affiliation{Investigación propia, sin vínculo institucional}
+
+\begin{abstract}
+Un estudio de Stanford, con datos de nóminas de Estados Unidos, considera sus resultados compatibles con la hipótesis de que la inteligencia artificial generativa empezó a afectar el empleo de los jóvenes en las ocupaciones más expuestas. Este artículo examina si el mismo patrón aparece en el empleo formal brasileño, con el Novo CAGED, la RAIS y la PNAD Contínua. El estudio es descriptivo: compara ocupaciones según el índice de exposición potencial de la OIT y no mide la adopción de IA. Entre nov/2021--\allowbreak{}oct/2022 y nov/2025--\allowbreak{}oct/2026, las contrataciones crecieron 18,2\% en el quintil menos expuesto y 2,4\% en el más expuesto, una divergencia de 13,4\%; entre los 22 y los 25 años, de 17,8\%. Los intervalos dependen de pocas familias de ocupaciones y suponen familias independientes (IC 95\% del total por \emph{score bootstrap} agrupado: 3,9\% a 22,5\%). El patrón aparece, y también en una ordenación alternativa de las ocupaciones según el uso de la IA por trabajador, construida como en el estudio estadounidense ($-16{,}2\%$ entre 22 y 25 años, en un análisis exploratorio), pero dos rasgos que respaldan la lectura estadounidense no se confirman: la prueba directa no muestra una divergencia mayor entre jóvenes que entre adultos, aunque no la descarta, y la estimación cae a la mitad o más con el control por teletrabajabilidad, que tiene poco soporte común. Cerca del 70\% de la diferencia acompaña al componente de las desvinculaciones: en el grupo menos expuesto, las contrataciones crecieron junto con las desvinculaciones, lo que es compatible con más reposición de vacantes. En el agregado, pocas familias de ocupaciones manuales explican buena parte de la diferencia. La serie mensual sugiere que la divergencia empezó antes del lanzamiento de ChatGPT, y el índice de exposición ordena las ocupaciones casi como un índice de la importancia de la computadora en el trabajo, medido en Estados Unidos antes de la IA generativa (correlación de 0,87). Las medidas del stock de empleo formal divergen entre sí y no muestran, en los establecimientos más grandes ni en la PNAD, una pérdida relativa de empleo comparable a la de las contrataciones. Los datos brasileños no permiten atribuir la divergencia a la IA generativa, y los índices de exposición a la IA pueden estar midiendo características anteriores a la propia tecnología.
+\\[4pt]\noindent\textbf{Palabras clave:} inteligencia artificial generativa; mercado laboral; Novo CAGED; exposición ocupacional; digitalización; teletrabajo.
+\\[2pt]\noindent\textbf{ORCID:} \href{https://orcid.org/0009-0008-2875-6607}{0009-0008-2875-6607}
+\\[2pt]\noindent\textbf{Contacto:} \href{mailto:willian.wistuba@gmail.com}{willian.wistuba@gmail.com}
+\\[2pt]\noindent\textbf{Publicado:} 10 de diciembre de 2026. Versión 1. Sin revisión por pares. Traducido del original en portugués.
+\\[2pt]\noindent\textbf{Código y datos:} \href{https://github.com/willianwistuba/ia-trabalho-br}{github.com/willianwistuba/ia-trabalho-br}
+\end{abstract}
+\maketitle
+
+\section{Introducción}
+
+La difusión de los modelos de lenguaje desde fines de 2022 reabrió una vieja pregunta de la economía laboral: ¿la tecnología sustituye a los trabajadores o cambia la forma en que trabajan? Con datos de nóminas de Estados Unidos, Brynjolfsson, Chandar y Chen documentan que el empleo de los trabajadores de 22 a 25 años en las ocupaciones más expuestas a la IA generativa está 19\% por debajo de lo que estaría si hubiera seguido el de sus colegas menos expuestos, sin una diferencia comparable entre los más experimentados, y que la caída se concentra en las ocupaciones en las que el uso de la IA tiende a la automatización~\cite{r1}. Los autores presentan estos hechos como indicadores descriptivos, y no como estimaciones causales, y concluyen que son compatibles con la hipótesis de que la IA generativa empezó a afectar el empleo de quienes están al inicio de su carrera~\cite[p.~31]{r1}. El propio estudio registra la preocupación pública que da peso a esta pregunta, la de que la IA sustituya a trabajadores al inicio de su carrera~\cite[p.~2]{r1}, y señala que los datos ideales para examinarla serían microdatos de todo el empleo, de alta frecuencia, con edad y ocupación~\cite[p.~29]{r1}. La lectura estadounidense se apoya en tres patrones: la diferencia se concentra en los jóvenes, y los experimentados funcionan como grupo de comparación; resiste al control por teletrabajo; y aparece también con medidas del uso efectivo de la IA. En Brasil, Duque, en el Blog do Ibre (FGV), estimó con la PNAD Contínua de 2022 a 2025 una caída de la probabilidad de estar ocupado y de los ingresos concentrada entre los 18 y los 29 años, a partir de la exposición prevista de cada persona~\cite{r14}.
+
+La evidencia internacional es mixta. Con anuncios de vacantes, Acemoglu, Autor, Hazell y Restrepo observaron que los establecimientos expuestos a la IA redujeron las vacantes publicadas en funciones no relacionadas con la IA, sin efecto agregado detectable en las ocupaciones en el período y el diseño del estudio~\cite{r15}. Con datos administrativos de Dinamarca vinculados a encuestas de adopción, Humlum y Vestergaard estimaron efectos nulos y precisos sobre salarios y horas~\cite{r16}, y observaron que las empresas que adoptaron chatbots no explican la caída de los empleos de inicio de carrera en las ocupaciones expuestas~\cite{r19}. En Estados Unidos, el seguimiento del Budget Lab de Yale no encontró, hasta octubre de 2025, relación entre las medidas de exposición y los cambios en el mercado laboral agregado~\cite{r20}. En Brasil, Barbosa Filho, Feijó y Peruchetti midieron la exposición potencial de las ocupaciones con el índice de la OIT~\cite{r21}.
+
+Los estudios de Stanford y del Ibre miden cosas distintas de lo que se mide aquí. El estadounidense sigue el stock de empleados en nóminas; el del Ibre, la situación de ocupación y los ingresos de las personas en la encuesta de hogares. Para el empleo formal, el Novo CAGED se aproxima a los datos que el estudio estadounidense describe como ideales: registra \emph{toda} contratación y \emph{toda} desvinculación de trabajadores con contrato formal (CLT), mes a mes, con ocupación, edad y tipo de desvinculación. Permite observar directamente las entradas y salidas del empleo formal. Una hipótesis motivadora, y no una premisa, es que un efecto sobre los más jóvenes aparecería primero en las contrataciones; la IA también puede afectar a trabajadores experimentados o a la composición de las tareas. La disponibilidad de una herramienta (el lanzamiento de ChatGPT) tampoco equivale a su adopción por las empresas ni a la intensidad de su uso. Las contrataciones son movimientos, y no personas: el mismo trabajador puede ser contratado más de una vez en el año.
+
+Este artículo examina si el patrón estadounidense aparece en Brasil y si los tres patrones que respaldan esa lectura se repiten aquí. La pregunta, fijada en el protocolo antes de la ronda definitiva, es: entre 2022 y 2026, ¿las contrataciones formales (CLT) en ocupaciones con mayor exposición potencial a la IA generativa evolucionaron de forma distinta de las contrataciones en ocupaciones menos expuestas en Brasil? ¿Esa diferencia fue mayor entre los jóvenes y aparece también en las comparaciones dentro del mismo sector?
+
+\section{Datos y medidas}
+
+\subsection{Fuentes}
+
+El resultado principal son las contrataciones del Novo CAGED~\cite{r6}, de ene/2020 a oct/2026, por mes de referencia del movimiento (las declaraciones en plazo y fuera de plazo se suman; las excluidas se restan). El saldo de nov/2022 reproduce la cifra divulgada por el Ministerio de Trabajo ($+135.495$). La RAIS~\cite{r7} proporciona los pesos de los grupos de exposición (vínculos CLT activos el 31/12/2021) y un análisis complementario del stock. La serie de la RAIS tiene un quiebre de captación en 2022 y 2023, con la migración de las pequeñas empresas al eSocial~\cite{r8}; por eso no se usa como resultado principal. La PNAD Contínua~\cite{r9} (2019T1 a 2026T3) cubre a los informales y a los trabajadores por cuenta propia.
+
+\begin{table}[tb]\caption{Qué observa cada fuente y qué sustenta.}\label{tab:est}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Fuente & Unidad & Sustenta \\
+\colrule
+Novo CAGED & movimiento & entradas y salidas \\
+RAIS & vínculo formal & pesos; entradas hasta 2021 \\
+PNAD Contínua & persona (muestra) & ocupados; CNPJ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Ninguna de las tres fuentes mide la adopción de IA, y ninguna sigue, en los microdatos públicos, a la misma persona o a la misma empresa a lo largo del tiempo (Tabla~\ref{tab:est}).
+
+\subsection{Exposición a la IA}
+
+La medida principal es la nota media de exposición del índice de la OIT de 2025, por grupo primario de la ISCO-08~\cite{r2}. La nota es la media de las notas de exposición de las tareas de la ocupación, y no una fracción de tareas automatizables: es una característica de la ocupación, y no una medida del uso de la tecnología. Para la comparación con el estudio estadounidense se usan también la medida $\beta$ de Eloundou et al.~\cite{r3} y el uso observado en el Anthropic Economic Index (AEI)~\cite{r4}. La enmienda 3.11 construye además la medida de uso en el formato del estudio estadounidense, dividiendo la proporción de conversaciones por el empleo de cada ocupación en Estados Unidos (OEWS de mayo de 2024)~\cite{r29}. Una cuarta medida de Anthropic, la exposición observada, que combina la capacidad teórica de los modelos con el uso profesional de Claude y da más peso a los usos de automatización~\cite{r28}, se calculó desde la recolección inicial y se informa entre las sensibilidades, pero no estaba prevista en el protocolo. Las medidas concuerdan: la correlación de rangos ponderada por el empleo entre OIT y Eloundou es de 0,86; entre las cuatro medidas de la versión 3.1, de 0,78 a 0,86.
+
+\subsection{De la CBO a la ISCO-08}
+
+La tabla oficial del Ministerio de Trabajo (CBO 2002 a ISCO-88) y el puente de Ganzeboom y Treiman (ISCO-88 a ISCO-08)~\cite{r5,r17} cubren el 94,3\% de los vínculos CLT de 2021. La tabla es de 2002, y la CBO incorporó familias después: profesores de nivel medio de la educación básica, conductores de autobús, inspectores de alumnos, entre otras. Se construyó una correspondencia complementaria para 93 ocupaciones, validada ocupación por ocupación contra los títulos oficiales de la CBO y de la ISCO-08, y se corrigieron cinco ocupaciones de embalaje cuyo puente terminaba en un grupo sin nota de la OIT. La cobertura final es del 99,50\% de los 40,18 millones de vínculos CLT (Tabla~\ref{tab:cob}). Una regla automática (la ISCO-08 más frecuente en el subgrupo de la CBO) se probó y se descartó para el análisis principal: aplicada a ocupaciones cuya correspondencia se conoce, asigna mal el quintil del 32\% de los vínculos.
+
+\begin{table}[tb]\caption{Cobertura de la correspondencia CBO 2002 a ISCO-08, en vínculos CLT activos el 31/12/2021 (RAIS).}\label{tab:cob}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Capa & Vínculos & \% \\
+\colrule
+Tabla oficial, ocupación exacta & 31.386.368 & 78,11 \\
+Prefijos de la CBO (familia y subgrupos) & 6.519.270 & 16,22 \\
+Corrección de destino sin nota & 243.674 & 0,61 \\
+Correspondencia complementaria & 1.831.908 & 4,56 \\
+\textbf{Con nota de exposición} & \textbf{39.981.220} & \textbf{99,50} \\
+Sin correspondencia & 200.510 & 0,50 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Grupos, franjas y períodos}
+
+Las ocupaciones se ordenan por la nota de la OIT y se dividen en cinco grupos con cerca del 20\% de los vínculos CLT de 2021 cada uno (del 19,4\% al 20,9\%). Las ocupaciones con la misma nota quedan en el mismo grupo. El quintil 1 (Q1) reúne, entre las mayores ocupaciones, a limpiadores, alimentadores de línea de producción y peones de obras; el quintil 5 (Q5), a auxiliares de oficina, asistentes administrativos, recepcionistas y operadores de telemarketing. Las franjas de edad van de 14--17 a 50 años o más (ocho franjas). Los datos se suman en bloques de 12 meses, de noviembre a octubre: P0 (nov/2021 a oct/2022) es la base, el último año antes de ChatGPT; P4 (nov/2025 a oct/2026) es el período de la prueba principal.
+
+\section{Método}
+
+\subsection{Modelo e interpretación del coeficiente}
+
+Para cada franja de edad se estima por Poisson con efectos fijos (PPML)~\cite{r10,r18} el modelo
+\begin{equation}
+\mathbb{E}[y_{o,t}] = \exp\Big(\alpha_o + \gamma_t + \sum_{q=2}^{5}\sum_{t\neq \mathrm{P0}} \beta_{q,t}\, \mathbb{1}\{q(o)=q\}\,\mathbb{1}\{t\}\Big),
+\end{equation}
+en el que $y_{o,t}$ son las contrataciones de la ocupación $o$ en el período $t$. Con interacciones completas y panel balanceado, el coeficiente de interés reproduce exactamente la razón de crecimiento de los totales:
+\begin{equation}
+e^{\hat\beta_{5,\mathrm{P4}}} = \frac{A_{5,\mathrm{P4}}/A_{5,\mathrm{P0}}}{A_{1,\mathrm{P4}}/A_{1,\mathrm{P0}}}.
+\end{equation}
+Esta igualdad se verificó en todas las estimaciones. El modelo nacional, por lo tanto, no ajusta nada: reproduce el contraste de los totales y agrega la inferencia, con errores agrupados por familia de la CBO. La muestra tiene 560 familias (el protocolo cita 621, todas las que tenían empleo en 2021), pero solo las 161 con ocupaciones del Q1 o del Q5 informan el contraste, porque los quintiles 2 a 4 tienen interacciones propias. Como el CAGED es un registro casi completo, los intervalos no miden error de muestreo: expresan la variación de los choques entre familias de ocupaciones, tratadas como una muestra de trayectorias posibles. El contraste observado es una estadística de la población registrada y no tiene error muestral. Los intervalos suponen un modelo en el que cada familia de ocupaciones recibe choques propios, independientes entre familias, y deben leerse como sensibilidad inferencial a ese modelo, y no como generalización a una población mayor; con un número efectivo de familias de 13,6, dependen de pocas unidades; la incertidumbre de especificación (medida de exposición, controles, ventana) se trata aparte, en las secciones de robustez. Un valor p pequeño dice que la divergencia es grande frente a esa variación, y no que la IA la haya producido. Como las contrataciones se concentran en pocas familias, la enmienda 3.8 rehace la inferencia de las ocho franjas por \emph{score bootstrap} agrupado (Kline y Santos~\cite{r27}), con pesos de Webb y 9.999 réplicas, y el texto adopta las decisiones de Holm de ese procedimiento cuando difieren de las asintóticas.
+
+\subsection{Inferencia y reglas de decisión}
+
+La prueba principal es $\hat\beta_{5,\mathrm{P4}}$ en las ocho franjas de edad, con corrección de Holm sobre esas ocho pruebas~\cite{r11}. El resultado de todas las edades es agregado y queda fuera de esa familia; para él se publica el valor p bruto. En los cortes, Holm se aplica a las categorías de cada dimensión. Se afirma divergencia cuando el valor p ajustado es menor que 0,05. Se afirma que los datos descartan una divergencia de 10\% o más (razón entre 0,90 y 1,10, es decir, $\beta$ entre $\ln 0{,}9$ y $\ln 1{,}1$) cuando la prueba de equivalencia por dos pruebas unilaterales~\cite{r12}, también ajustada por Holm, rechaza efectos fuera de $\pm 10\%$. El margen es operativo, fijado en el protocolo antes de la ronda: entre los 22 y los 25 años, el 10\% equivale a cerca de 84 mil contrataciones por año en el quintil más expuesto. Fuera de esos casos, el resultado es inconcluso.
+
+\subsection{Dentro del sector, entre edades y antes del lanzamiento}
+
+La comparación dentro del sector usa la unidad ocupación $\times$ sección de la CNAE, con efectos fijos de ocupación $\times$ sección y de sección $\times$ período; las 19 secciones con al menos mil contrataciones de Q1 y de Q5 en el año base reúnen el 99,99\% de las contrataciones. La prueba directa entre edades usa solo Q1 y Q5, solo P0 y P4, y la franja de 31 a 49 años como referencia, con efectos fijos de ocupación $\times$ período, franja $\times$ período y ocupación $\times$ franja. La tendencia anterior al lanzamiento se estima en los recuentos trimestrales de 2021T1 a 2022T3, con efectos fijos de ocupación $\times$ trimestre del año y de trimestre calendario; la extrapolación ($16\hat\delta$) es un escenario, con intervalo por \emph{bootstrap} por familia (999 réplicas)~\cite{r13}.
+
+Para comparar categorías de un corte (sexo, tamaño del establecimiento, escolaridad, región), se estima una triple diferencia solo con Q1 y Q5, P0 y P4, en la unidad ocupación $\times$ categoría, con efectos fijos de ocupación $\times$ categoría, ocupación $\times$ período y categoría $\times$ período. El coeficiente compara las dos categorías dentro de la misma ocupación. Estas pruebas se definieron después del congelamiento y son exploratorias.
+
+\subsection{Gradiente y teletrabajo (enmienda 3.2)}
+
+Dos análisis complementarios se describieron en una enmienda al protocolo, versionada antes de ejecutar. El primero publica los coeficientes de los quintiles 2 a 4, ya estimados en la ronda, como descripción del gradiente. El segundo prueba una explicación alternativa: el quintil más expuesto es, en gran parte, trabajo de oficina, y el año base capta la recuperación pospandemia. La medida es el índice de Dingel y Neiman~\cite{r22}, que indica si una ocupación puede ejercerse desde casa, llevado a la CBO por la misma cadena de correspondencias de las medidas estadounidenses; cubre el 85\% de los vínculos con nota. El modelo principal recibe interacciones entre la proporción teletrabajable de la ocupación, $\tau_o$, y cada período, y se compara con el modelo sin control en la misma muestra; como sensibilidad, se usan efectos fijos de franja de $\tau_o$ $\times$ período. La enmienda fijó la lectura: si la divergencia perdiera significancia y cayera a la mitad o más, el artículo diría que una parte relevante de ella acompaña al teletrabajo.
+
+\subsection{Protocolo}
+
+El protocolo (versión 3.1), el código y el SHA-256 de cada archivo de entrada se congelaron antes de la ronda definitiva. El protocolo pasó por cuatro rondas de revisión metodológica con apoyo de IA, y el artículo por dos más, con el mismo modelo; la sexta se pidió como lectura ciega, pero se hizo en la misma conversación de las rondas anteriores y, por eso, no es independiente. La séptima y la octava rondas fueron ciegas de verdad: conversaciones temporales de GPT 6.2, solo con el artículo y el protocolo. La novena (GPT 6.2) y la décima (Gemini Neon, esfuerzo alto) también fueron ciegas, en conversaciones nuevas, con el mismo pedido; un adenda registra la discusión entre los dos modelos sobre sus respectivos dictámenes. La undécima (Claude Opus 5.5, esfuerzo medio), la duodécima (GPT 6.2), la decimotercera y la decimocuarta (GPT 6.2 Sol, esfuerzo medio) fueron ciegas, con el artículo, el protocolo y el material suplementario.
+
+El estatus de cada resultado es distinto. Son preespecificados respecto de la ronda definitiva, después de la exploración inicial, la prueba principal, la comparación dentro del sector y la prueba directa entre edades, fijados en la versión 3.1; incluso estos se congelaron después de una exploración inicial de los datos, descrita en el protocolo, y no son independientes de ella. Todo lo que proviene de las enmiendas (gradiente, teletrabajo, ventana larga, explicaciones alternativas, digitalización) es exploratorio: se definió después de conocidos los resultados principales. Registrar la especificación y la regla de lectura antes de ejecutar permite verificar las elecciones y los desvíos posteriores, pero no transforma estos análisis en pruebas confirmatorias, y los valores p ajustados no corrigen la elección de las preguntas. Los análisis complementarios están en diez enmiendas (3.2 a 3.11), cada una versionada en el repositorio antes de ejecutar. Las salidas preespecificadas en la versión 3.1 que no caben en el texto (intervalos del 90\% y de Bonferroni, pruebas de equivalencia con márgenes del 10\% y 5\%, efectos mínimos detectables, sensibilidades de correspondencia, aprendices, intermitentes, ocupaciones sin eventos y diagnóstico del quiebre de la RAIS) están en el material suplementario (apéndice de resultados), también disponible en el repositorio. Tres desvíos de ejecución afectan la lectura y aparecen en las secciones correspondientes: la corrección de Holm de la ronda incluía el total entre las pruebas y, en los cortes, agrupaba por categoría (las tablas usan las familias del protocolo, y ninguna decisión de las ocho franjas cambia); los salarios de contratación no descuentan las declaraciones excluidas después; y la prueba de las correspondencias alternativas cambia siete ocupaciones. Todos están en el registro de ejecución, y las tablas de resultados se generan con una rutina única a partir de los archivos depositados.

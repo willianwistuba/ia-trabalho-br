@@ -1,0 +1,175 @@
+
+\section{Ergebnisse}
+
+\subsection{Verläufe}
+
+Abb.~\ref{fig:traj} zeigt die Einstellungen als Index. Über alle Altersgruppen stiegen die Einstellungen in Q1 von P0 bis P4 um 18,2\%, in Q5 um 2,4\%: ein Unterschied von 15,8 Prozentpunkten in den Wachstumsraten oder von $-13{,}4\%$ im Verhältnis der Wachstumsfaktoren ($1{,}024/1{,}182 - 1$). Bei den 22- bis 25-Jährigen \emph{fielen} die Einstellungen in Q5 absolut um 11,5\% (von 782 Tausend auf 692 Tausend pro Jahr), während sie in Q1 um 7,6\% stiegen. Die Bevölkerung im Alter von 22 bis 25 Jahren nahm zwischen 2021Q4--\allowbreak{}2022Q3 und 2025Q4--\allowbreak{}2026Q3 um 5,7\% ab (PNAD Contínua, Fenster mit Ende im September); je Einwohner der Altersgruppe beträgt der Rückgang in Q5 6,2\%, und Q1 steigt um 14,1\%. Das Verhältnis zwischen den Gruppen hängt nicht von dieser Anpassung ab, weil die Bevölkerung für beide dieselbe ist. Die Trennung zeigt sich bereits in P1 und bleibt bestehen; die Monatsreihe deutet auf einen Rückgang vor der Veröffentlichung von ChatGPT hin, von unsicherer Größe (Unterabschnitt zum Beginn).
+
+\begin{figure}[tb]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.6cm,
+  symbolic x coords={P0,P1,P2,P3,P4},xtick=data,
+  ylabel={Einstellungen (P0 = 100)},ymin=84,ymax=124,
+  grid=major,grid style={line width=.2pt,draw=gray!30},
+  y tick label style={/pgf/number format/use comma},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1,at={(0.02,0.98)},anchor=north west},legend columns=2]
+\addplot[color=fraccent,very thick,mark=*] coordinates {(P0,100) (P1,102.8) (P2,114.7) (P3,119.2) (P4,118.2)};
+\addlegendentry{Q1, alle}
+\addplot[color=frhot,very thick,mark=square*] coordinates {(P0,100) (P1,94.3) (P2,102.1) (P3,104.7) (P4,102.4)};
+\addlegendentry{Q5, alle}
+\addplot[color=fraccent,thick,dashed,mark=o] coordinates {(P0,100) (P1,101.1) (P2,111.6) (P3,112.3) (P4,107.6)};
+\addlegendentry{Q1, 22--25}
+\addplot[color=frhot,thick,dashed,mark=square] coordinates {(P0,100) (P1,91.5) (P2,95.7) (P3,94.0) (P4,88.5)};
+\addlegendentry{Q5, 22--25}
+\end{axis}\end{tikzpicture}
+\caption{CLT-Einstellungen als Index (P0 = 100) im am wenigsten exponierten Quintil (Q1, blau) und im am stärksten exponierten (Q5, orange), über alle Altersgruppen (durchgezogene Linien) und bei 22 bis 25 Jahren (gestrichelt). Zeiträume von 12 Monaten, November bis Oktober; P0 = Nov.\ 2021 bis Okt.\ 2022. Quelle: Novo CAGED.}\label{fig:traj}
+\end{figure}
+
+\subsection{Nationale Divergenz und Divergenz innerhalb des Sektors}
+
+Tabelle~\ref{tab:principal} zeigt den Haupttest. Mit asymptotischen Fehlern ist die Divergenz nach Holm-Korrektur über die acht Altersgruppen von 22 bis 40 Jahren signifikant: $-17{,}8\%$ bei 22 bis 25 Jahren und $-18{,}2\%$ bei 26 bis 30. Im Aggregat beträgt sie $-13{,}4\%$ (roher p-Wert von 0,002). In den Gruppen ab 41 Jahren und von 18 bis 21 ist das Ergebnis nicht schlüssig. Bei 14 bis 17 Jahren kehrt sich das Vorzeichen um (+22,9\%, adjustiertes $p$ von 0,10). In keiner Altersgruppe schließen die Daten Divergenzen von 10\% aus: Der minimale nachweisbare Effekt bei 80\% Teststärke liegt im Einzeltest bei 12 bis 26 logarithmischen Punkten. Mit dem geclusterten \emph{Score-Bootstrap} ändern sich die p-Werte (größer in fast allen Gruppen), und die Regel des Textes übernimmt sie: Die Divergenz bleibt nach Holm bei 22 bis 25 Jahren signifikant (adjustiertes $p$ von 0,004; 95\%-KI von $-26{,}7\%$ bis $-9{,}5\%$) und bei 26 bis 30 (0,012), nicht mehr aber bei 31 bis 40 Jahren (0,10); im Aggregat beträgt der p-Wert 0,014 (KI von $-22{,}5\%$ bis $-3{,}9\%$). Bei 14 bis 17 Jahren liefert der \emph{Score-Bootstrap} einen kleineren p-Wert als der asymptotische (0,002 nach Holm), doch das Ergebnis hält nicht: Die Umkehr hängt von einer einzigen Familie in Q5 ab, den Bürohilfskräften und Verwaltungsassistenten (4110), deren Einstellungen in dieser Gruppe von 175 Tausend auf 244 Tausend stiegen; ohne sie sinkt die Divergenz auf $+9{,}8\%$, mit einem p-Wert von 0,49. Da fast das gesamte Gewicht des Scores auf derselben Seite liegt und die effektive Zahl der Familien etwa vier beträgt, reproduziert der zufällige Vorzeichenwechsel des \emph{Bootstraps} den beobachteten Wert selten, und der p-Wert fällt zu klein aus. Die Umkehr wird als nicht signifikant behandelt, als dokumentierte Abweichung von der Regel der Änderung 3.8, die den \emph{Bootstrap}-Wert übernehmen würde. Dieselbe Diagnose für die übrigen Gruppen steht in Abschnitt 8 des Begleitmaterials: Bei 22 bis 30 Jahren und im Aggregat konzentriert sich der Score ebenfalls auf vier bis fünf effektive Familien, und die \emph{Bootstrap}-p-Werte sind Näherungen; die Divergenz bei 22 bis 25 Jahren übersteht jedoch das Entfernen der fünf größten Familien jeder Gruppe.
+
+\begin{table}[tb]\caption{Divergenz bei den Einstellungen, Q5 gegenüber Q1, von P0 bis P4: relative Veränderung in \%, asymptotisches 95\%-Intervall, nach Holm über die acht Altersgruppen adjustierte p-Werte mit asymptotischen Fehlern ($p_{\mathrm{H}}$) und per geclustertem \emph{Score-Bootstrap} ($p_{\mathrm{B}}$; für 14 bis 17 Jahre siehe Text), und derselbe Vergleich innerhalb des Sektors. p-Werte mit drei Dezimalstellen unter 0,1 und zwei darüber. $^{a}$Alle Altersgruppen: aggregiertes Ergebnis, außerhalb der Holm-Familie; roher p-Wert.}\label{tab:principal}
+\begin{ruledtabular}
+\begin{tabular}{lrcrrr}
+Alter & Veränd. & 95\%-KI & $p_{\mathrm{H}}$ & $p_{\mathrm{B}}$ & Sektor \\
+\colrule
+\input{tabelas/tab_principal}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Der Vergleich innerhalb des Sektors ändert das Bild wenig (letzte Spalte der Tabelle~\ref{tab:principal} und Abb.~\ref{fig:coef}). Im Aggregat beträgt der Kontrast $-13{,}4\%$ in der Stichprobe mit gemeinsamem Träger und $-14{,}4\%$ mit sektoralen fixen Effekten. Die Divergenz erklärt sich also nicht allein durch Schocks, die jeden CNAE-Abschnitt gemeinsam treffen, etwa ein schlechtes Jahr für den Handel oder ein gutes Jahr für den Bau. Schocks, die Berufe desselben Abschnitts aus KI-fremden Gründen unterschiedlich treffen, bleiben möglich.
+
+\begin{figure}[tb]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.4cm,
+  symbolic x coords={14--17,18--21,22--25,26--30,31--34,35--40,41--49,50+},xtick=data,
+  x tick label style={font=\scriptsize,rotate=30,anchor=east},
+  ylabel={$\hat\beta_{5,\mathrm{P4}}$},ymin=-0.32,ymax=0.42,
+  grid=major,grid style={line width=.2pt,draw=gray!30},
+  y tick label style={/pgf/number format/use comma,/pgf/number format/fixed},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1,at={(0.98,0.98)},anchor=north east}]
+\addplot[color=fraccent,only marks,mark=*,error bars/.cd,y dir=both,y explicit] coordinates {
+ (14--17,0.206) +- (0,0.181) (18--21,-0.080) +- (0,0.125) (22--25,-0.196) +- (0,0.092) (26--30,-0.201) +- (0,0.089)
+ (31--34,-0.152) +- (0,0.092) (35--40,-0.139) +- (0,0.086) (41--49,-0.058) +- (0,0.107) (50+,-0.087) +- (0,0.175)};
+\addlegendentry{National}
+\addplot[color=frhot,only marks,mark=square*,mark options={xshift=4pt},error bars/.cd,y dir=both,y explicit] coordinates {
+ (14--17,0.192) +- (0,0.196) (18--21,-0.098) +- (0,0.137) (22--25,-0.184) +- (0,0.097) (26--30,-0.208) +- (0,0.075)
+ (31--34,-0.167) +- (0,0.070) (35--40,-0.147) +- (0,0.071) (41--49,-0.083) +- (0,0.080) (50+,-0.145) +- (0,0.107)};
+\addlegendentry{Innerhalb des Sektors}
+\addplot[color=gray,dashed,thin] coordinates {(14--17,0) (50+,0)};
+\end{axis}\end{tikzpicture}
+\caption{Koeffizient von Q5 in P4 (logarithmische Differenz gegenüber Q1 und P0), nach Altersgruppe, mit asymptotischen, punktweisen 95\%-Intervallen (ohne Korrektur für Mehrfachvergleiche): nationaler Vergleich (blau) und innerhalb des CNAE-Abschnitts (orange). Quelle: Novo CAGED.}\label{fig:coef}
+\end{figure}
+
+\subsection{Ist die Divergenz bei jungen Beschäftigten größer?}
+
+Die Antwort hängt von der Altersgruppe ab (Tabelle~\ref{tab:idade}). Der direkte Test vergleicht zwischen Q5 und Q1 die Veränderung des Verhältnisses zwischen den Einstellungen jeder Gruppe und denen der Gruppe der 31- bis 49-Jährigen. Für 22 bis 25 Jahre beträgt der Kontrast $-3{,}0\%$, mit einem Intervall von $-11{,}7\%$ bis $+6{,}6\%$: Das Ergebnis ist nicht schlüssig und schließt eine zusätzliche Divergenz von mehr als 10\% in dieser Gruppe nicht aus. Für 26 bis 30 Jahre schließt das Modell Unterschiede von 10\% oder mehr gegenüber der Referenz aus (adjustiertes $p$ von 0,047 im Äquivalenztest), doch dieser Schluss hängt vom Schätzziel ab: Im Verhältnis der Summen mit Familien-\emph{Bootstrap} beträgt derselbe Kontrast $-6{,}8\%$ (KI von $-12{,}8\%$ bis $-3{,}4\%$), was null ausschließt und $-10\%$ nicht ausschließt. Die beiden Schätzziele unterscheiden sich, weil das Modell fixe Effekte für Beruf $\times$ Altersgruppe verwendet und die Berufe nach den Einstellungen beider Gruppen gewichtet, während das Verhältnis der Summen die Einstellungen jeder Gruppe addiert. Bei 18 bis 21 Jahren und ab 50 sind die Ergebnisse ebenfalls nicht schlüssig. Die Ausnahme ist die Gruppe der 14- bis 17-Jährigen, in der die Einstellungen in Q5 um 45\% stärker wuchsen als in der Referenz. Die Berufsausbildung erklärt einen Teil davon: Nur mit den Einstellungen von Nicht-Auszubildenden ergibt derselbe direkte Test $+26{,}2\%$ ($p < 0{,}001$), gegenüber $+45{,}2\%$ mit ihnen; im nationalen Kontrast der Gruppe sinkt die Divergenz von $+22{,}9\%$ auf $+6{,}6\%$ ($p = 0{,}52$). Der Test zeigt keine größere Divergenz bei den Jüngsten, aber fehlende Signifikanz ist kein Beleg für fehlende Wirkung: Bei 22 bis 25 Jahren lässt sich ein zusätzlicher Unterschied von mehr als 10\% nicht ausschließen. Die Antwort hängt auch von der Referenzgruppe ab. Im Verhältnis der Summen mit Familien-\emph{Bootstrap} (Änderung 3.8) beträgt der zusätzliche Unterschied bei 22 bis 25 Jahren $-6{,}4\%$ gegenüber 31 bis 49 Jahren (KI von $-18{,}8\%$ bis $+1{,}2\%$), $-4{,}3\%$ gegenüber 31 bis 34, $-12{,}9\%$ gegenüber 41 bis 49 (KI von $-26{,}3\%$ bis $-3{,}9\%$) und $-10{,}3\%$ gegenüber 50 und älter (nicht schlüssig). Nur der Kontrast gegenüber 41 bis 49 Jahren schließt null aus; gegenüber 50 und älter reicht das Intervall von $-29{,}9\%$ bis $+2{,}9\%$, und gegenüber 31 bis 34 belegt das Nichtverwerfen der Hypothese keine Gleichheit. Diese alternativen Referenzen wurden nach den Ergebnissen gewählt und haben keine Korrektur für Mehrfachtests. Innerhalb des Sektors zeigt auch die Gruppe ab 50 Jahren eine signifikante Divergenz ($-13{,}5\%$; Holm-$p$ 0,031). Die Studie dokumentiert eine Divergenz bei jungen Beschäftigten, zeigt aber nicht, dass sie in dieser Gruppe besonders ausgeprägt ist. Zudem ist Alter nicht dasselbe wie Berufseinstieg; die öffentlichen Mikrodaten erlauben es nicht, die Erfahrung im jüngsten Zeitraum zu messen.
+
+\begin{table}[tb]\caption{Direkter Test zwischen Altersgruppen: differenzielle Veränderung (Q5 gegenüber Q1, von P0 bis P4) des Verhältnisses zwischen den Einstellungen der Gruppe und denen der Gruppe der 31- bis 49-Jährigen. Veränderung in \%, 95\%-Intervall und nach Holm adjustierte p-Werte (fünf Kontraste) des Differenztests und des Äquivalenztests mit einer Marge von $\pm 10\%$.}\label{tab:idade}
+\begin{ruledtabular}
+\begin{tabular}{lrcrr}
+Alter & Veränd. & 95\%-KI & $p_{\mathrm{dif}}$ & $p_{\mathrm{äqu}}$ \\
+\colrule
+\input{tabelas/tab_idade}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Einstellungen, Abgänge und Fluktuation}
+
+Auch die Abgänge in Q5 wuchsen weniger als in Q1: $-9{,}9\%$ im Aggregat (roher p-Wert von 0,029) und $-13{,}3\%$ bei 26 bis 30 Jahren (adjustiertes $p$ von 0,019). Nach Art liegt der Unterschied bei den Eigenkündigungen ($-20{,}2\%$, adjustiertes $p$ von 0,015) und beim Ende befristeter Verträge ($-12{,}4\%$; 0,004). Bei Kündigungen ohne wichtigen Grund gibt es keine Divergenz ($+1{,}5\%$, 95\%-KI von $-8{,}5\%$ bis $+12{,}7\%$). Als Raten bezogen auf den festen CLT-Bestand vom 31.12.2021 (die Vorgänge je Basisverhältnis messen, nicht die Fluktuation bezogen auf den Bestand jedes Jahres) gingen die Einstellungen in Q5 bei 22 bis 25 Jahren von 0,69 auf 0,61 je Verhältnis und Jahr zurück, während die in Q1 von 1,04 auf 1,12 stiegen. In den Zählungen ist das Gesamtbild mit geringerer Mobilität in den exponierten Berufen vereinbar: weniger Eintritte und weniger freiwillige Austritte. Wird der Bestand jedes Jahres jedoch aus dem CAGED-Nettozugang geschätzt, weichen die Einstellungsraten der beiden Gruppen kaum voneinander ab (Unterabschnitt zur Änderung 3.5), und ein Teil der Differenz in den Zählungen kann aus ungleichem Beschäftigungswachstum stammen. Weniger Eigenkündigungen können auch weniger Gelegenheiten außerhalb oder mehr Unsicherheit widerspiegeln.
+
+\subsection{Bestand und Informalität (PNAD)}
+
+Die PNAD misst etwas anderes: den Bestand erwerbstätiger Personen, formell und informell, nicht die Ströme von CLT-Verhältnissen. Mit Inferenz nach dem Stichprobendesign wuchs die Zahl der Erwerbstätigen in Q5 von P0 bis P4 stärker als in Q1: $+6{,}7\%$ insgesamt (95\%-KI: $+3{,}1\%$ bis $+10{,}4\%$) und $+1{,}4\%$ bei den informell Beschäftigten (nicht signifikant). Bei den formell Beschäftigten beträgt der aggregierte Unterschied $+4{,}5\%$ (punktweises 95\%-KI von $+0{,}6\%$ bis $+8{,}6\%$; roher p-Wert von 0,024, außerhalb der Korrektur nach Altersgruppen). Bei formell Beschäftigten von 22 bis 25 Jahren beträgt er $-2{,}4\%$, mit einem Intervall von $-10{,}9\%$ bis $+7{,}0\%$, das sowohl Rückgang als auch Zunahme zulässt. Im Aggregat zeigt die PNAD keinen relativen Verlust an Erwerbstätigen in den exponierten Berufen; bei formell Beschäftigten von 22 bis 25 Jahren ist das Ergebnis nicht schlüssig. Im selben Vergleich wuchsen die Arbeitnehmer des Privatsektors mit formellem Arbeitsvertrag in Q5 nicht relativ stärker ($+1{,}4\%$; KI: $-3{,}3\%$ bis $+6{,}3\%$), die Arbeitgeber und Selbstständigen mit CNPJ (Unternehmensregistrierung) jedoch um 17,1\% mehr (KI: $+7{,}0\%$ bis $+28{,}1\%$; roher p-Wert von 0,0006). Das Ergebnis beschreibt eine Veränderung in der Zusammensetzung der Erwerbstätigen dieser Berufe. Nach der in Änderung 3.3 festgelegten Regel ist es vereinbar mit dem Ersatz eines Teils der Beschäftigung mit Arbeitsvertrag durch Beauftragung als juristische Person, was eine Hypothese bleibt: Derselbe Anstieg kann aus Unternehmertum, der Formalisierung Selbstständiger oder steuerlichen Änderungen stammen. Nach Altersgruppen übersteht kein Unterschied die Holm-Korrektur. Die PNAD verfolgt keine individuellen Verläufe und erlaubt daher keine Aussage darüber, ob es Übergänge in die Informalität gab oder nicht.
+
+\subsection{Einstellungslöhne}
+
+Der reale Median des Einstellungslohns in Q5 wuchs in den Gruppen ab 22 Jahren um 3,0\% bis 4,6\% weniger als in Q1, alle nach Holm signifikant; bei 18 bis 21 Jahren um 1,3\% weniger. Die proportionale Divergenz ist bei den Einstellungen größer als beim Medianlohn der Eingestellten; der Vergleich zerlegt die Anpassung nicht in Menge und Preis. Der Median spiegelt wider, wer eingestellt wurde, und kann sich mit der Zusammensetzung der Einstellungen ändern. Er verwendet fristgerechte und verspätete Meldungen, ohne später stornierte abzuziehen.
+
+\subsection{Heterogenität}
+
+Tabelle~\ref{tab:het} zeigt die Divergenz nach Untergliederung, mit Holm innerhalb jeder Dimension. Die Punktschätzungen sind in größeren Betrieben im Allgemeinen größer (von $+1{,}8\%$ und $-3{,}5\%$ in Betrieben mit bis zu 9 Beschäftigten bis $-27{,}3\%$ in solchen mit tausend oder mehr) und steigen mit der Bildung der Eingestellten ($-4{,}7\%$ bis Grundschule und $-33{,}8\%$ mit abgeschlossenem Hochschulstudium); sie sind bei Frauen und im Südosten größer. Die Niveaus jeder Gruppe ändern die Lesart einiger Untergliederungen. Bei Eingestellten mit Hochschulabschluss wuchs Q1 um 43,5\% von einer kleinen Basis aus (55 Tausend Einstellungen in P0, gegenüber 885 Tausend in Q5), und Q5 fiel um 5,0\%: Die Divergenz von $-33{,}8\%$ stammt überwiegend aus Q1. In Betrieben mit tausend oder mehr Beschäftigten fiel Q5 dagegen um 20,6\% und Q1 stieg um 9,1\%.
+
+\begin{table}[tb]\caption{Divergenz bei den Einstellungen (Q5 gegenüber Q1, P0 bis P4, alle Altersgruppen) nach Untergliederung. Veränderung in \% und nach Holm innerhalb jeder Dimension adjustierter p-Wert; Paare durch Semikolon getrennt.}\label{tab:het}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Untergliederung & Veränd. & $p_{\mathrm{Holm}}$ \\
+\colrule
+\input{tabelas/tab_het}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Die direkten Tests in Tabelle~\ref{tab:hetdir}, die Kategorien innerhalb desselben Berufs vergleichen, bestätigen diese Unterschiede nach Holm: $-27{,}0\%$ für einen Hochschulabschluss gegenüber der Sekundarstufe, $-15{,}9\%$ für Betriebe mit tausend oder mehr Beschäftigten gegenüber solchen mit bis zu 9, $-8{,}8\%$ für Frauen gegenüber Männern und $-9{,}3\%$ für den Südosten gegenüber den übrigen Regionen. Diese Tests wurden nach dem Einfrieren festgelegt, und die Kontraste nach Größe und Region wurden nach Ansicht von Tabelle~\ref{tab:het} gewählt; sie sind explorativ.
+
+\begin{table}[tb]\caption{Direkter Unterschied zwischen Kategorien (explorativ): Verhältnis der Divergenz Q5 $\times$ Q1 in der ersten und in der zweiten Kategorie, innerhalb desselben Berufs, alle Altersgruppen. Veränderung in \%, 95\%-Intervall und nach Holm über die sechs Kontraste adjustierter p-Wert.}\label{tab:hetdir}
+\begin{ruledtabular}
+\begin{tabular}{lrcr}
+Kontrast & Veränd. & 95\%-KI & $p_{\mathrm{Holm}}$ \\
+\colrule
+\input{tabelas/tab_hetdir}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Automatisierung und Ergänzung}
+
+Unter den Berufen mit überdurchschnittlicher KI-Nutzung verzeichneten die im oberen Drittel der Automatisierung einen relativen Rückgang der Einstellungen um 15\% (alle Altersgruppen), die im oberen Drittel der Ergänzung praktisch keinen ($-1\%$). Der direkte Unterschied zwischen beiden Gruppen beträgt $-14{,}1\%$ (95\%-KI: $-19{,}6\%$ bis $-8{,}2\%$). Dieses Ergebnis ist explorativ und identifiziert keinen Mechanismus: Die Nutzungsarten eines Modells im Jahr 2025 messen nicht die Einführung durch brasilianische Unternehmen, und die beiden Gruppen können sich nach Sektor, Qualifikation und Telearbeit unterscheiden.
+
+\subsection{Robustheit}
+
+Bei 22 bis 25 Jahren liegt die Divergenz in fast allen Varianten zwischen $-14{,}3\%$ und $-21{,}2\%$ (Tabelle~\ref{tab:rob}; die beobachtete Exposition, die die Grenze von $-21{,}2\%$ liefert, war nicht im Protokoll). Die Ausnahme ist das Maß der beobachteten \emph{Nutzung} von Anthropic: $-2{,}6\%$, mit einem rohen p-Wert von 0,50. Dieses Maß ist der Anteil der Gespräche mit Claude, der den Tätigkeiten jedes Berufs zugeordnet ist, ohne Division durch die Beschäftigung des Berufs; die US-Studie teilt diesen Anteil durch die Beschäftigung jedes Berufs und behandelt Berufe ohne erfasste Nutzung als eigene Kategorie~\cite{r1}, sodass die beiden Maße nicht gleichwertig sind. Es bildet ein Q5 mit anderer Zusammensetzung: Nur 35\% der Verhältnisse des ILO-Q5 bleiben im Q5 der beobachteten Nutzung, und 50\% wechseln in Q4. Mit dem Maß im US-Format (Änderung 3.11, explorativ, mit vor der Auswertung festgelegter Lesart) beträgt die Divergenz bei 22 bis 25 Jahren $-16{,}2\%$ (95\%-KI: $-25{,}9\%$ bis $-5{,}2\%$; roher p-Wert von 0,005) und über alle Altersgruppen $-14{,}9\%$. Auch dieses Maß bildet Gruppen, die sich von denen der ILO unterscheiden: 37\% der Verhältnisse des ILO-Q5 bleiben in seinem Q5, und Berufe ohne erfasste Nutzung (27\% der Verhältnisse des ILO-Q1, keines aus Q5) bleiben außerhalb der Quintile. Nach der festgelegten Regel tritt die Divergenz auch mit dem Maß der Nutzung je Beschäftigten der US-Studie auf; das Ergebnis von $-2{,}6\%$ ergab sich aus der Berechnungsweise und nicht aus der Nutzung selbst. Der Test der alternativen Zuordnungen tauscht nur die sieben Berufe mittlerer Konfidenz, für die eine ausdrückliche Alternative besteht. Späte Revisionen der Meldungen ändern das Ergebnis nicht: In denselben neun Monaten unterscheiden sich die Fassung mit drei Monaten Revision und die vollständige um höchstens 0,005 logarithmische Punkte zwischen den Altersgruppen.
+
+\begin{table}[tb]\caption{Robustheit der Divergenz bei den Einstellungen bei 22 bis 25 Jahren (Q5 gegenüber Q1, P0 bis P4): Veränderung in \% und roher p-Wert. Die beiden letzten Zeilen verwenden dieselben neun Monate (November bis Juli), mit vollständiger Revision und mit drei Monaten Revision.}\label{tab:rob}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Variante & Veränd. & $p$ \\
+\colrule
+\input{tabelas/tab_rob}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Gradient und Telearbeit}
+
+Die Divergenz wächst nicht stufenweise mit der Exposition (Tabelle~\ref{tab:grad}). Auch Q2 weicht von Q1 ab ($-9{,}2\%$ über alle Altersgruppen), Q3 liegt nahe null und Q4 hat eine positive, unpräzise Schätzung. Der Kontrast konzentriert sich auf das am stärksten exponierte Quintil.
+
+\begin{table}[tb]\caption{Deskriptiver Gradient: Veränderung der Einstellungen jedes Quintils gegenüber Q1, von P0 bis P4, mit 95\%-Intervall.}\label{tab:grad}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Quintil & Alle Altersgruppen & 22--25 \\
+\colrule
+\input{tabelas/tab_gradiente}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Die Kontrolle für Telearbeit verändert das Bild (Tabelle~\ref{tab:tele}). In derselben Stichprobe sinkt die geschätzte Divergenz über alle Altersgruppen von $-12{,}8\%$ auf $-1{,}0\%$; bei 22 bis 25 Jahren von $-18{,}3\%$ auf $-8{,}2\%$, und sie verliert an Signifikanz. Der Verlust an Signifikanz belegt nicht das Fehlen eines Unterschieds: Die Intervalle mit Kontrolle sind breit und lassen Divergenzen von mehr als 15\% zu. Mit fixen Effekten nach Telearbeitsband ist das Ergebnis dasselbe. Der Koeffizient der Telearbeit in P4 beträgt $-0{,}157$ (SF 0,059): Im Modell entspricht ein Unterschied von einem Punkt im Index (von gar nicht bis vollständig telearbeitsfähig) einem um etwa 14,5\% geringeren Wachstum der Einstellungen, bei konstanter KI-Exposition. Der Index misst die Möglichkeit, von zu Hause zu arbeiten, auf Grundlage von Merkmalen, die älter sind als die generative KI, nicht die praktizierte Telearbeit; der Koeffizient ist kein Effekt der Telearbeit. Der Grund ist, dass beide Maße an den Rändern fast zusammenfallen: Der mittlere telearbeitsfähige Anteil beträgt 80\% in Q5 und 1\% in Q1 (gewichtete Rangkorrelation von 0,47 zwischen Telearbeit und ILO-Note über alle Berufe). Die Überlappung ist an den Rändern nahezu null: 99,6\% der Verhältnisse in Q5 liegen in Berufen mit $\tau_o \ge 0{,}5$, und keines aus Q1. Innerhalb von Gruppen ähnlicher Arbeit verliert der Vergleich an Kraft: Unter den Berufen mit $\tau_o \ge 0{,}5$ (10,2 Millionen Verhältnisse) hatten jene mit einer Exposition über dem Gruppenmedian um $4{,}8\%$ weniger Einstellungen (n.s.), mit $-10{,}4\%$ bei 26 bis 30 Jahren (adjustiertes $p$ von 0,064); bei den nicht telearbeitsfähigen kein Unterschied. Nach der in der Änderung festgelegten Regel folgt ein relevanter Teil der Divergenz der Telearbeit, und der gemeinsame Träger ist zu klein, um die beiden Maße zu trennen.
+
+\begin{table*}[tb]\caption{Divergenz bei den Einstellungen (Q5 gegenüber Q1, P0 bis P4) ohne und mit Kontrolle für den telearbeitsfähigen Anteil des Berufs, in derselben Stichprobe (85\% der Verhältnisse mit Note). Veränderung in \%, 95\%-Intervall und nach Holm über die acht Altersgruppen adjustierter p-Wert (alle Altersgruppen: roher p-Wert).}\label{tab:tele}
+\begin{ruledtabular}
+\begin{tabular}{lcrcrcr}
+Alter & Ohne Kontrolle & $p$ & $\tau_o \times$ Zeitraum & $p$ & $\tau_o$-Bänder & $p$ \\
+\colrule
+\input{tabelas/tab_tele}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Weitere alternative Erklärungen}
+
+Tabelle~\ref{tab:alt} fasst die Tests der Änderungen 3.3 und 3.4 zusammen, alle mit vor der Auswertung festgelegter Lesart. Die Divergenz hängt nicht von Q1 als Referenz ab: Gegenüber Q3 beträgt sie $-11{,}4\%$ über alle Altersgruppen und $-13{,}6\%$ bei 22 bis 25 Jahren. Das Wachstum von Q1 stammte vor allem aus Verwaltungsdienstleistungen (Abschnitt N, 33\% des Anstiegs), Industrie und Bau sowie aus dem Südosten (52\%); Q4 war das am stärksten wachsende Quintil (32\%). Das Entfernen eines beliebigen Berufs, je einzeln, lässt die Divergenz zwischen $-10{,}7\%$ und $-15{,}1\%$; ohne Telemarketing oder ohne die fünf größten Berufe in Q5 bleibt sie bei 22 bis 34 Jahren signifikant. Bei 35 bis 40 Jahren beträgt der adjustierte p-Wert ohne die fünf größten (Bürohilfskraft, Verwaltungsassistent, Empfangskraft, Telefonverkäufer im Außenkontakt und Verwaltungsaufsicht) 0,053: Nach der Regel der Änderung 3.3 hängt das Ergebnis dieser Gruppe von wenigen Berufen ab. Die Summierung der Einstellungen nach CBO-Familie, die Wanderungen zwischen benachbarten Codes auffangen würde, ändert das Ergebnis nicht. Im Vergleich innerhalb der CNAE-Abteilung (73 Abteilungen, 99,5\% der Einstellungen) ist die Divergenz etwas größer. Auch die Kontrolle für das Wachstum der Einstellungen im Basisjahr ändert sie nicht; da diese Kontrolle P0 enthält, wird sie als Grenze gelesen.
+
+\begin{table*}[tb]\caption{Alternative Erklärungen: Divergenz bei den Einstellungen (Q5 gegenüber der Referenzgruppe, P0 bis P4). Veränderung in \% und nach Holm über die acht Altersgruppen adjustierter p-Wert (alle Altersgruppen: roher p-Wert).}\label{tab:alt}
+\begin{ruledtabular}
+\begin{tabular}{lrrrr}
+ & \multicolumn{2}{c}{Alle} & \multicolumn{2}{c}{22--25} \\
+Variante & Veränd. & $p$ & Veränd. & $p$ \\
+\colrule
+\input{tabelas/tab_alt}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}

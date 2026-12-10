@@ -1,0 +1,175 @@
+
+\section{Resultados}
+
+\subsection{Trayectorias}
+
+La Fig.~\ref{fig:traj} muestra las contrataciones en índice. En todas las edades, las del Q1 crecieron 18,2\% de P0 a P4, y las del Q5, 2,4\%: una diferencia de 15,8 puntos porcentuales en las tasas de crecimiento, o de $-13{,}4\%$ en la razón entre los factores de crecimiento ($1{,}024/1{,}182 - 1$). Entre los 22 y los 25 años, las contrataciones del Q5 \emph{cayeron} 11,5\% en términos absolutos (de 782 mil a 692 mil por año), mientras que las del Q1 subieron 7,6\%. La población de 22 a 25 años disminuyó 5,7\% entre 2021T4--2022T3 y 2025T4--2026T3 (PNAD Contínua, ventanas que terminan en septiembre); por habitante de la franja, la caída del Q5 es de 6,2\%, y el Q1 sube 14,1\%. La razón entre los grupos no depende de este ajuste, porque la población es la misma para ambos. La separación aparece ya en P1 y se mantiene; la serie mensual sugiere una caída anterior al lanzamiento de ChatGPT, de tamaño incierto (subsección sobre la fecha de inicio).
+
+\begin{figure}[tb]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.6cm,
+  symbolic x coords={P0,P1,P2,P3,P4},xtick=data,
+  ylabel={Contrataciones (P0 = 100)},ymin=84,ymax=124,
+  grid=major,grid style={line width=.2pt,draw=gray!30},
+  y tick label style={/pgf/number format/use comma},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1,at={(0.02,0.98)},anchor=north west},legend columns=2]
+\addplot[color=fraccent,very thick,mark=*] coordinates {(P0,100) (P1,102.8) (P2,114.7) (P3,119.2) (P4,118.2)};
+\addlegendentry{Q1, todas}
+\addplot[color=frhot,very thick,mark=square*] coordinates {(P0,100) (P1,94.3) (P2,102.1) (P3,104.7) (P4,102.4)};
+\addlegendentry{Q5, todas}
+\addplot[color=fraccent,thick,dashed,mark=o] coordinates {(P0,100) (P1,101.1) (P2,111.6) (P3,112.3) (P4,107.6)};
+\addlegendentry{Q1, 22--25}
+\addplot[color=frhot,thick,dashed,mark=square] coordinates {(P0,100) (P1,91.5) (P2,95.7) (P3,94.0) (P4,88.5)};
+\addlegendentry{Q5, 22--25}
+\end{axis}\end{tikzpicture}
+\caption{Contrataciones CLT en índice (P0 = 100) en el quintil menos expuesto (Q1, azul) y en el más expuesto (Q5, naranja), en todas las edades (líneas continuas) y entre los 22 y los 25 años (discontinuas). Períodos de 12 meses, de noviembre a octubre; P0 = nov/2021 a oct/2022. Fuente: Novo CAGED.}\label{fig:traj}
+\end{figure}
+
+\subsection{Divergencia nacional y dentro del sector}
+
+La Tabla~\ref{tab:principal} presenta la prueba principal. Con errores asintóticos, la divergencia es significativa, después de la corrección de Holm sobre las ocho franjas, de los 22 a los 40 años: $-17{,}8\%$ entre 22 y 25 años y $-18{,}2\%$ entre 26 y 30. En el agregado, es de $-13{,}4\%$ (valor p bruto de 0,002). En las franjas de 41 años o más y de 18 a 21, el resultado es inconcluso. Entre los 14 y los 17 años, el signo se invierte (+22,9\%, $p$ ajustado de 0,10). En ninguna franja los datos descartan divergencias del 10\%: el efecto mínimo detectable, con 80\% de potencia, es de 12 a 26 puntos logarítmicos en la prueba individual. Con el \emph{score bootstrap} agrupado, los valores p cambian (mayores en casi todas las franjas), y la regla del texto pasa a usarlos: la divergencia sigue siendo significativa después de Holm entre 22 y 25 años ($p$ ajustado de 0,004; IC 95\% de $-26{,}7\%$ a $-9{,}5\%$) y entre 26 y 30 (0,012), pero ya no entre 31 y 40 años (0,10); en el agregado, el valor p es de 0,014 (IC de $-22{,}5\%$ a $-3{,}9\%$). Entre los 14 y los 17 años, el \emph{score bootstrap} da un valor p menor que el asintótico (0,002 después de Holm), pero el resultado no se sostiene: la inversión depende de una sola familia del Q5, la de auxiliares de oficina y asistentes administrativos (4110), cuyas contrataciones en esa franja pasaron de 175 mil a 244 mil; sin ella, la divergencia cae a $+9{,}8\%$, con valor p de 0,49. Como casi todo el peso del score está del mismo lado y el número efectivo de familias es de cerca de cuatro, el cambio aleatorio de signos del \emph{bootstrap} rara vez reproduce el valor observado, y el valor p resulta demasiado pequeño. La inversión se trata como no significativa, en un desvío registrado de la regla de la enmienda 3.8, que mandaría adoptar el valor del \emph{bootstrap}. El mismo diagnóstico para las otras franjas está en la sección 8 del material suplementario: entre 22 y 30 años y en el agregado, el score también se concentra en cuatro a cinco familias efectivas, y los valores p del \emph{bootstrap} son aproximaciones; la divergencia entre 22 y 25 años, sin embargo, resiste el retiro de las cinco mayores familias de cada grupo.
+
+\begin{table}[tb]\caption{Divergencia en las contrataciones, Q5 respecto de Q1, de P0 a P4: variación relativa en \%, intervalo del 95\% asintótico, valores p ajustados por Holm sobre las ocho franjas con errores asintóticos ($p_{\mathrm{H}}$) y por \emph{score bootstrap} agrupado ($p_{\mathrm{B}}$; para 14 a 17 años, véase el texto), y la misma comparación dentro del sector. Valores p con tres decimales por debajo de 0,1 y dos por encima. $^{a}$Todas las edades: resultado agregado, fuera de la familia de Holm; valor p bruto.}\label{tab:principal}
+\begin{ruledtabular}
+\begin{tabular}{lrcrrr}
+Franja & Var. & IC 95\% & $p_{\mathrm{H}}$ & $p_{\mathrm{B}}$ & Sector \\
+\colrule
+\input{tabelas/tab_principal}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+La comparación dentro del sector cambia poco el panorama (última columna de la Tabla~\ref{tab:principal} y Fig.~\ref{fig:coef}). En el agregado, el contraste es de $-13{,}4\%$ en la muestra de soporte común y de $-14{,}4\%$ con efectos fijos sectoriales. La divergencia, por lo tanto, no se explica solo por choques comunes a cada sección de la CNAE, como un mal año para el comercio o un buen año para la construcción. Siguen siendo posibles choques que afecten de forma distinta a las ocupaciones de una misma sección, por razones ajenas a la IA.
+
+\begin{figure}[tb]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.4cm,
+  symbolic x coords={14--17,18--21,22--25,26--30,31--34,35--40,41--49,50+},xtick=data,
+  x tick label style={font=\scriptsize,rotate=30,anchor=east},
+  ylabel={$\hat\beta_{5,\mathrm{P4}}$},ymin=-0.32,ymax=0.42,
+  grid=major,grid style={line width=.2pt,draw=gray!30},
+  y tick label style={/pgf/number format/use comma,/pgf/number format/fixed},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1,at={(0.98,0.98)},anchor=north east}]
+\addplot[color=fraccent,only marks,mark=*,error bars/.cd,y dir=both,y explicit] coordinates {
+ (14--17,0.206) +- (0,0.181) (18--21,-0.080) +- (0,0.125) (22--25,-0.196) +- (0,0.092) (26--30,-0.201) +- (0,0.089)
+ (31--34,-0.152) +- (0,0.092) (35--40,-0.139) +- (0,0.086) (41--49,-0.058) +- (0,0.107) (50+,-0.087) +- (0,0.175)};
+\addlegendentry{Nacional}
+\addplot[color=frhot,only marks,mark=square*,mark options={xshift=4pt},error bars/.cd,y dir=both,y explicit] coordinates {
+ (14--17,0.192) +- (0,0.196) (18--21,-0.098) +- (0,0.137) (22--25,-0.184) +- (0,0.097) (26--30,-0.208) +- (0,0.075)
+ (31--34,-0.167) +- (0,0.070) (35--40,-0.147) +- (0,0.071) (41--49,-0.083) +- (0,0.080) (50+,-0.145) +- (0,0.107)};
+\addlegendentry{Dentro del sector}
+\addplot[color=gray,dashed,thin] coordinates {(14--17,0) (50+,0)};
+\end{axis}\end{tikzpicture}
+\caption{Coeficiente del Q5 en P4 (diferencia logarítmica respecto del Q1 y de P0), por franja de edad, con intervalos del 95\% asintóticos y puntuales (sin corrección por comparaciones múltiples): comparación nacional (azul) y dentro de la sección de la CNAE (naranja). Fuente: Novo CAGED.}\label{fig:coef}
+\end{figure}
+
+\subsection{¿La divergencia es mayor entre los jóvenes?}
+
+La respuesta depende de la franja (Tabla~\ref{tab:idade}). La prueba directa compara, entre Q5 y Q1, el cambio en la razón entre las contrataciones de cada franja y las de la franja de 31 a 49 años. Para 22 a 25 años, el contraste es de $-3{,}0\%$, con intervalo de $-11{,}7\%$ a $+6{,}6\%$: el resultado es inconcluso y no descarta una divergencia adicional de más del 10\% en esa franja. Para 26 a 30 años, el modelo descarta diferencias del 10\% o más respecto de la referencia ($p$ ajustado de 0,047 en la prueba de equivalencia), pero esa conclusión depende del estimando: en la razón de los totales con \emph{bootstrap} por familia, el mismo contraste es de $-6{,}8\%$ (IC de $-12{,}8\%$ a $-3{,}4\%$), que excluye el cero y no excluye $-10\%$. Los dos estimandos difieren porque el modelo usa efectos fijos de ocupación $\times$ franja y pondera las ocupaciones por las contrataciones de ambas franjas, mientras que la razón de los totales suma las contrataciones de cada grupo. Entre 18 y 21 años y a partir de los 50, los resultados también son inconclusos. La excepción es la franja de 14 a 17 años, en la que las contrataciones del Q5 crecieron 45\% más que en la referencia. El aprendizaje explica parte de esto: rehecha solo con las contrataciones de no aprendices, la misma prueba directa da $+26{,}2\%$ ($p < 0{,}001$), frente a $+45{,}2\%$ con ellos; en el contraste nacional de la franja, la divergencia cae de $+22{,}9\%$ a $+6{,}6\%$ ($p = 0{,}52$). La prueba no muestra una divergencia mayor entre los más jóvenes, pero la ausencia de significancia no es evidencia de ausencia: entre 22 y 25 años, no se puede descartar una diferencia adicional de más del 10\%. La respuesta también depende de la franja de referencia. En la razón de los totales con \emph{bootstrap} por familia (enmienda 3.8), la diferencia adicional de 22 a 25 años es de $-6{,}4\%$ frente a 31 a 49 años (IC de $-18{,}8\%$ a $+1{,}2\%$), de $-4{,}3\%$ frente a 31 a 34, de $-12{,}9\%$ frente a 41 a 49 (IC de $-26{,}3\%$ a $-3{,}9\%$) y de $-10{,}3\%$ frente a 50 o más (inconcluso). Solo el contraste frente a 41 a 49 años excluye el cero; frente a 50 o más, el intervalo va de $-29{,}9\%$ a $+2{,}9\%$, y, frente a 31 a 34, no rechazar la hipótesis no demuestra igualdad. Estas referencias alternativas se eligieron después de los resultados y no tienen corrección por multiplicidad. Dentro del sector, la franja de 50 años o más también tiene divergencia significativa ($-13{,}5\%$; $p$ de Holm 0,031). El estudio documenta una divergencia presente entre los jóvenes, pero no muestra que sea especialmente intensa en esa franja. Además, edad no es lo mismo que inicio de carrera; los microdatos públicos no permiten medir la experiencia en el período reciente.
+
+\begin{table}[tb]\caption{Prueba directa entre edades: cambio diferencial (Q5 respecto de Q1, de P0 a P4) de la razón entre las contrataciones de la franja y las de la franja de 31 a 49 años. Variación en \%, intervalo del 95\% y valores p ajustados por Holm (cinco contrastes) de la prueba de diferencia y de la prueba de equivalencia con margen de $\pm 10\%$.}\label{tab:idade}
+\begin{ruledtabular}
+\begin{tabular}{lrcrr}
+Franja & Var. & IC 95\% & $p_{\mathrm{dif}}$ & $p_{\mathrm{equiv}}$ \\
+\colrule
+\input{tabelas/tab_idade}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Contrataciones, desvinculaciones y rotación}
+
+Las desvinculaciones del Q5 también crecieron menos que las del Q1: $-9{,}9\%$ en el agregado (valor p bruto de 0,029) y $-13{,}3\%$ entre 26 y 30 años ($p$ ajustado de 0,019). Por tipo, la diferencia está en las renuncias ($-20{,}2\%$, $p$ ajustado de 0,015) y en el término de contratos a plazo fijo ($-12{,}4\%$; 0,004). En los despidos sin justa causa no hay divergencia ($+1{,}5\%$, IC 95\% de $-8{,}5\%$ a $+12{,}7\%$). En tasas sobre el stock CLT fijo del 31/12/2021 (que miden movimientos por vínculo de la base, y no la rotación sobre el stock de cada año), las contrataciones del Q5 de 22 a 25 años pasaron de 0,69 a 0,61 por vínculo por año, mientras que las del Q1 fueron de 1,04 a 1,12. En los recuentos, el conjunto es compatible con una menor movilidad en las ocupaciones expuestas: menos entradas y menos salidas voluntarias. Con el stock de cada año estimado por el saldo del CAGED, sin embargo, las tasas de contratación de los dos grupos casi no divergen (subsección sobre la enmienda 3.5), y parte de la diferencia en los recuentos puede venir del crecimiento desigual del empleo. Menos renuncias también pueden reflejar menos oportunidades fuera o más inseguridad.
+
+\subsection{Stock e informalidad (PNAD)}
+
+La PNAD mide otra cosa: el stock de personas ocupadas, formales e informales, y no los flujos de vínculos CLT. Con inferencia por el diseño muestral, el número de ocupados en el Q5 creció más que en el Q1 de P0 a P4: $+6{,}7\%$ en el total (IC 95\%: $+3{,}1\%$ a $+10{,}4\%$) y $+1{,}4\%$ entre los informales (no significativo). Entre los formales, la diferencia agregada es de $+4{,}5\%$ (IC 95\% puntual de $+0{,}6\%$ a $+8{,}6\%$; valor p bruto de 0,024, fuera de la corrección por franjas). Entre los formales de 22 a 25 años, es de $-2{,}4\%$, con intervalo de $-10{,}9\%$ a $+7{,}0\%$, que admite tanto caída como aumento. En el agregado, la PNAD no indica una pérdida relativa de ocupados en las ocupaciones expuestas; entre los formales de 22 a 25 años, el resultado es inconcluso. En la misma comparación, los asalariados del sector privado con contrato formal no crecieron relativamente más en el Q5 ($+1{,}4\%$; IC: $-3{,}3\%$ a $+6{,}3\%$), pero los empleadores y trabajadores por cuenta propia con CNPJ (registro de empresa) crecieron 17,1\% más (IC: $+7{,}0\%$ a $+28{,}1\%$; valor p bruto de 0,0006). El resultado describe un cambio en la composición de los ocupados de esas ocupaciones. Según la regla fijada en la enmienda 3.3, es compatible con la sustitución de parte de la contratación con contrato formal por la contratación como persona jurídica, que queda como hipótesis: el mismo aumento puede venir del emprendimiento, de la formalización de autónomos o de cambios tributarios. Por franja de edad, ninguna diferencia resiste la corrección de Holm. La PNAD no sigue trayectorias individuales y, por eso, no permite afirmar si hubo o no transiciones hacia la informalidad.
+
+\subsection{Salarios de contratación}
+
+La mediana real del salario de contratación en el Q5 creció de 3,0\% a 4,6\% menos que en el Q1 en las franjas de 22 años en adelante, todas significativas después de Holm; entre 18 y 21 años, 1,3\% menos. La divergencia proporcional es mayor en las contrataciones que en la mediana salarial de los contratados; la comparación no descompone el ajuste entre cantidad y precio. La mediana refleja quién fue contratado y puede cambiar con la composición de las contrataciones. Usa las declaraciones en plazo y fuera de plazo, sin descontar las excluidas después.
+
+\subsection{Heterogeneidad}
+
+La Tabla~\ref{tab:het} presenta la divergencia por corte, con Holm dentro de cada dimensión. Las estimaciones puntuales son, en general, mayores en los establecimientos más grandes (de $+1{,}8\%$ y $-3{,}5\%$ en los de hasta 9 empleados a $-27{,}3\%$ en los de mil o más) y con la escolaridad de los contratados ($-4{,}7\%$ hasta primaria y $-33{,}8\%$ con educación superior completa), y son mayores entre las mujeres y en el Sudeste. Los niveles de cada grupo cambian la lectura de algunos cortes. Entre los contratados con educación superior completa, el Q1 creció 43,5\% a partir de una base pequeña (55 mil contrataciones en P0, frente a 885 mil en el Q5), y el Q5 cayó 5,0\%: la divergencia de $-33{,}8\%$ viene sobre todo del Q1. En los establecimientos de mil o más empleados, al contrario, el Q5 cayó 20,6\% y el Q1 subió 9,1\%.
+
+\begin{table}[tb]\caption{Divergencia en las contrataciones (Q5 respecto de Q1, P0 a P4, todas las edades), por corte. Variación en \% y valor p ajustado por Holm dentro de cada dimensión; pares separados por punto y coma.}\label{tab:het}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Corte & Var. & $p_{\mathrm{Holm}}$ \\
+\colrule
+\input{tabelas/tab_het}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Las pruebas directas de la Tabla~\ref{tab:hetdir}, que comparan las categorías dentro de la misma ocupación, confirman esas diferencias después de Holm: $-27{,}0\%$ para educación superior completa respecto de secundaria, $-15{,}9\%$ para establecimientos de mil o más empleados respecto de los de hasta 9, $-8{,}8\%$ para mujeres respecto de hombres y $-9{,}3\%$ para el Sudeste respecto de las demás regiones. Estas pruebas se definieron después del congelamiento, y los contrastes de tamaño y región se eligieron después de ver la Tabla~\ref{tab:het}; son exploratorios.
+
+\begin{table}[tb]\caption{Diferencia directa entre categorías (exploratoria): razón entre la divergencia Q5 $\times$ Q1 en la primera categoría y en la segunda, dentro de la misma ocupación, todas las edades. Variación en \%, intervalo del 95\% y valor p ajustado por Holm sobre los seis contrastes.}\label{tab:hetdir}
+\begin{ruledtabular}
+\begin{tabular}{lrcr}
+Contraste & Var. & IC 95\% & $p_{\mathrm{Holm}}$ \\
+\colrule
+\input{tabelas/tab_hetdir}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Automatización y complementación}
+
+Entre las ocupaciones con uso de la IA por encima de la mediana, las del tercio superior en automatización tuvieron una caída relativa del 15\% en las contrataciones (todas las edades), y las del tercio superior en complementación, prácticamente ninguna ($-1\%$). La diferencia directa entre los dos grupos es de $-14{,}1\%$ (IC 95\%: $-19{,}6\%$ a $-8{,}2\%$). Este resultado es exploratorio y no identifica un mecanismo: los modos de uso de un modelo en 2025 no miden la adopción por parte de las empresas brasileñas, y los dos grupos pueden diferir en sector, calificación y teletrabajo.
+
+\subsection{Robustez}
+
+Entre 22 y 25 años, la divergencia queda entre $-14{,}3\%$ y $-21{,}2\%$ en casi todas las variantes (Tabla~\ref{tab:rob}; la exposición observada, que da el límite de $-21{,}2\%$, no estaba en el protocolo). La excepción es la medida de \emph{uso} observado de Anthropic: $-2{,}6\%$, con valor p bruto de 0,50. Esa medida es la proporción de las conversaciones con Claude vinculada a las tareas de cada ocupación, sin dividir por el empleo de la ocupación; el estudio estadounidense divide esa proporción por el empleo de cada ocupación y trata como categoría aparte a las ocupaciones sin uso registrado~\cite{r1}, de modo que las dos medidas no son equivalentes. Forma un Q5 con otra composición: solo el 35\% de los vínculos del Q5 de la OIT queda en el Q5 del uso observado, y el 50\% pasa al Q4. Con la medida en el formato estadounidense (enmienda 3.11, exploratoria, con regla de lectura fijada antes de ejecutar), la divergencia entre 22 y 25 años es de $-16{,}2\%$ (IC 95\%: $-25{,}9\%$ a $-5{,}2\%$; valor p bruto de 0,005), y de $-14{,}9\%$ en todas las edades. Esta medida también forma grupos distintos de los de la OIT: el 37\% de los vínculos del Q5 de la OIT queda en su Q5, y las ocupaciones sin uso registrado (27\% de los vínculos del Q1 de la OIT, ninguno del Q5) quedan fuera de los quintiles. Según la regla fijada, con la medida de uso por trabajador del estudio estadounidense la divergencia también aparece; el resultado de $-2{,}6\%$ provenía de la forma de cálculo, y no del uso en sí. La prueba de las correspondencias alternativas cambia solo las siete ocupaciones de confianza media que tienen una alternativa explícita. Las revisiones tardías de las declaraciones no alteran el resultado: en los mismos nueve meses, la versión con tres meses de revisión y la completa difieren como máximo en 0,005 punto logarítmico entre las franjas.
+
+\begin{table}[tb]\caption{Robustez de la divergencia en las contrataciones entre 22 y 25 años (Q5 respecto de Q1, P0 a P4): variación en \% y valor p bruto. Las dos últimas filas usan los mismos nueve meses (noviembre a julio), con la revisión completa y con tres meses de revisión.}\label{tab:rob}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Variante & Var. & $p$ \\
+\colrule
+\input{tabelas/tab_rob}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Gradiente y teletrabajo}
+
+La divergencia no crece escalón por escalón con la exposición (Tabla~\ref{tab:grad}). El Q2 también diverge del Q1 ($-9{,}2\%$ en todas las edades), el Q3 queda cerca de cero y el Q4 tiene una estimación positiva e imprecisa. El contraste está concentrado en el quintil más expuesto.
+
+\begin{table}[tb]\caption{Gradiente descriptivo: variación de las contrataciones de cada quintil respecto del Q1, de P0 a P4, con intervalo del 95\%.}\label{tab:grad}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Quintil & Todas las edades & 22--25 \\
+\colrule
+\input{tabelas/tab_gradiente}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+El control por teletrabajo cambia el panorama (Tabla~\ref{tab:tele}). En la misma muestra, la divergencia estimada de todas las edades disminuye de $-12{,}8\%$ a $-1{,}0\%$; entre 22 y 25 años, de $-18{,}3\%$ a $-8{,}2\%$, y pierde significancia. Perder significancia no demuestra ausencia de diferencia: los intervalos con control son amplios y admiten divergencias de más del 15\%. Con efectos fijos por franja de teletrabajo, el resultado es el mismo. El coeficiente del teletrabajo en P4 es de $-0{,}157$ (EE 0,059): en el modelo, una diferencia de un punto en el índice (de nada a totalmente teletrabajable) corresponde a un crecimiento de las contrataciones cerca de 14,5\% menor, con la exposición a la IA constante. El índice mide la posibilidad de trabajar desde casa, a partir de características anteriores a la IA generativa, y no el teletrabajo practicado; el coeficiente no es un efecto del teletrabajo. La razón es que las dos medidas casi coinciden en los extremos: la proporción teletrabajable media es del 80\% en el Q5 y del 1\% en el Q1 (correlación de rangos ponderada de 0,47 entre teletrabajo y nota de la OIT en el conjunto de las ocupaciones). La superposición es casi nula en los extremos: el 99,6\% de los vínculos del Q5 está en ocupaciones con $\tau_o \ge 0{,}5$, y ninguno del Q1. Dentro de grupos de trabajo semejantes, la comparación pierde fuerza: entre las ocupaciones con $\tau_o \ge 0{,}5$ (10,2 millones de vínculos), las de exposición por encima de la mediana del grupo tuvieron contrataciones $4{,}8\%$ menores (n.s.), con $-10{,}4\%$ entre 26 y 30 años ($p$ ajustado de 0,064); entre las no teletrabajables, ninguna diferencia. Según la regla fijada en la enmienda, una parte relevante de la divergencia acompaña al teletrabajo, y el soporte común es demasiado pequeño para separar las dos medidas.
+
+\begin{table*}[tb]\caption{Divergencia en las contrataciones (Q5 respecto de Q1, P0 a P4) sin y con control por la proporción teletrabajable de la ocupación, en la misma muestra (85\% de los vínculos con nota). Variación en \%, intervalo del 95\% y valor p ajustado por Holm sobre las ocho franjas (todas las edades: valor p bruto).}\label{tab:tele}
+\begin{ruledtabular}
+\begin{tabular}{lcrcrcr}
+Franja & Sin control & $p$ & $\tau_o \times$ período & $p$ & Franjas de $\tau_o$ & $p$ \\
+\colrule
+\input{tabelas/tab_tele}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Otras explicaciones alternativas}
+
+La Tabla~\ref{tab:alt} reúne las pruebas de las enmiendas 3.3 y 3.4, todas con regla de lectura fijada antes de ejecutar. La divergencia no depende del Q1 como referencia: frente al Q3, es de $-11{,}4\%$ en todas las edades y de $-13{,}6\%$ entre 22 y 25 años. El crecimiento del Q1 vino sobre todo de servicios administrativos (sección N, 33\% del aumento), industria y construcción, y del Sudeste (52\%); el Q4 fue el quintil que más creció (32\%). Retirar cualquier ocupación, una por vez, deja la divergencia entre $-10{,}7\%$ y $-15{,}1\%$; sin el telemarketing o sin las cinco mayores ocupaciones del Q5, sigue siendo significativa entre 22 y 34 años. Entre 35 y 40 años, sin las cinco mayores (auxiliar de oficina, asistente administrativo, recepcionista, operador de telemarketing activo y supervisor administrativo), el valor p ajustado es de 0,053: según la regla de la enmienda 3.3, el resultado de esa franja depende de pocas ocupaciones. Sumar las contrataciones por familia de la CBO, lo que absorbería migraciones entre códigos cercanos, no cambia el resultado. En la comparación dentro de la división de la CNAE (73 divisiones, 99,5\% de las contrataciones), la divergencia es algo mayor. El control por el crecimiento de las contrataciones en el año base tampoco la altera; como ese control contiene P0, se lee como un límite.
+
+\begin{table*}[tb]\caption{Explicaciones alternativas: divergencia en las contrataciones (Q5 respecto del grupo de referencia, P0 a P4). Variación en \% y valor p ajustado por Holm sobre las ocho franjas (todas las edades: valor p bruto).}\label{tab:alt}
+\begin{ruledtabular}
+\begin{tabular}{lrrrr}
+ & \multicolumn{2}{c}{Todas} & \multicolumn{2}{c}{22--25} \\
+Variante & Var. & $p$ & Var. & $p$ \\
+\colrule
+\input{tabelas/tab_alt}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}

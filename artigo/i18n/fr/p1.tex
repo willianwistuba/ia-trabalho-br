@@ -1,0 +1,119 @@
+\documentclass[aps,pre,twocolumn,nofootinbib,floatfix,preprintnumbers,10pt]{revtex4-2}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{textcomp}
+\usepackage[french]{babel}
+\usepackage{mathptmx}\usepackage{amsmath,amssymb}\usepackage{microtype}\usepackage{array}\usepackage{graphicx}
+\usepackage{xcolor}\definecolor{fraccent}{HTML}{1D3FD8}\definecolor{frhot}{HTML}{E8480C}\definecolor{frink}{HTML}{111318}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}\usetikzlibrary{babel}
+\usepackage{hyperref}\usepackage{orcidlink}
+\hypersetup{colorlinks=true,urlcolor=fraccent,linkcolor=fraccent,citecolor=fraccent,
+  pdfauthor={Willian Wistuba Melo da Cunha},pdftitle={Professions exposées à l'IA générative et emploi formel au Brésil : embauches et sorties de 2022 à 2026},
+  pdfkeywords={intelligence artificielle générative; marché du travail; Novo CAGED; exposition professionnelle; numérisation; télétravail},pdflang={fr}}
+\AtBeginDocument{\renewcommand{\figurename}{Fig.}\renewcommand{\tablename}{Tableau}%
+  \renewcommand{\refname}{Références}\renewcommand{\abstractname}{Résumé}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\preprint{Article de recherche}
+\title{Professions exposées à l'IA générative et emploi formel au Brésil :\\ embauches et sorties de 2022 à 2026}
+\author{Willian Wistuba Melo da Cunha\,\orcidlink{0009-0008-2875-6607}}
+\affiliation{Recherche indépendante, sans affiliation institutionnelle}
+
+\begin{abstract}
+Une étude de Stanford, fondée sur des données de paie américaines, juge ses résultats compatibles avec l'hypothèse selon laquelle l'intelligence artificielle générative a commencé à affecter l'emploi des jeunes dans les professions les plus exposées. Cet article examine si le même schéma apparaît dans l'emploi formel brésilien, à partir du Novo CAGED, de la RAIS et de la PNAD Contínua. L'étude est descriptive : elle compare les professions selon l'indice d'exposition potentielle de l'OIT et ne mesure pas l'adoption de l'IA. Entre nov.\ 2021--\allowbreak{}oct.\ 2022 et nov.\ 2025--\allowbreak{}oct.\ 2026, les embauches ont augmenté de 18,2\% dans le quintile le moins exposé et de 2,4\% dans le plus exposé, soit une divergence de 13,4\% ; chez les 22--25 ans, de 17,8\%. Les intervalles reposent sur peu de familles de professions et supposent des familles indépendantes (IC à 95\% du total par \emph{score bootstrap} groupé : 3,9\% à 22,5\%). Le schéma apparaît, y compris avec un classement alternatif des professions selon l'usage de l'IA par travailleur, construit comme dans l'étude américaine ($-16{,}2\%$ chez les 22--25 ans, dans une analyse exploratoire), mais deux traits qui fondent la lecture américaine ne se confirment pas : le test direct ne montre pas de divergence plus forte chez les jeunes que chez les adultes, sans pour autant l'exclure, et l'estimation baisse de moitié ou plus avec le contrôle de l'aptitude au télétravail, qui a peu de support commun. Environ 70\% de l'écart suit la composante des sorties : dans le groupe le moins exposé, les embauches ont augmenté avec les sorties, ce qui est compatible avec davantage d'embauches de remplacement. Au niveau agrégé, quelques familles de professions manuelles expliquent une grande part de l'écart. La série mensuelle suggère que la divergence a commencé avant le lancement de ChatGPT, et l'indice d'exposition classe les professions presque comme un indice de l'importance de l'ordinateur au travail, mesuré aux États-Unis avant l'IA générative (corrélation de 0,87). Les mesures du stock d'emploi formel divergent entre elles et ne montrent, ni dans les grands établissements ni dans la PNAD, de perte relative d'emploi comparable à celle des embauches. Les données brésiliennes ne permettent pas d'attribuer la divergence à l'IA générative, et les indices d'exposition à l'IA pourraient mesurer des caractéristiques antérieures à la technologie elle-même.
+\\[4pt]\noindent\textbf{Mots-clés :} intelligence artificielle générative ; marché du travail ; Novo CAGED ; exposition professionnelle ; numérisation ; télétravail.
+\\[2pt]\noindent\textbf{ORCID :} \href{https://orcid.org/0009-0008-2875-6607}{0009-0008-2875-6607}
+\\[2pt]\noindent\textbf{Contact :} \href{mailto:willian.wistuba@gmail.com}{willian.wistuba@gmail.com}
+\\[2pt]\noindent\textbf{Publié :} 10 décembre 2026. Version 1. Non évalué par les pairs. Traduit de l'original portugais.
+\\[2pt]\noindent\textbf{Code et données :} \href{https://github.com/willianwistuba/ia-trabalho-br}{github.com/willianwistuba/ia-trabalho-br}
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+La diffusion des modèles de langage depuis la fin de 2022 a rouvert une vieille question de l'économie du travail : la technologie remplace-t-elle les travailleurs ou change-t-elle leur manière de travailler ? À partir de données de paie américaines, Brynjolfsson, Chandar et Chen montrent que l'emploi des travailleurs de 22 à 25 ans dans les professions les plus exposées à l'IA générative se situe 19\% en dessous du niveau qu'il aurait atteint s'il avait suivi celui de leurs collègues moins exposés, sans écart comparable chez les plus expérimentés, et que la baisse se concentre dans les professions où l'usage de l'IA tend vers l'automatisation~\cite{r1}. Les auteurs présentent ces faits comme des indicateurs descriptifs, et non comme des estimations causales, et concluent qu'ils sont compatibles avec l'hypothèse selon laquelle l'IA générative a commencé à affecter l'emploi des débutants~\cite[p.~31]{r1}. L'étude elle-même rappelle l'inquiétude publique qui donne du poids à cette question, celle de voir l'IA remplacer des travailleurs en début de carrière~\cite[p.~2]{r1}, et indique que les données idéales pour l'examiner seraient des microdonnées couvrant tout l'emploi, à haute fréquence, avec l'âge et la profession~\cite[p.~29]{r1}. La lecture américaine repose sur trois schémas : l'écart se concentre chez les jeunes, et les expérimentés servent de groupe de comparaison ; il résiste au contrôle du télétravail ; et il apparaît aussi avec des mesures de l'usage effectif de l'IA. Au Brésil, Duque, dans le Blog do Ibre (FGV), a estimé avec la PNAD Contínua de 2022 à 2025 une baisse de la probabilité d'être en emploi et du revenu concentrée chez les 18--29 ans, à partir de l'exposition prévue de chaque personne~\cite{r14}.
+
+Les résultats internationaux sont contrastés. À partir d'offres d'emploi, Acemoglu, Autor, Hazell et Restrepo ont observé que les établissements exposés à l'IA réduisaient les offres publiées dans les fonctions sans lien avec l'IA, sans effet agrégé détectable au niveau des professions dans la période et le dispositif de leur étude~\cite{r15}. Avec des données administratives danoises reliées à des enquêtes d'adoption, Humlum et Vestergaard ont estimé des effets nuls et précis sur les salaires et les heures~\cite{r16}, et ont observé que les entreprises ayant adopté des chatbots n'expliquent pas la baisse des emplois de début de carrière dans les professions exposées~\cite{r19}. Aux États-Unis, le suivi du Budget Lab de Yale n'a trouvé, jusqu'en octobre 2025, aucune relation entre les mesures d'exposition et les évolutions du marché du travail agrégé~\cite{r20}. Au Brésil, Barbosa Filho, Feijó et Peruchetti ont mesuré l'exposition potentielle des professions avec l'indice de l'OIT~\cite{r21}.
+
+Les études de Stanford et de l'Ibre mesurent autre chose que ce qui est mesuré ici. L'étude américaine suit le stock de salariés sur des fiches de paie ; celle de l'Ibre, la situation d'emploi et le revenu des personnes dans l'enquête auprès des ménages. Pour l'emploi formel, le Novo CAGED se rapproche des données que l'étude américaine qualifie d'idéales : il enregistre \emph{chaque} embauche et \emph{chaque} sortie des salariés sous contrat formel (CLT), mois par mois, avec la profession, l'âge et le type de sortie. Il permet d'observer directement les entrées et les sorties de l'emploi formel. Une hypothèse motivante, et non une prémisse, est qu'un effet sur les plus jeunes apparaîtrait d'abord dans les embauches ; l'IA peut aussi affecter les travailleurs expérimentés ou la composition des tâches. La disponibilité d'un outil (le lancement de ChatGPT) n'équivaut pas non plus à son adoption par les entreprises ni à l'intensité de son usage. Les embauches sont des mouvements, et non des personnes : un même travailleur peut être embauché plusieurs fois dans l'année.
+
+Cet article examine si le schéma américain apparaît au Brésil et si les trois schémas qui fondent cette lecture s'y retrouvent. La question, fixée dans le protocole avant la passe définitive, est la suivante : entre 2022 et 2026, les embauches formelles (CLT) dans les professions plus exposées potentiellement à l'IA générative ont-elles évolué différemment des embauches dans les professions moins exposées au Brésil ? Cet écart a-t-il été plus fort chez les jeunes, et apparaît-il aussi dans les comparaisons au sein d'un même secteur ?
+
+\section{Données et mesures}
+
+\subsection{Sources}
+
+Le résultat principal est le nombre d'embauches du Novo CAGED~\cite{r6}, de janv.\ 2020 à oct.\ 2026, selon le mois de référence du mouvement (les déclarations dans les délais et hors délais s'additionnent ; les déclarations annulées se soustraient). Le solde net de nov.\ 2022 reproduit le chiffre publié par le ministère du Travail ($+135\,495$). La RAIS~\cite{r7} fournit les poids des groupes d'exposition (contrats CLT actifs au 31/12/2021) et une analyse complémentaire du stock. La série de la RAIS présente une rupture de collecte en 2022 et 2023, avec le passage des petites entreprises à l'eSocial~\cite{r8} ; c'est pourquoi elle n'est pas utilisée comme résultat principal. La PNAD Contínua~\cite{r9} (2019T1 à 2026T3) couvre les informels et les travailleurs indépendants.
+
+\begin{table}[tb]\caption{Ce que chaque source observe et ce qu'elle permet d'étayer.}\label{tab:est}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Source & Unité & Étaye \\
+\colrule
+Novo CAGED & mouvement & entrées et sorties \\
+RAIS & contrat & poids ; embauches 2015--2021 \\
+PNAD Contínua & personne (échant.) & emploi ; CNPJ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Aucune des trois sources ne mesure l'adoption de l'IA, et aucune ne suit, dans les microdonnées publiques, la même personne ou la même entreprise dans le temps (Tableau~\ref{tab:est}).
+
+\subsection{Exposition à l'IA}
+
+La mesure principale est la note moyenne d'exposition de l'indice de l'OIT de 2025, par groupe de base de la CITP-08~\cite{r2}. La note est la moyenne des notes d'exposition des tâches de la profession, et non une part de tâches automatisables : c'est une caractéristique de la profession, et non une mesure de l'usage de la technologie. Pour la comparaison avec l'étude américaine, on utilise aussi la mesure $\beta$ d'Eloundou et al.~\cite{r3} et l'usage observé dans l'Anthropic Economic Index (AEI)~\cite{r4}. L'amendement 3.11 construit en outre la mesure d'usage au format de l'étude américaine, en divisant la part des conversations par l'emploi de chaque profession aux États-Unis (OEWS de mai 2024)~\cite{r29}. Une quatrième mesure d'Anthropic, l'exposition observée, qui combine la capacité théorique des modèles et l'usage professionnel de Claude et pondère davantage les usages d'automatisation~\cite{r28}, a été calculée dès la collecte initiale et figure parmi les analyses de sensibilité, mais elle n'était pas prévue dans le protocole. Les mesures concordent : la corrélation de rangs pondérée par l'emploi entre OIT et Eloundou est de 0,86 ; entre les quatre mesures de la version 3.1, de 0,78 à 0,86.
+
+\subsection{De la CBO à la CITP-08}
+
+La table officielle du ministère du Travail (CBO 2002 vers CITP-88) et la passerelle de Ganzeboom et Treiman (CITP-88 vers CITP-08)~\cite{r5,r17} couvrent 94,3\% des contrats CLT de 2021. La table date de 2002, et la CBO a ensuite intégré de nouvelles familles : enseignants du secondaire supérieur de l'éducation de base, conducteurs d'autobus, surveillants d'élèves, entre autres. Une correspondance complémentaire a été construite pour 93 professions, validée profession par profession au regard des intitulés officiels de la CBO et de la CITP-08, et cinq professions de l'emballage dont la passerelle aboutissait à un groupe sans note de l'OIT ont été corrigées. La couverture finale est de 99,50\% des 40,18 millions de contrats CLT (Tableau~\ref{tab:cob}). Une règle automatique (le code CITP-08 le plus fréquent dans le sous-groupe de la CBO) a été testée puis écartée pour l'analyse principale : appliquée à des professions dont la correspondance est connue, elle attribue un mauvais quintile à 32\% des contrats.
+
+\begin{table}[tb]\caption{Couverture de la correspondance CBO 2002 vers CITP-08, en contrats CLT actifs au 31/12/2021 (RAIS).}\label{tab:cob}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Niveau & Contrats & \% \\
+\colrule
+Table officielle, profession exacte & 31\,386\,368 & 78,11 \\
+Préfixes de la CBO (famille et sous-groupes) & 6\,519\,270 & 16,22 \\
+Correction de cibles sans note & 243\,674 & 0,61 \\
+Correspondance complémentaire & 1\,831\,908 & 4,56 \\
+\textbf{Avec note d'exposition} & \textbf{39\,981\,220} & \textbf{99,50} \\
+Sans correspondance & 200\,510 & 0,50 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Groupes, tranches d'âge et périodes}
+
+Les professions sont classées selon la note de l'OIT et réparties en cinq groupes regroupant chacun environ 20\% des contrats CLT de 2021 (de 19,4\% à 20,9\%). Les professions de même note restent dans le même groupe. Le quintile 1 (Q1) réunit, parmi les plus grandes professions, les agents d'entretien, les alimentateurs de ligne de production et les manœuvres du bâtiment ; le quintile 5 (Q5), les employés de bureau, les assistants administratifs, les réceptionnistes et les téléopérateurs. Les tranches d'âge vont de 14--17 ans à 50 ans ou plus (huit tranches). Les données sont additionnées par blocs de 12 mois, de novembre à octobre : P0 (nov.\ 2021 à oct.\ 2022) est la base, la dernière année avant ChatGPT ; P4 (nov.\ 2025 à oct.\ 2026) est la période du test principal.
+
+\section{Méthode}
+
+\subsection{Modèle et lecture du coefficient}
+
+Pour chaque tranche d'âge, on estime par pseudo-maximum de vraisemblance de Poisson avec effets fixes (PPML)~\cite{r10,r18} le modèle
+\begin{equation}
+\mathbb{E}[y_{o,t}] = \exp\Big(\alpha_o + \gamma_t + \sum_{q=2}^{5}\sum_{t\neq \mathrm{P0}} \beta_{q,t}\, \mathbb{1}\{q(o)=q\}\,\mathbb{1}\{t\}\Big),
+\end{equation}
+où $y_{o,t}$ désigne les embauches de la profession $o$ dans la période $t$. Avec des interactions complètes et un panel cylindré, le coefficient d'intérêt reproduit exactement le rapport de croissance des totaux :
+\begin{equation}
+e^{\hat\beta_{5,\mathrm{P4}}} = \frac{A_{5,\mathrm{P4}}/A_{5,\mathrm{P0}}}{A_{1,\mathrm{P4}}/A_{1,\mathrm{P0}}}.
+\end{equation}
+Cette égalité a été vérifiée dans toutes les estimations. Le modèle national n'ajuste donc rien : il reproduit le contraste des totaux et y ajoute l'inférence, avec des erreurs groupées par famille de la CBO. L'échantillon compte 560 familles (le protocole en cite 621, toutes celles qui avaient de l'emploi en 2021), mais seules les 161 ayant des professions du Q1 ou du Q5 informent le contraste, car les quintiles 2 à 4 ont leurs propres interactions. Le CAGED étant un registre quasi exhaustif, les intervalles ne mesurent pas une erreur d'échantillonnage : ils expriment la variation des chocs entre familles de professions, traitées comme un échantillon de trajectoires possibles. Le contraste observé est une statistique de la population enregistrée et n'a pas d'erreur d'échantillonnage. Les intervalles supposent un modèle dans lequel chaque famille de professions reçoit ses propres chocs, indépendants d'une famille à l'autre, et doivent se lire comme une sensibilité inférentielle à ce modèle, et non comme une généralisation à une population plus large ; avec un nombre effectif de familles de 13,6, ils reposent sur peu d'unités ; l'incertitude de spécification (mesure d'exposition, contrôles, fenêtre) est traitée à part, dans les sections de robustesse. Une petite valeur p indique que la divergence est grande au regard de cette variation, non que l'IA l'a produite. Comme les embauches se concentrent dans peu de familles, l'amendement 3.8 refait l'inférence des huit tranches par \emph{score bootstrap} groupé (Kline et Santos~\cite{r27}), avec des poids de Webb et 9\,999 réplications, et le texte retient les décisions de Holm de cette procédure lorsqu'elles diffèrent des décisions asymptotiques.
+
+\subsection{Inférence et règles de décision}
+
+Le test principal porte sur $\hat\beta_{5,\mathrm{P4}}$ dans les huit tranches d'âge, avec correction de Holm sur ces huit tests~\cite{r11}. Le résultat tous âges est agrégé et reste hors de cette famille ; on publie pour lui la valeur p brute. Dans les découpages, Holm s'applique aux catégories de chaque dimension. On conclut à une divergence lorsque la valeur p ajustée est inférieure à 0,05. On considère que les données excluent une divergence de 10\% ou plus (rapport entre 0,90 et 1,10, c'est-à-dire $\beta$ entre $\ln 0{,}9$ et $\ln 1{,}1$) lorsque le test d'équivalence par deux tests unilatéraux~\cite{r12}, également ajusté par Holm, rejette les effets hors de $\pm 10\%$. La marge est opérationnelle et a été fixée dans le protocole avant la passe : chez les 22--25 ans, 10\% correspondent à environ 84 mille embauches par an dans le quintile le plus exposé. En dehors de ces cas, le résultat n'est pas concluant.
+
+\subsection{Au sein du secteur, entre âges et avant le lancement}
+
+La comparaison au sein du secteur utilise l'unité profession $\times$ section de la CNAE, avec des effets fixes profession $\times$ section et section $\times$ période ; les 19 sections comptant au moins mille embauches du Q1 et du Q5 dans l'année de base réunissent 99,99\% des embauches. Le test direct entre âges n'utilise que Q1 et Q5, que P0 et P4, avec la tranche 31--49 ans comme référence, et des effets fixes profession $\times$ période, tranche $\times$ période et profession $\times$ tranche. La tendance antérieure au lancement est estimée sur les comptages trimestriels de 2021T1 à 2022T3, avec des effets fixes profession $\times$ trimestre de l'année et trimestre calendaire ; l'extrapolation ($16\hat\delta$) est un scénario, avec un intervalle par \emph{bootstrap} de familles (999 réplications)~\cite{r13}.
+
+Pour comparer les catégories d'un découpage (sexe, taille de l'établissement, niveau d'études, région), on estime une triple différence avec seulement Q1 et Q5, P0 et P4, sur l'unité profession $\times$ catégorie, avec des effets fixes profession $\times$ catégorie, profession $\times$ période et catégorie $\times$ période. Le coefficient compare les deux catégories au sein de la même profession. Ces tests ont été définis après le gel et sont exploratoires.
+
+\subsection{Gradient et télétravail (amendement 3.2)}
+
+Deux analyses complémentaires ont été décrites dans un amendement au protocole, versionné avant l'exécution. La première publie les coefficients des quintiles 2 à 4, déjà estimés lors de la passe, comme description du gradient. La seconde teste une explication alternative : le quintile le plus exposé est en grande partie du travail de bureau, et l'année de base capte la reprise post-pandémique. La mesure est l'indice de Dingel et Neiman~\cite{r22}, qui indique si une profession peut s'exercer à domicile, ramené à la CBO par la même chaîne de correspondances que les mesures américaines ; il couvre 85\% des contrats dotés d'une note. Le modèle principal reçoit des interactions entre la part télétravaillable de la profession, $\tau_o$, et chaque période, et il est comparé au modèle sans contrôle sur le même échantillon ; à titre de sensibilité, on utilise des effets fixes tranche de $\tau_o$ $\times$ période. L'amendement a fixé la lecture : si la divergence perdait sa significativité et baissait de moitié ou plus, l'article dirait qu'une part notable de celle-ci suit le télétravail.
+
+\subsection{Protocole}
+
+Le protocole (version 3.1), le code et le SHA-256 de chaque fichier d'entrée ont été gelés avant la passe définitive. Le protocole a fait l'objet de quatre cycles de relecture méthodologique avec l'aide de l'IA, et l'article de deux autres, avec le même modèle ; le sixième, demandé comme lecture en aveugle, a été réalisé dans la même conversation que les cycles précédents et n'est donc pas indépendant. Les septième et huitième cycles ont été réellement en aveugle : conversations temporaires avec GPT 6.2, avec seulement l'article et le protocole. Le neuvième (GPT 6.2) et le dixième (Gemini Neon, effort élevé) ont également été en aveugle, dans de nouvelles conversations, avec la même demande ; un addendum consigne la discussion entre les deux modèles sur leurs avis respectifs. Les onzième (Claude Opus 5.5, effort moyen), douzième (GPT 6.2), treizième et quatorzième (GPT 6.2 Sol, effort moyen) ont été en aveugle, avec l'article, le protocole et le matériel supplémentaire.
+
+Le statut de chaque résultat est différent. Sont préspécifiés par rapport à la passe définitive, après l'exploration initiale, le test principal, la comparaison au sein du secteur et le test direct entre âges, fixés dans la version 3.1 ; même ceux-ci ont été gelés après une exploration initiale des données, décrite dans le protocole, et n'en sont pas indépendants. Tout ce qui provient des amendements (gradient, télétravail, fenêtre longue, explications alternatives, numérisation) est exploratoire : cela a été défini après que les résultats principaux étaient connus. Enregistrer la spécification et la règle de lecture avant l'exécution permet de vérifier les choix et les écarts ultérieurs, mais ne transforme pas ces analyses en tests confirmatoires, et les valeurs p ajustées ne corrigent pas le choix des questions. Les analyses complémentaires figurent dans dix amendements (3.2 à 3.11), chacun versionné dans le dépôt avant l'exécution. Les sorties préspécifiées dans la version 3.1 qui ne tiennent pas dans le texte (intervalles à 90\% et de Bonferroni, tests d'équivalence avec des marges de 10\% et 5\%, effets minimaux détectables, sensibilités de correspondance, apprentis, intermittents, professions sans événement et diagnostic de la rupture de la RAIS) figurent dans le matériel supplémentaire (annexe des résultats), également disponible dans le dépôt. Trois écarts d'exécution affectent la lecture et apparaissent dans les sections correspondantes : la correction de Holm de la passe incluait le total parmi les tests et, dans les découpages, regroupait par catégorie (les tableaux utilisent les familles du protocole, et aucune décision des huit tranches ne change) ; les salaires d'embauche ne retranchent pas les déclarations annulées ensuite ; et le test des correspondances alternatives modifie sept professions. Tous figurent dans le journal d'exécution, et les tableaux de résultats sont générés par une routine unique à partir des fichiers déposés.

@@ -1,0 +1,532 @@
+\documentclass[aps,pre,twocolumn,nofootinbib,floatfix,preprintnumbers,10pt]{revtex4-2}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{textcomp}
+\usepackage[english]{babel}
+\usepackage{mathptmx}\usepackage{amsmath,amssymb}\usepackage{microtype}\usepackage{array}\usepackage{graphicx}
+\usepackage{xcolor}\definecolor{fraccent}{HTML}{1D3FD8}\definecolor{frhot}{HTML}{E8480C}\definecolor{frink}{HTML}{111318}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}\usetikzlibrary{babel}
+\usepackage{hyperref}\usepackage{orcidlink}
+\hypersetup{colorlinks=true,urlcolor=fraccent,linkcolor=fraccent,citecolor=fraccent,
+  pdfauthor={Willian Wistuba Melo da Cunha},pdftitle={Occupations exposed to generative AI and formal employment in Brazil: hires and separations from 2022 to 2026},
+  pdfkeywords={generative artificial intelligence; labor market; Novo CAGED; occupational exposure; digitalization; telework},pdflang={en}}
+\AtBeginDocument{\renewcommand{\figurename}{Fig.}\renewcommand{\tablename}{Table}%
+  \renewcommand{\refname}{References}\renewcommand{\abstractname}{Abstract}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\preprint{Research article}
+\title{Occupations exposed to generative AI and formal employment in Brazil:\\ hires and separations from 2022 to 2026}
+\author{Willian Wistuba Melo da Cunha\,\orcidlink{0009-0008-2875-6607}}
+\affiliation{Independent research, no institutional affiliation}
+
+\begin{abstract}
+A Stanford study using U.S. payroll data finds its results consistent with the hypothesis that generative artificial intelligence has begun to affect the employment of young workers in the most exposed occupations. This article examines whether the same pattern appears in Brazilian formal employment, using Novo CAGED, RAIS and PNAD Contínua. The study is descriptive: it compares occupations by the ILO index of potential exposure and does not measure AI adoption. Between Nov 2021--Oct 2022 and Nov 2025--Oct 2026, hires grew by 18.2\% in the least exposed quintile and by 2.4\% in the most exposed one, a divergence of 13.4\%; among workers aged 22 to 25, 17.8\%. The intervals rest on a few occupational families and assume that families are independent (95\% CI for the total by clustered score bootstrap: 3.9\% to 22.5\%). The pattern appears, and it also appears under an alternative ranking of occupations by AI usage per worker, built as in the U.S. study ($-16.2\%$ at ages 22 to 25, in an exploratory analysis), but two features that support the U.S. reading are not confirmed: the direct test does not show a larger divergence among young workers than among adults, although it does not rule one out, and the estimate falls by half or more when controlling for teleworkability, which has little common support. About 70\% of the difference tracks the separations component: in the least exposed group, hires grew together with separations, which is consistent with more replacement hiring. In the aggregate, a few families of manual occupations account for much of the difference. The monthly series suggests that the divergence began before ChatGPT was released, and the exposure index ranks occupations almost as an index of the importance of computers at work, measured in the United States before generative AI, does (correlation of 0.87). Formal employment stock measures disagree with one another and, in larger establishments and in PNAD, show no relative job loss comparable to that in hires. The Brazilian data do not allow the divergence to be attributed to generative AI, and AI exposure indices may be measuring occupational features that predate the technology itself.
+\\[4pt]\noindent\textbf{Keywords:} generative artificial intelligence; labor market; Novo CAGED; occupational exposure; digitalization; telework.
+\\[2pt]\noindent\textbf{ORCID:} \href{https://orcid.org/0009-0008-2875-6607}{0009-0008-2875-6607}
+\\[2pt]\noindent\textbf{Contact:} \href{mailto:willian.wistuba@gmail.com}{willian.wistuba@gmail.com}
+\\[2pt]\noindent\textbf{Published:} December 10, 2026. Version 1. Not peer reviewed. Translated from the Portuguese original.
+\\[2pt]\noindent\textbf{Code and data:} \href{https://github.com/willianwistuba/ia-trabalho-br}{github.com/willianwistuba/ia-trabalho-br}
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+The spread of language models from late 2022 onward reopened an old question in labor economics: does technology replace workers, or does it change how they work? Using U.S. payroll data, Brynjolfsson, Chandar and Chen document that employment of workers aged 22 to 25 in the occupations most exposed to generative AI is 19\% below what it would have been had it tracked that of their less exposed peers, with no comparable difference among more experienced workers, and that the decline is concentrated in occupations where AI use tends toward automation~\cite{r1}. The authors present these facts as descriptive indicators, not causal estimates, and conclude that they are consistent with the hypothesis that generative AI has begun to affect the employment of early-career workers~\cite[p.~31]{r1}. The study itself records the public concern that gives weight to this question, namely that AI might replace early-career workers~\cite[p.~2]{r1}, and notes that the ideal data to examine it would be high-frequency microdata covering all employment, with age and occupation~\cite[p.~29]{r1}. The U.S. reading rests on three patterns: the difference is concentrated among young workers, with experienced workers serving as a comparison group; it survives a control for telework; and it also appears with measures of actual AI usage. In Brazil, Duque, writing in the Blog do Ibre (FGV), used PNAD Contínua from 2022 to 2025 to estimate a decline in the probability of employment and in earnings concentrated among people aged 18 to 29, based on each person's predicted exposure~\cite{r14}.
+
+The international evidence is mixed. Using job postings, Acemoglu, Autor, Hazell and Restrepo found that AI-exposed establishments reduced postings in non-AI roles, with no detectable aggregate effect at the occupation level in the period and design of their study~\cite{r15}. Using Danish administrative data linked to adoption surveys, Humlum and Vestergaard estimated precise null effects on earnings and hours~\cite{r16}, and observed that firms adopting chatbots do not account for the decline in early-career jobs in exposed occupations~\cite{r19}. In the United States, the Yale Budget Lab's monitoring found, up to October 2025, no relationship between exposure measures and changes in the aggregate labor market~\cite{r20}. In Brazil, Barbosa Filho, Feijó and Peruchetti measured the potential exposure of occupations with the ILO index~\cite{r21}.
+
+The Stanford and Ibre studies measure different things from what is measured here. The U.S. study tracks the stock of employees on payrolls; the Ibre study, people's employment status and earnings in the household survey. For formal employment, Novo CAGED comes close to the data the U.S. study describes as ideal: it records \emph{every} hire and \emph{every} separation of formal (CLT) employees, month by month, with occupation, age and type of separation. It makes it possible to observe directly the flows into and out of formal employment. A motivating hypothesis, not a premise, is that an effect on the youngest workers would appear first in hires; AI may also affect experienced workers or the composition of tasks. The availability of a tool (the release of ChatGPT) is not the same as its adoption by firms or the intensity of its use. Hires are transactions, not people: the same worker may be hired more than once a year.
+
+This article examines whether the U.S. pattern appears in Brazil and whether the three patterns that support that reading recur here. The question, fixed in the protocol before the definitive run, is: between 2022 and 2026, did formal (CLT) hires in occupations with greater potential exposure to generative AI evolve differently from hires in less exposed occupations in Brazil? Was this difference larger among young workers, and does it also appear in comparisons within the same sector?
+
+\section{Data and measures}
+
+\subsection{Sources}
+
+The main outcome is hires in Novo CAGED~\cite{r6}, from Jan 2020 to Oct 2026, by reference month of the transaction (on-time and late declarations are added; excluded declarations are subtracted). Net hiring in Nov 2022 reproduces the figure published by the Ministry of Labor ($+135{,}495$). RAIS~\cite{r7} provides the weights of the exposure groups (active CLT employment contracts on 12/31/2021) and a complementary stock analysis. The RAIS series has a coverage break in 2022 and 2023, as small firms migrated to eSocial~\cite{r8}; for this reason it is not used as the main outcome. PNAD Contínua~\cite{r9} (2019Q1 to 2026Q3) covers informal and self-employed workers.
+
+\begin{table}[tb]\caption{What each source observes and what it supports.}\label{tab:est}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Source & Unit & Supports \\
+\colrule
+Novo CAGED & transaction & hires and separations \\
+RAIS & formal contract & weights; hires up to 2021 \\
+PNAD Contínua & person (sample) & employed; CNPJ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+None of the three sources measures AI adoption, and none follows, in the public microdata, the same person or the same firm over time (Table~\ref{tab:est}).
+
+\subsection{AI exposure}
+
+The main measure is the mean exposure score of the 2025 ILO index, by ISCO-08 unit group~\cite{r2}. The score is the mean of the exposure scores of the occupation's tasks, not a share of automatable tasks: it is a feature of the occupation, not a measure of technology use. For comparison with the U.S. study, the $\beta$ measure of Eloundou et al.~\cite{r3} and observed usage in the Anthropic Economic Index (AEI)~\cite{r4} are also used. Amendment 3.11 also builds the usage measure in the format of the U.S. study, dividing the share of conversations by each occupation's employment in the United States (OEWS, May 2024)~\cite{r29}. A fourth Anthropic measure, observed exposure, which combines the theoretical capability of the models with professional use of Claude and gives more weight to automation uses~\cite{r28}, was computed from the initial data collection and is reported among the sensitivity analyses, but it was not foreseen in the protocol. The measures agree: the employment-weighted rank correlation between ILO and Eloundou is 0.86; among the four measures of version 3.1, from 0.78 to 0.86.
+
+\subsection{From CBO to ISCO-08}
+
+The official crosswalk of the Ministry of Labor (CBO 2002 to ISCO-88) and the Ganzeboom and Treiman bridge (ISCO-88 to ISCO-08)~\cite{r5,r17} cover 94.3\% of 2021 CLT employment contracts. The crosswalk dates from 2002, and the CBO gained families after it: upper-secondary teachers in basic education, bus drivers, school monitors, among others. A complementary correspondence was built for 93 occupations, validated occupation by occupation against the official CBO and ISCO-08 titles, and five packaging occupations whose bridge ended in a group without an ILO score were corrected. Final coverage is 99.50\% of the 40.18 million CLT employment contracts (Table~\ref{tab:cob}). An automatic rule (the most frequent ISCO-08 code in the CBO subgroup) was tested and discarded for the main analysis: applied to occupations whose correspondence is known, it assigns the wrong quintile to 32\% of contracts.
+
+\begin{table}[tb]\caption{Coverage of the CBO 2002 to ISCO-08 correspondence, in CLT employment contracts active on 12/31/2021 (RAIS).}\label{tab:cob}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Layer & Contracts & \% \\
+\colrule
+Official crosswalk, exact occupation & 31,386,368 & 78.11 \\
+CBO prefixes (family and subgroups) & 6,519,270 & 16.22 \\
+Fix of targets without score & 243,674 & 0.61 \\
+Complementary correspondence & 1,831,908 & 4.56 \\
+\textbf{With exposure score} & \textbf{39,981,220} & \textbf{99.50} \\
+No correspondence & 200,510 & 0.50 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Groups, age bands and periods}
+
+Occupations are ranked by ILO score and divided into five groups with about 20\% of 2021 CLT contracts each (from 19.4\% to 20.9\%). Occupations with the same score stay in the same group. Quintile 1 (Q1) includes, among the largest occupations, cleaners, production-line feeders and construction laborers; quintile 5 (Q5), office assistants, administrative assistants, receptionists and telemarketing operators. Age bands range from 14--17 to 50 or older (eight bands). Data are summed in 12-month blocks from November to October: P0 (Nov 2021 to Oct 2022) is the base, the last year before ChatGPT; P4 (Nov 2025 to Oct 2026) is the period of the main test.
+
+\section{Method}
+
+\subsection{Model and interpretation of the coefficient}
+
+For each age band, the following model is estimated by Poisson pseudo-maximum likelihood with fixed effects (PPML)~\cite{r10,r18}:
+\begin{equation}
+\mathbb{E}[y_{o,t}] = \exp\Big(\alpha_o + \gamma_t + \sum_{q=2}^{5}\sum_{t\neq \mathrm{P0}} \beta_{q,t}\, \mathbb{1}\{q(o)=q\}\,\mathbb{1}\{t\}\Big),
+\end{equation}
+where $y_{o,t}$ are hires in occupation $o$ in period $t$. With full interactions and a balanced panel, the coefficient of interest exactly reproduces the growth ratio of the totals:
+\begin{equation}
+e^{\hat\beta_{5,\mathrm{P4}}} = \frac{A_{5,\mathrm{P4}}/A_{5,\mathrm{P0}}}{A_{1,\mathrm{P4}}/A_{1,\mathrm{P0}}}.
+\end{equation}
+This equality was verified in every estimate. The national model therefore adjusts nothing: it reproduces the contrast of the totals and adds inference, with errors clustered by CBO family. The sample has 560 families (the protocol cites 621, all those with employment in 2021), but only the 161 with Q1 or Q5 occupations inform the contrast, because quintiles 2 to 4 have their own interactions. Since CAGED is a nearly complete register, the intervals do not measure sampling error: they express the variation of shocks across occupational families, treated as a sample of possible trajectories. The observed contrast is a statistic of the registered population and has no sampling error. The intervals assume a model in which each occupational family receives its own shocks, independent across families, and should be read as inferential sensitivity to that model, not as generalization to a larger population; with an effective number of families of 13.6, they rest on few units; specification uncertainty (exposure measure, controls, window) is treated separately, in the robustness sections. A small p-value says that the divergence is large relative to that variation, not that AI produced it. Because hires are concentrated in few families, amendment 3.8 redoes the inference for the eight age bands by clustered \emph{score bootstrap} (Kline and Santos~\cite{r27}), with Webb weights and 9,999 replications, and the text adopts the Holm decisions of that procedure when they differ from the asymptotic ones.
+
+\subsection{Inference and decision rules}
+
+The main test is $\hat\beta_{5,\mathrm{P4}}$ in the eight age bands, with Holm correction over these eight tests~\cite{r11}. The all-ages result is aggregate and stays outside this family; for it, the raw p-value is reported. In the breakdowns, Holm is applied to the categories of each dimension. A divergence is asserted when the adjusted p-value is below 0.05. The data are said to rule out a divergence of 10\% or more (ratio between 0.90 and 1.10, that is, $\beta$ between $\ln 0.9$ and $\ln 1.1$) when the two one-sided tests of equivalence~\cite{r12}, also Holm-adjusted, reject effects outside $\pm 10\%$. The margin is operational, fixed in the protocol before the run: at ages 22 to 25, 10\% is equivalent to about 84 thousand hires per year in the most exposed quintile. Outside these cases, the result is inconclusive.
+
+\subsection{Within sector, across ages and before the release}
+
+The within-sector comparison uses the occupation $\times$ CNAE section unit, with occupation $\times$ section and section $\times$ period fixed effects; the 19 sections with at least one thousand Q1 and Q5 hires in the base year account for 99.99\% of hires. The direct test across ages uses only Q1 and Q5, only P0 and P4, and the 31 to 49 age band as reference, with occupation $\times$ period, band $\times$ period and occupation $\times$ band fixed effects. The pre-release trend is estimated on quarterly counts from 2021Q1 to 2022Q3, with occupation $\times$ quarter-of-year and calendar-quarter fixed effects; the extrapolation ($16\hat\delta$) is a scenario, with a family bootstrap interval (999 replications)~\cite{r13}.
+
+To compare categories of a breakdown (sex, establishment size, schooling, region), a triple difference is estimated with only Q1 and Q5, P0 and P4, on the occupation $\times$ category unit, with occupation $\times$ category, occupation $\times$ period and category $\times$ period fixed effects. The coefficient compares the two categories within the same occupation. These tests were defined after the freeze and are exploratory.
+
+\subsection{Gradient and telework (amendment 3.2)}
+
+Two complementary analyses were described in an amendment to the protocol, versioned before running. The first reports the coefficients of quintiles 2 to 4, already estimated in the run, as a description of the gradient. The second tests an alternative explanation: the most exposed quintile is largely office work, and the base year captures the post-pandemic recovery. The measure is the Dingel and Neiman index~\cite{r22}, which indicates whether an occupation can be performed at home, brought to the CBO through the same chain of correspondences as the U.S. measures; it covers 85\% of contracts with a score. The main model receives interactions between the teleworkable share of the occupation, $\tau_o$, and each period, and it is compared with the uncontrolled model in the same sample; as a sensitivity check, $\tau_o$-band $\times$ period fixed effects are used. The amendment fixed the reading: if the divergence lost significance and fell by half or more, the article would say that a relevant part of it tracks telework.
+
+\subsection{Protocol}
+
+The protocol (version 3.1), the code and the SHA-256 of each input file were frozen before the definitive run. The protocol went through four rounds of methodological review with AI support, and the article through two more, with the same model; the sixth was requested as a blind reading but carried out in the same conversation as the previous rounds and is therefore not independent. The seventh and eighth rounds were genuinely blind: temporary GPT 6.2 conversations, with only the article and the protocol. The ninth (GPT 6.2) and the tenth (Gemini Neon, high effort) were also blind, in new conversations, with the same request; an addendum records the discussion between the two models about each other's reviews. The eleventh (Claude Opus 5.5, medium effort), the twelfth (GPT 6.2), the thirteenth and the fourteenth (GPT 6.2 Sol, medium effort) were blind, with the article, the protocol and the supplementary material.
+
+The status of each result is different. Pre-specified relative to the definitive run, after the initial exploration, are the main test, the within-sector comparison and the direct test across ages, fixed in version 3.1; even these were frozen after an initial exploration of the data, described in the protocol, and are not independent of it. Everything that comes from the amendments (gradient, telework, long window, alternative explanations, digitalization) is exploratory: it was defined after the main results were known. Registering the specification and the reading rule before running makes it possible to check choices and later deviations, but it does not turn these analyses into confirmatory tests, and adjusted p-values do not correct the choice of questions. The complementary analyses are in ten amendments (3.2 to 3.11), each versioned in the repository before running. Outputs pre-specified in version 3.1 that do not fit in the text (90\% and Bonferroni intervals, equivalence tests with 10\% and 5\% margins, minimum detectable effects, correspondence sensitivities, apprentices, intermittent workers, occupations without events and the diagnosis of the RAIS break) are in the supplementary material (results appendix), also available in the repository. Three execution deviations affect the reading and appear in the corresponding sections: the Holm correction of the run included the total among the tests and, in the breakdowns, grouped by category (the tables use the protocol's families, and no decision for the eight bands changes); hiring wages do not subtract declarations excluded later; and the test of alternative correspondences swaps seven occupations. All are in the execution log, and the results tables are generated by a single routine from the deposited files.
+
+\section{Results}
+
+\subsection{Trajectories}
+
+Fig.~\ref{fig:traj} shows hires as an index. Across all ages, Q1 hires grew by 18.2\% from P0 to P4, and Q5 hires by 2.4\%: a difference of 15.8 percentage points in growth rates, or $-13.4\%$ in the ratio of growth factors ($1.024/1.182 - 1$). At ages 22 to 25, Q5 hires \emph{fell} by 11.5\% in absolute terms (from 782 thousand to 692 thousand per year), while Q1 hires rose by 7.6\%. The population aged 22 to 25 decreased by 5.7\% between 2021Q4--2022Q3 and 2025Q4--2026Q3 (PNAD Contínua, windows ending in September); per inhabitant of the age band, the Q5 decline is 6.2\%, and Q1 rises by 14.1\%. The ratio between the groups does not depend on this adjustment, because the population is the same for both. The separation appears already in P1 and persists; the monthly series suggests a decline before the release of ChatGPT, of uncertain size (subsection on the start date).
+
+\begin{figure}[tb]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.6cm,
+  symbolic x coords={P0,P1,P2,P3,P4},xtick=data,
+  ylabel={Hires (P0 = 100)},ymin=84,ymax=124,
+  grid=major,grid style={line width=.2pt,draw=gray!30},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1,at={(0.02,0.98)},anchor=north west},legend columns=2]
+\addplot[color=fraccent,very thick,mark=*] coordinates {(P0,100) (P1,102.8) (P2,114.7) (P3,119.2) (P4,118.2)};
+\addlegendentry{Q1, all ages}
+\addplot[color=frhot,very thick,mark=square*] coordinates {(P0,100) (P1,94.3) (P2,102.1) (P3,104.7) (P4,102.4)};
+\addlegendentry{Q5, all ages}
+\addplot[color=fraccent,thick,dashed,mark=o] coordinates {(P0,100) (P1,101.1) (P2,111.6) (P3,112.3) (P4,107.6)};
+\addlegendentry{Q1, 22--25}
+\addplot[color=frhot,thick,dashed,mark=square] coordinates {(P0,100) (P1,91.5) (P2,95.7) (P3,94.0) (P4,88.5)};
+\addlegendentry{Q5, 22--25}
+\end{axis}\end{tikzpicture}
+\caption{Formal (CLT) hires as an index (P0 = 100) in the least exposed quintile (Q1, blue) and the most exposed one (Q5, orange), at all ages (solid lines) and at ages 22 to 25 (dashed). Twelve-month periods, November to October; P0 = Nov 2021 to Oct 2022. Source: Novo CAGED.}\label{fig:traj}
+\end{figure}
+
+\subsection{National and within-sector divergence}
+
+Table~\ref{tab:principal} reports the main test. With asymptotic errors, the divergence is significant, after Holm correction over the eight age bands, from 22 to 40: $-17.8\%$ at ages 22 to 25 and $-18.2\%$ at 26 to 30. In the aggregate, it is $-13.4\%$ (raw p-value of 0.002). In the bands aged 41 or older and 18 to 21, the result is inconclusive. At ages 14 to 17, the sign reverses (+22.9\%, adjusted $p$ of 0.10). In no band do the data rule out divergences of 10\%: the minimum detectable effect, with 80\% power, is 12 to 26 log points in the individual test. With the clustered \emph{score bootstrap}, the p-values change (larger in almost all bands), and the rule in the text adopts them: the divergence remains significant after Holm at ages 22 to 25 (adjusted $p$ of 0.004; 95\% CI from $-26.7\%$ to $-9.5\%$) and 26 to 30 (0.012), but no longer at 31 to 40 (0.10); in the aggregate, the p-value is 0.014 (CI from $-22.5\%$ to $-3.9\%$). At ages 14 to 17, the \emph{score bootstrap} gives a smaller p-value than the asymptotic one (0.002 after Holm), but the result does not hold up: the reversal depends on a single Q5 family, office clerks and administrative assistants (4110), whose hires in this band went from 175 thousand to 244 thousand; without it, the divergence drops to $+9.8\%$, with a p-value of 0.49. Because almost all of the score's weight is on the same side and the effective number of families is about four, the bootstrap's random sign flips rarely reproduce the observed value, and the p-value becomes too small. The reversal is treated as not significant, a recorded deviation from the rule of amendment 3.8, which would adopt the \emph{bootstrap} value. The same diagnosis for the other bands is in section 8 of the supplementary material: at ages 22 to 30 and in the aggregate, the score is also concentrated in four to five effective families, and the \emph{bootstrap} p-values are approximations; the divergence at ages 22 to 25, however, survives removing the five largest families of each group.
+
+\begin{table}[tb]\caption{Divergence in hires, Q5 relative to Q1, from P0 to P4: relative change in \%, asymptotic 95\% interval, p-values adjusted by Holm over the eight age bands with asymptotic errors ($p_{\mathrm{H}}$) and by clustered \emph{score bootstrap} ($p_{\mathrm{B}}$; for ages 14 to 17, see the text), and the same comparison within sector. P-values with three decimals below 0.1 and two above. $^{a}$All ages: aggregate result, outside the Holm family; raw p-value.}\label{tab:principal}
+\begin{ruledtabular}
+\begin{tabular}{lrcrrr}
+Age & Change & 95\% CI & $p_{\mathrm{H}}$ & $p_{\mathrm{B}}$ & Sector \\
+\colrule
+\input{tabelas_en/tab_principal}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The within-sector comparison changes the picture little (last column of Table~\ref{tab:principal} and Fig.~\ref{fig:coef}). In the aggregate, the contrast is $-13.4\%$ in the common-support sample and $-14.4\%$ with sector fixed effects. The divergence is therefore not explained only by shocks common to each CNAE section, such as a bad year for retail or a good year for construction. Shocks that hit occupations within the same section differently, for reasons unrelated to AI, remain possible.
+
+\begin{figure}[tb]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.4cm,
+  symbolic x coords={14--17,18--21,22--25,26--30,31--34,35--40,41--49,50+},xtick=data,
+  x tick label style={font=\scriptsize,rotate=30,anchor=east},
+  ylabel={$\hat\beta_{5,\mathrm{P4}}$},ymin=-0.32,ymax=0.42,
+  grid=major,grid style={line width=.2pt,draw=gray!30},
+  y tick label style={/pgf/number format/fixed},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1,at={(0.98,0.98)},anchor=north east}]
+\addplot[color=fraccent,only marks,mark=*,error bars/.cd,y dir=both,y explicit] coordinates {
+ (14--17,0.206) +- (0,0.181) (18--21,-0.080) +- (0,0.125) (22--25,-0.196) +- (0,0.092) (26--30,-0.201) +- (0,0.089)
+ (31--34,-0.152) +- (0,0.092) (35--40,-0.139) +- (0,0.086) (41--49,-0.058) +- (0,0.107) (50+,-0.087) +- (0,0.175)};
+\addlegendentry{National}
+\addplot[color=frhot,only marks,mark=square*,mark options={xshift=4pt},error bars/.cd,y dir=both,y explicit] coordinates {
+ (14--17,0.192) +- (0,0.196) (18--21,-0.098) +- (0,0.137) (22--25,-0.184) +- (0,0.097) (26--30,-0.208) +- (0,0.075)
+ (31--34,-0.167) +- (0,0.070) (35--40,-0.147) +- (0,0.071) (41--49,-0.083) +- (0,0.080) (50+,-0.145) +- (0,0.107)};
+\addlegendentry{Within sector}
+\addplot[color=gray,dashed,thin] coordinates {(14--17,0) (50+,0)};
+\end{axis}\end{tikzpicture}
+\caption{Q5 coefficient in P4 (log difference relative to Q1 and to P0), by age band, with asymptotic, pointwise 95\% intervals (no correction for multiple comparisons): national comparison (blue) and within CNAE section (orange). Source: Novo CAGED.}\label{fig:coef}
+\end{figure}
+
+\subsection{Is the divergence larger among young workers?}
+
+The answer depends on the age band (Table~\ref{tab:idade}). The direct test compares, between Q5 and Q1, the change in the ratio between the hires of each band and those of the 31 to 49 band. For ages 22 to 25, the contrast is $-3.0\%$, with an interval from $-11.7\%$ to $+6.6\%$: the result is inconclusive and does not rule out an additional divergence of more than 10\% in this band. For ages 26 to 30, the model rules out differences of 10\% or more relative to the reference (adjusted $p$ of 0.047 in the equivalence test), but this conclusion depends on the estimand: in the ratio of totals with family \emph{bootstrap}, the same contrast is $-6.8\%$ (CI from $-12.8\%$ to $-3.4\%$), which excludes zero and does not exclude $-10\%$. The two estimands differ because the model uses occupation $\times$ band fixed effects and weights occupations by the hires of both bands, whereas the ratio of totals sums the hires of each group. At ages 18 to 21 and from 50 onward, the results are also inconclusive. The exception is the 14 to 17 band, in which Q5 hires grew 45\% more than in the reference. Apprenticeship accounts for part of this: redone only with non-apprentice hires, the same direct test gives $+26.2\%$ ($p < 0.001$), against $+45.2\%$ with them; in the band's national contrast, the divergence falls from $+22.9\%$ to $+6.6\%$ ($p = 0.52$). The test does not show a larger divergence among the youngest workers, but absence of significance is not evidence of absence: at ages 22 to 25, an additional difference of more than 10\% cannot be ruled out. The answer also depends on the reference band. In the ratio of totals with family \emph{bootstrap} (amendment 3.8), the additional difference at ages 22 to 25 is $-6.4\%$ against 31 to 49 (CI from $-18.8\%$ to $+1.2\%$), $-4.3\%$ against 31 to 34, $-12.9\%$ against 41 to 49 (CI from $-26.3\%$ to $-3.9\%$) and $-10.3\%$ against 50 or older (inconclusive). Only the contrast against 41 to 49 excludes zero; against 50 or older, the interval runs from $-29.9\%$ to $+2.9\%$, and, against 31 to 34, failing to reject the hypothesis does not demonstrate equality. These alternative references were chosen after the results and have no multiplicity correction. Within sector, the band aged 50 or older also shows a significant divergence ($-13.5\%$; Holm $p$ 0.031). The study documents a divergence present among young workers, but it does not show that it is especially intense in this band. Moreover, age is not the same as being early in one's career; the public microdata do not allow recent experience to be measured.
+
+\begin{table}[tb]\caption{Direct test across ages: differential change (Q5 relative to Q1, from P0 to P4) in the ratio between the hires of the band and those of the 31 to 49 band. Change in \%, 95\% interval and Holm-adjusted p-values (five contrasts) of the difference test and of the equivalence test with a $\pm 10\%$ margin.}\label{tab:idade}
+\begin{ruledtabular}
+\begin{tabular}{lrcrr}
+Age & Change & 95\% CI & $p_{\mathrm{diff}}$ & $p_{\mathrm{equiv}}$ \\
+\colrule
+\input{tabelas_en/tab_idade}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Hires, separations and turnover}
+
+Q5 separations also grew less than Q1 separations: $-9.9\%$ in the aggregate (raw p-value of 0.029) and $-13.3\%$ at ages 26 to 30 (adjusted $p$ of 0.019). By type, the difference lies in quits ($-20.2\%$, adjusted $p$ of 0.015) and in the end of fixed-term contracts ($-12.4\%$; 0.004). In dismissals without cause there is no divergence ($+1.5\%$, 95\% CI from $-8.5\%$ to $+12.7\%$). As rates over the fixed CLT stock of 12/31/2021 (which measure transactions per base contract, not turnover over each year's stock), Q5 hires at ages 22 to 25 went from 0.69 to 0.61 per contract per year, while Q1 hires went from 1.04 to 1.12. In the counts, the overall picture is consistent with lower mobility in exposed occupations: fewer entries and fewer voluntary exits. With each year's stock estimated from CAGED net hiring, however, the hiring rates of the two groups barely diverge (subsection on amendment 3.5), and part of the difference in counts may come from unequal employment growth. Fewer quits may also reflect fewer outside opportunities or more insecurity.
+
+\subsection{Stock and informality (PNAD)}
+
+PNAD measures something else: the stock of employed people, formal and informal, not the flows of CLT contracts. With inference based on the sample design, the number of employed people in Q5 grew more than in Q1 from P0 to P4: $+6.7\%$ in total (95\% CI: $+3.1\%$ to $+10.4\%$) and $+1.4\%$ among informal workers (not significant). Among formal workers, the aggregate difference is $+4.5\%$ (pointwise 95\% CI from $+0.6\%$ to $+8.6\%$; raw p-value of 0.024, outside the correction by age band). Among formal workers aged 22 to 25, it is $-2.4\%$, with an interval from $-10.9\%$ to $+7.0\%$, which admits both a decline and an increase. In the aggregate, PNAD shows no relative loss of employed people in exposed occupations; among formal workers aged 22 to 25, the result is inconclusive. In the same comparison, private-sector employees with a signed work card did not grow relatively more in Q5 ($+1.4\%$; CI: $-3.3\%$ to $+6.3\%$), but employers and self-employed workers with a CNPJ (business registration) grew 17.1\% more (CI: $+7.0\%$ to $+28.1\%$; raw p-value of 0.0006). The result describes a change in the composition of the employed in these occupations. Under the rule fixed in amendment 3.3, it is consistent with replacing part of CLT hiring with hiring as a legal entity, which remains a hypothesis: the same increase may come from entrepreneurship, formalization of self-employed workers or tax changes. By age band, no difference survives the Holm correction. PNAD does not follow individual trajectories and therefore does not allow one to state whether there were transitions into informality.
+
+\subsection{Hiring wages}
+
+The real median hiring wage in Q5 grew 3.0\% to 4.6\% less than in Q1 in the bands from age 22 onward, all significant after Holm; at ages 18 to 21, 1.3\% less. The proportional divergence is larger in hires than in the median wage of those hired; the comparison does not decompose the adjustment between quantity and price. The median reflects who was hired and may change with the composition of hires. It uses on-time and late declarations, without subtracting those excluded later.
+
+\subsection{Heterogeneity}
+
+Table~\ref{tab:het} reports the divergence by breakdown, with Holm within each dimension. The point estimates are generally larger in larger establishments (from $+1.8\%$ and $-3.5\%$ in those with up to 9 employees to $-27.3\%$ in those with one thousand or more) and with the schooling of those hired ($-4.7\%$ up to primary education and $-33.8\%$ with a completed college degree), and they are larger among women and in the Southeast. The levels of each group change the reading of some breakdowns. Among hires with a completed college degree, Q1 grew 43.5\% from a small base (55 thousand hires in P0, against 885 thousand in Q5), and Q5 fell 5.0\%: the divergence of $-33.8\%$ comes mostly from Q1. In establishments with one thousand or more employees, by contrast, Q5 fell 20.6\% and Q1 rose 9.1\%.
+
+\begin{table}[tb]\caption{Divergence in hires (Q5 relative to Q1, P0 to P4, all ages), by breakdown. Change in \% and Holm-adjusted p-value within each dimension; pairs separated by semicolons.}\label{tab:het}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Breakdown & Change & $p_{\mathrm{Holm}}$ \\
+\colrule
+\input{tabelas_en/tab_het}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The direct tests in Table~\ref{tab:hetdir}, which compare categories within the same occupation, confirm these differences after Holm: $-27.0\%$ for a completed college degree relative to secondary, $-15.9\%$ for establishments with one thousand or more employees relative to those with up to 9, $-8.8\%$ for women relative to men and $-9.3\%$ for the Southeast relative to the other regions. These tests were defined after the freeze, and the size and region contrasts were chosen after seeing Table~\ref{tab:het}; they are exploratory.
+
+\begin{table}[tb]\caption{Direct difference between categories (exploratory): ratio between the Q5 $\times$ Q1 divergence in the first category and in the second, within the same occupation, all ages. Change in \%, 95\% interval and Holm-adjusted p-value over the six contrasts.}\label{tab:hetdir}
+\begin{ruledtabular}
+\begin{tabular}{lrcr}
+Contrast & Change & 95\% CI & $p_{\mathrm{Holm}}$ \\
+\colrule
+\input{tabelas_en/tab_hetdir}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Automation and augmentation}
+
+Among occupations with above-median AI usage, those in the top third for automation had a relative decline of 15\% in hires (all ages), and those in the top third for augmentation, practically none ($-1\%$). The direct difference between the two groups is $-14.1\%$ (95\% CI: $-19.6\%$ to $-8.2\%$). This result is exploratory and does not identify a mechanism: the usage modes of a model in 2025 do not measure adoption by Brazilian firms, and the two groups may differ in sector, skill and telework.
+
+\subsection{Robustness}
+
+At ages 22 to 25, the divergence lies between $-14.3\%$ and $-21.2\%$ in almost all variants (Table~\ref{tab:rob}; observed exposure, which gives the $-21.2\%$ bound, was not in the protocol). The exception is Anthropic's observed \emph{usage} measure: $-2.6\%$, with a raw p-value of 0.50. This measure is the share of Claude conversations linked to each occupation's tasks, without dividing by the occupation's employment; the U.S. study divides this share by each occupation's employment and treats occupations without recorded usage as a separate category~\cite{r1}, so the two measures are not equivalent. It forms a Q5 with a different composition: only 35\% of the contracts in the ILO Q5 remain in the observed-usage Q5, and 50\% move to Q4. With the measure in the U.S. format (amendment 3.11, exploratory, with a reading rule fixed before running), the divergence at ages 22 to 25 is $-16.2\%$ (95\% CI: $-25.9\%$ to $-5.2\%$; raw p-value of 0.005), and $-14.9\%$ at all ages. This measure also forms groups that differ from the ILO ones: 37\% of the contracts in the ILO Q5 remain in its Q5, and occupations without recorded usage (27\% of contracts in the ILO Q1, none in Q5) are left out of the quintiles. Under the fixed rule, with the U.S. study's per-worker usage measure the divergence also appears; the $-2.6\%$ result came from the way the measure was computed, not from usage as such. The test of alternative correspondences swaps only the seven medium-confidence occupations that have an explicit alternative. Late revisions of declarations do not change the result: over the same nine months, the version with three months of revision and the complete one differ by at most 0.005 log points across age bands.
+
+\begin{table}[tb]\caption{Robustness of the divergence in hires at ages 22 to 25 (Q5 relative to Q1, P0 to P4): change in \% and raw p-value. The last two rows use the same nine months (November to July), with complete revision and with three months of revision.}\label{tab:rob}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Variant & Change & $p$ \\
+\colrule
+\input{tabelas_en/tab_rob}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Gradient and telework}
+
+The divergence does not grow step by step with exposure (Table~\ref{tab:grad}). Q2 also diverges from Q1 ($-9.2\%$ at all ages), Q3 stays close to zero and Q4 has a positive, imprecise estimate. The contrast is concentrated in the most exposed quintile.
+
+\begin{table}[tb]\caption{Descriptive gradient: change in the hires of each quintile relative to Q1, from P0 to P4, with 95\% interval.}\label{tab:grad}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Quintile & All ages & 22--25 \\
+\colrule
+\input{tabelas_en/tab_gradiente}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The telework control changes the picture (Table~\ref{tab:tele}). In the same sample, the estimated divergence at all ages decreases from $-12.8\%$ to $-1.0\%$; at ages 22 to 25, from $-18.3\%$ to $-8.2\%$, and it loses significance. Losing significance does not demonstrate absence of a difference: the intervals with the control are wide and admit divergences of more than 15\%. With fixed effects by telework band, the result is the same. The telework coefficient in P4 is $-0.157$ (SE 0.059): in the model, a one-point difference in the index (from not at all to fully teleworkable) corresponds to hiring growth about 14.5\% lower, holding AI exposure constant. The index measures the possibility of working from home, based on features that predate generative AI, not telework as practiced; the coefficient is not an effect of telework. The reason is that the two measures almost coincide at the extremes: the mean teleworkable share is 80\% in Q5 and 1\% in Q1 (weighted rank correlation of 0.47 between telework and the ILO score across all occupations). Overlap is almost nil at the extremes: 99.6\% of Q5 contracts are in occupations with $\tau_o \ge 0.5$, and none of Q1. Within groups of similar work, the comparison weakens: among occupations with $\tau_o \ge 0.5$ (10.2 million contracts), those with exposure above the group median had $4.8\%$ fewer hires (n.s.), with $-10.4\%$ at ages 26 to 30 (adjusted $p$ of 0.064); among non-teleworkable occupations, no difference. Under the rule fixed in the amendment, a relevant part of the divergence tracks telework, and common support is too small to separate the two measures.
+
+\begin{table*}[tb]\caption{Divergence in hires (Q5 relative to Q1, P0 to P4) without and with a control for the occupation's teleworkable share, in the same sample (85\% of contracts with a score). Change in \%, 95\% interval and Holm-adjusted p-value over the eight age bands (all ages: raw p-value).}\label{tab:tele}
+\begin{ruledtabular}
+\begin{tabular}{lcrcrcr}
+Age & No control & $p$ & $\tau_o \times$ period & $p$ & $\tau_o$ bands & $p$ \\
+\colrule
+\input{tabelas_en/tab_tele}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Other alternative explanations}
+
+Table~\ref{tab:alt} brings together the tests of amendments 3.3 and 3.4, all with a reading rule fixed before running. The divergence does not depend on Q1 as the reference: against Q3, it is $-11.4\%$ at all ages and $-13.6\%$ at ages 22 to 25. Q1 growth came mainly from administrative services (section N, 33\% of the increase), manufacturing and construction, and from the Southeast (52\%); Q4 was the fastest-growing quintile (32\%). Removing any occupation, one at a time, leaves the divergence between $-10.7\%$ and $-15.1\%$; without telemarketing or without the five largest Q5 occupations, it remains significant at ages 22 to 34. At ages 35 to 40, without the five largest (office assistant, administrative assistant, receptionist, outbound telemarketing operator and administrative supervisor), the adjusted p-value is 0.053: under the rule of amendment 3.3, the result for this band depends on few occupations. Summing hires by CBO family, which would absorb migrations between close codes, does not change the result. In the comparison within CNAE division (73 divisions, 99.5\% of hires), the divergence is slightly larger. Controlling for the growth of hires in the base year does not change it either; since this control contains P0, it is read as a bound.
+
+\begin{table*}[tb]\caption{Alternative explanations: divergence in hires (Q5 relative to the reference group, P0 to P4). Change in \% and Holm-adjusted p-value over the eight age bands (all ages: raw p-value).}\label{tab:alt}
+\begin{ruledtabular}
+\begin{tabular}{lrrrr}
+ & \multicolumn{2}{c}{All ages} & \multicolumn{2}{c}{22--25} \\
+Variant & Change & $p$ & Change & $p$ \\
+\colrule
+\input{tabelas_en/tab_alt}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{When does the divergence begin?}
+
+Fig.~\ref{fig:mensal} shows the monthly series (amendment 3.8). Each Q5 month is compared with the same month of Nov 2020 to Oct 2021, with occupation $\times$ month-of-year and calendar-month fixed effects, and the series is centered on the P0 mean. With this reference, the ratio between the groups starts to fall in May 2022: the all-ages coefficient goes from $+0.008$ in Jan--Jun 2022 to $-0.043$ in Jul--Oct 2022 and $-0.055$ in Nov 2022--Jan 2023. Afterwards, the divergence deepens in steps, in the second quarter of 2023 and in 2024, and reaches about $-0.15$ (all ages) and $-0.22$ (ages 22 to 25) in 2026.
+
+This reference, however, is the year of CAGED's coverage transition and of the post-pandemic recovery, and amendment 3.10 redid the series with two other references, Nov 2022--Oct 2023 and Nov 2023--Oct 2024, with family \emph{bootstrap} intervals (Table~\ref{tab:inicio}). The fall from Jan--Jun to Jul--Oct 2022 is negative under all three references, but the interval includes zero with the 2023 one. The share of the Nov 2022--Jan 2023 level already present in Jul--Oct 2022 ranges from 80\% (2021 reference) to 30\% and 43\% (later references), with very wide intervals, and the estimated break date is May 2022 with the first reference and November 2022 with the other two: these are breaks estimated under different normalizations, and the evidence is firmer about the earlier decline than about its date. Under the fixed rule, the text does not assert that the divergence begins before the release: the series suggests an earlier decline, of uncertain size, and the divergence keeps deepening after late 2022.
+
+Two questions remain separate. What starts the divergence is not identified; the release of ChatGPT coincides with the end of the interest-rate hiking cycle (the Selic rate went from 2\% in March 2021 to 13.75\% in August 2022) and with the end of the post-pandemic recovery. The persistence and deepening from 2023 to 2026 occur during the diffusion of AI, but a trajectory started by other causes could continue without any contribution from it; the temporal coincidence is not additional evidence in favor of AI.
+
+\begin{table*}[tb]\caption{Start of the divergence with three seasonal references: difference between the means of Jul--Oct 2022 and Jan--Jun 2022, share of the Nov 2022--Jan 2023 level already present in Jul--Oct 2022 and least-squares break date (Nov 2021 to Dec 2023), with the share of replications in which the break falls before Nov 2022. 95\% intervals by family \emph{bootstrap} (1,999 replications). All ages; at ages 22 to 25, the pattern is the same (supplementary material).}\label{tab:inicio}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Reference & B $-$ A & Share & Break \\
+\colrule
+\input{tabelas_en/tab_inicio}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+The trend estimated from 2021Q1 to 2022Q3 (Table S1 of the supplementary material) is small and imprecise: at ages 22 to 25, $\hat\delta = -0.006$ per quarter (SE 0.009). Extrapolated over 16 quarters, it would take the coefficient from $-0.196$ to $-0.100$, with an interval from $-0.319$ to $+0.169$. In all bands, the scenario's interval includes zero. With such a short window, Novo CAGED cannot rule out that an earlier trajectory explains a relevant part of the divergence; the long RAIS window, below, addresses this.
+
+\begin{figure}[tb]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.4cm,
+  xtick={2,14,26,38,50},xticklabels={Jan 22,Jan 23,Jan 24,Jan 25,Jan 26},x tick label style={font=\scriptsize},
+  ylabel={Q5 coefficient},ymin=-0.30,ymax=0.14,xmin=0,xmax=59,
+  grid=major,grid style={line width=.2pt,draw=gray!30},
+  y tick label style={/pgf/number format/fixed},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1,at={(0.98,0.98)},anchor=north east}]
+\fill[gray!12] (axis cs:0,-0.30) rectangle (axis cs:11,0.14);
+\addplot[color=gray,dashed,thin,forget plot] coordinates {(0,0) (59,0)};
+\addplot[color=fraccent,thick] coordinates {(0,0.084) (1,0.041) (2,0.000) (3,0.070) (4,0.044) (5,0.024) (6,-0.044) (7,-0.049) (8,-0.059) (9,-0.050) (10,-0.017) (11,-0.045) (12,-0.010) (13,-0.084) (14,-0.072) (15,-0.035) (16,-0.065) (17,-0.088) (18,-0.133) (19,-0.114) (20,-0.107) (21,-0.116) (22,-0.096) (23,-0.108) (24,-0.065) (25,-0.088) (26,-0.110) (27,-0.074) (28,-0.072) (29,-0.150) (30,-0.138) (31,-0.174) (32,-0.138) (33,-0.126) (34,-0.090) (35,-0.163) (36,-0.082) (37,-0.106) (38,-0.161) (39,-0.088) (40,-0.088) (41,-0.150) (42,-0.170) (43,-0.133) (44,-0.143) (45,-0.129) (46,-0.129) (47,-0.165) (48,-0.089) (49,-0.108) (50,-0.179) (51,-0.105) (52,-0.093) (53,-0.150) (54,-0.174) (55,-0.156) (56,-0.185) (57,-0.149) (58,-0.128) (59,-0.201)};
+\addlegendentry{All ages}
+\addplot[color=frhot,thick] coordinates {(0,0.116) (1,0.078) (2,-0.001) (3,0.077) (4,0.062) (5,0.002) (6,-0.061) (7,-0.061) (8,-0.055) (9,-0.068) (10,-0.030) (11,-0.060) (12,0.014) (13,-0.061) (14,-0.087) (15,-0.048) (16,-0.075) (17,-0.124) (18,-0.179) (19,-0.132) (20,-0.119) (21,-0.138) (22,-0.122) (23,-0.125) (24,-0.074) (25,-0.099) (26,-0.151) (27,-0.101) (28,-0.104) (29,-0.220) (30,-0.184) (31,-0.204) (32,-0.179) (33,-0.178) (34,-0.137) (35,-0.199) (36,-0.113) (37,-0.117) (38,-0.218) (39,-0.128) (40,-0.127) (41,-0.220) (42,-0.241) (43,-0.206) (44,-0.184) (45,-0.187) (46,-0.186) (47,-0.205) (48,-0.106) (49,-0.108) (50,-0.239) (51,-0.158) (52,-0.147) (53,-0.240) (54,-0.238) (55,-0.215) (56,-0.216) (57,-0.222) (58,-0.192) (59,-0.250)};
+\addlegendentry{Ages 22 to 25}
+\draw[frink,dotted,thick] (axis cs:12.97,-0.30) -- (axis cs:12.97,0.14);
+\end{axis}\end{tikzpicture}
+\caption{Formal (CLT) hires: monthly coefficient of Q5 relative to Q1, Nov 2021 to Oct 2026, with Nov 2020 to Oct 2021 as reference (Table~\ref{tab:inicio} gives two others). Each month is compared with the same month of the reference (occupation $\times$ month-of-year fixed effects), and the series is centered on the base-year mean (gray band, P0). Dotted line: release of ChatGPT (11/30/2022). Monthly standard errors from 0.03 to 0.09 in the repository. Source: Novo CAGED.}\label{fig:mensal}
+\end{figure}
+
+\subsection{Long window: hires in RAIS from 2015 to 2021}
+
+Each year's RAIS contains all contracts with the month of hire, which makes it possible to count CLT hires by occupation from November 2014 onward, with the same occupations and the same quintiles. The series is stable through 2021; the coverage break begins in 2022, so the test stays entirely within RAIS, in November-to-October blocks (R15 = Nov 2014 to Oct 2015, through R21), with R19, the last year before the pandemic, as reference. In the months where the two sources overlap (Nov 2020 to Oct 2021), RAIS and Novo CAGED hires have a correlation of 0.98 across occupations, and the ratio between them is 1.07 in Q1 and 1.10 in Q5.
+
+Fig.~\ref{fig:rais} shows that the ratio between Q5 and Q1 hires had no downward trend from 2015 to 2019; the RAIS series used here ends in 2021 and does not reach the release. It was low in 2015, at the start of the recession, rose until 2017 and stayed stable until 2019; it fell again in the pandemic (R20) and was recovering in 2021. The annual trend from 2015 to 2019 is \emph{positive} (Table S2 of the supplementary material): from $+0.035$ at all ages to $+0.059$ at ages 22 to 25, not significant after Holm; without 2019, when some firms began to report through eSocial, it is slightly larger. Extrapolated over four years, this trend would increase the divergence rather than explain it: the scenario $\hat\beta - 4\hat\delta_R$ lies between $-0.21$ and $-0.43$ at ages 18 to 49, with \emph{bootstrap} intervals (same draw of families in both sources, 499 replications) that exclude zero. Under the rule of amendment 3.3, a linear trend from 2015 to 2019 does not explain the divergence. This does not rule out nonlinear trajectories, linked to the cycle or starting in the pandemic.
+
+The series also shows low levels of the ratio in 2015 (about $-0.13$ at all ages and $-0.22$ at ages 22 to 25, relative to 2019) and a fall in the pandemic ($-0.18$ and $-0.20$). Since R15 is the first block, the 2015 level does not show an observed decline. In the 2016 to 2018 expansion, the ratio rose. From P0 to P4, CLT hires across all quintiles grew 15.8\%, a period of expanding hiring, and yet the ratio fell. (Economic activity also grew, but more slowly than in P0; it is this deceleration of growth that enters the cycle model below.) Historical contrasts give the scale. Across the seven pairs of RAIS blocks three or four years apart, from 2015 to 2021, the ratio varied from $-17.8\%$ to $+16.4\%$ at all ages. The four declines, from $-7.9\%$ to $-17.8\%$, include the pandemic; the three contrasts before it are positive. The observed divergence is within this historical range, but only within the part marked by the pandemic. Finally, controlling for each occupation's recovery between 2019 and 2021, a measure that does not use P0, reduces the divergence little ($-14.4\%$ to $-11.8\%$ at all ages; $-17.8\%$ to $-14.7\%$ at ages 22 to 25), and it remains significant.
+
+\begin{figure}[tb]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.2cm,
+  symbolic x coords={R15,R16,R17,R18,R19,R20,R21},xtick=data,
+  ylabel={Q5 coefficient},ymin=-0.46,ymax=0.14,
+  grid=major,grid style={line width=.2pt,draw=gray!30},
+  y tick label style={/pgf/number format/fixed},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1,at={(0.5,1.03)},anchor=south},legend columns=2]
+\addplot[color=gray,dashed,thin,forget plot] coordinates {(R15,0) (R21,0)};
+\addplot[color=fraccent,thick,mark=*,error bars/.cd,y dir=both,y explicit] coordinates {(R15,-0.126) +- (0,0.161) (R16,-0.056) +- (0,0.116) (R17,0.022) +- (0,0.074) (R18,0.026) +- (0,0.043) (R19,0) +- (0,0) (R20,-0.175) +- (0,0.085) (R21,-0.061) +- (0,0.091)};
+\addlegendentry{All ages}
+\addplot[color=frhot,thick,mark=square*,mark options={xshift=3pt},error bars/.cd,y dir=both,y explicit] coordinates {(R15,-0.222) +- (0,0.194) (R16,-0.118) +- (0,0.152) (R17,-0.019) +- (0,0.090) (R18,0.005) +- (0,0.037) (R19,0) +- (0,0) (R20,-0.201) +- (0,0.099) (R21,-0.091) +- (0,0.100)};
+\addlegendentry{Ages 22 to 25}
+\end{axis}\end{tikzpicture}
+\caption{CLT hires in RAIS: Q5 coefficient relative to Q1, by November-to-October block (R15 = Nov 2014 to Oct 2015), with R19 (Nov 2018 to Oct 2019) as reference and asymptotic, pointwise 95\% intervals, as log differences. R20 covers the pandemic. Source: RAIS.}\label{fig:rais}
+\end{figure}
+
+\subsection{Prior digitalization, common support and diagnostics}
+
+The analyses in this subsection come from amendment 3.5, written after the seventh review round, and are exploratory (Table S3 of the supplementary material).
+
+\emph{Shape of the relationship.} In ten groups of equal size, the divergence does not grow with the score (Table S4 of the supplementary material): it is concentrated in the two most exposed deciles ($-16.6\%$ and $-12.4\%$), also appears in the 3rd and 6th, and the 7th has the opposite sign. With the continuous score, each 0.1 point of exposure is associated with $-1.2\%$ in hires at all ages (n.s.) and $-2.7\%$ at ages 22 to 25 (CI from $-4.9\%$ to $-0.4\%$). The relationship is not monotonic across deciles; on average, there is a negative slope at ages 22 to 25; and most of the contrast lies in the top two deciles.
+
+\emph{Digitalization prior to generative AI.} An occupational index of the importance of interacting with computers at work, measured in the United States by O*NET in 2020~\cite{r23} and carried over to the CBO, has a rank correlation of 0.87 with the ILO score (telework has 0.47); its mean goes from 0.28 in Q1 to 0.83 in Q5. The AI exposure score ranks Brazilian occupations almost as this index does. With this control, the estimated divergence falls by about half (from $-12.8\%$ to $-6.8\%$, 47\%, at all ages; from $-18.3\%$ to $-9.1\%$, 50\%, at ages 22 to 25) and loses significance, with very wide intervals ($-25.3\%$ to $+16.3\%$ at all ages); with digitalization and telework together, the point estimate is close to zero, with an interval from $-17.6\%$ to $+27.6\%$. The intervals admit both no residual divergence and one of 20\% or more. Under the fixed rule, a relevant part of the divergence tracks prior digitalization; collinearity prevents separating the three measures, and it does not allow one to say that AI exposure has no association of its own.
+
+\emph{Common support.} Among occupations in the same teleworkability band (five bands; the range of the score within each runs from 0.3 to 0.5), the association between score and hires is no longer negative: $+3.5\%$ per 0.1 of score at all ages and $+1.4\%$ at ages 22 to 25, not significant. This is a different estimand, not the Q5 versus Q1 contrast, and it imposes a linear relationship. The all-ages interval runs from $-1.2\%$ to $+8.3\%$: there is no detectable negative association in this specification, which is not the same as demonstrating no association.
+
+\emph{Composition.} Within cells of CNAE division by state, the divergence is larger ($-17.3\%$). In the accounting decomposition of the 15.8 points of growth difference, the part that occurs within cells is $-18.4$ points by section, $-16.0$ by region and $-21.1$ by schooling; composition works in the opposite direction. The largest contributions come from cleaners and production-line feeders, who pull Q1 up, and from telemarketing operators and systems analysts, who pull Q5 down.
+
+\emph{Rates with the period's stock.} With the fixed 2021 stock in the denominator, the ratio between the rates is, by construction, the same as that of the counts, and adds no evidence. Adding cumulative CAGED net hiring to the 2021 stock, the hiring rate falls in both groups (Q5: from 0.49 to 0.45 per contract; Q1: from 0.72 to 0.67), and the ratio between them barely changes; the separation rate stays stable in both. By this account, the divergence in hires tracks the faster growth of formal employment in Q1 (27\%, against 12\% in Q5), not a larger decline in the hiring rate. The stock built from cumulative net hiring, however, does not capture occupation changes within an active contract, depends on the anchoring date (2021 stock) and does not match PNAD, which counts people over other windows and in which Q5 formal workers grow relatively more; the four stock measures are different measures, and the comparison does not indicate the direction of the bias of any of them. The lower-turnover reading depends on the denominator and remains open.
+
+\emph{Out-of-sample prediction.} In RAIS, a linear trend fitted up to 2017 misses the 2018 and 2019 ratio by 0.07 to 0.18 log points, the same order of magnitude as the divergence. The extrapolation scenario of the previous subsection should be read with this imprecision. A simple cycle model (six annual changes, $R^2$ of 0.24) would predict a rise of 0.04 in the ratio during the P0 to P4 expansion, against the observed fall of 0.14; with so few points, it is only an indication.
+
+\emph{Credit and interest rates.} Amendment 3.6 tests whether the divergence is larger in the sectors most dependent on credit, which would indicate an interest-rate channel (the Selic rate went from 2\% in 2021 to 13.75\% in 2022). The measure is the sector's credit balance in December 2021~\cite{r24} divided by its value added in 2021~\cite{r25}, in twelve activities; it ranges from 0.04 (extractive industries and real estate) to 0.98 (electricity, gas and water). In the within-sector comparison, the divergence does not increase with credit dependence: the interaction coefficient is $+0.026$ per standard deviation (SE 0.031; $p = 0.40$) at all ages and $+0.028$ at ages 22 to 25. In sectors below the median dependence, the divergence is $-18.9\%$; in those above, $-11.4\%$, and the difference is not significant ($p = 0.16$). In both groups of sectors it grows from P1 to P4. Under the fixed rule, the measure gives no support to the credit channel; with only twelve activities, this does not rule it out.
+
+\emph{Inference and correspondence.} Q1 and Q5 hires are concentrated: of the 161 CBO families that inform the contrast, five account for 53\% of hires, and the effective number of families is 13.6. In practice, the intervals rest on few independent clusters. In the \emph{score bootstrap}, the effective number of families that weigh on the score lies between 2.6 and 5.0 depending on the age band; in this situation, the \emph{bootstrap} p-values are approximations sensitive to a few families, and the case of ages 14 to 17 shows the risk. For this reason, amendment 3.7 re-estimated the uncertainty of the main contrast by family \emph{bootstrap} (9,999 replications): the 95\% interval runs from $-22.4\%$ to $-3.5\%$ at all ages ($p = 0.010$) and from $-27.4\%$ to $-9.6\%$ at ages 22 to 25 ($p < 0.001$), slightly wider than the asymptotic one (standard error of 0.054, against 0.047). Removing one whole family at a time leaves the contrast between $-10.6\%$ and $-15.3\%$; those that move it most are cleaners (5143), telemarketing (4223), clerks (4110) and production feeders (7842). Declarations excluded later amount to 0.1\% to 0.25\% of hires, which makes the expected effect of not subtracting them from wages small. In Q5, 77\% of hires have an exact ISCO-08 correspondence and 16\% depend on the family prefix; in Q1, 96\% are exact.
+
+\subsection{Sensitivity to the cycle, calibrated before 2022}
+
+The low 2015 level and the relative fall of Q5 in the pandemic suggest that exposed occupations are more sensitive to the business cycle. Amendment 3.7 tests whether this sensitivity, learned only from data before ChatGPT, predicts the divergence. In monthly RAIS hires from 2015 to 2019 (and, as a variant, from 2015 to 2021), a model with occupation $\times$ month-of-year and calendar-month fixed effects estimates how much the Q5/Q1 ratio responds to the 12-month change in activity, measured by IBC-Br~\cite{r26} or by total hires. The sensitivity is positive and significant: when the economy accelerates, exposed occupations hire relatively more. The forecast for P0--P4 uses the deceleration observed between the two periods. Because the October 2026 IBC-Br is only released in December, the P4 mean of IBC-Br uses eleven months (Nov 2025 to Sep 2026); the P0 mean uses twelve. In the total-hires variant, the indicator includes the Q1 and Q5 hires themselves.
+
+The cycle model quantitatively reproduces a small fraction of the divergence (Table S5 of the supplementary material): from 10\% to 35\%, depending on the indicator and the window. The fraction reproduced by a forecast is not a causal decomposition, and the model's historical error is large. At all ages, it only reaches 65\% to 70\% when a trend estimated with the pandemic inside the window is added (at ages 22 to 25, 25\% and 28\%); without the pandemic, the same trend is positive and the forecast changes sign. In validation, the model estimated through 2019 gets the sign of the 2020 fall and of the 2021 recovery right, but predicts only a quarter to a half of the pandemic fall: the out-of-sample error is of the same order as the divergence to be explained. Under the fixed rule, the prior cyclical sensitivity, in this form, does not reproduce the divergence; validation shows, however, that a linear model underestimates responses to large shocks, and nonlinear dynamics of office work remain possible.
+
+\subsection{Replacement, expansion and the families that move the contrast}
+
+In CAGED, each group's hires equal separations plus net hiring. The change in hires from P0 to P4 thus decomposes into a separations component (accounting replacement) and a net-hiring component (net expansion). In Q1, hires grew 18.2\%: $+22.5$ points of replacement and $-4.3$ of expansion. In Q5, 2.4\%: $+11.4$ of replacement and $-9.0$ of expansion. Of the 15.8 points of difference, 11.1 (70\%) correspond to the separations component and 4.7 to net hiring. At ages 22 to 25, Q1 hires rose 7.6\% ($+12.4$ and $-4.7$) and Q5 hires fell 11.5\% ($-0.7$ and $-10.8$); the separations component accounts for 69\% of the difference between the groups, while the absolute Q5 fall in this band comes almost entirely from net hiring (10.8 of the 11.5 points). It is an accounting identity: it does not observe replaced vacancies or rehires and does not say why separations grew more in Q1.
+
+Table~\ref{tab:familias} shows the five families in each group with the most hires in P0. In Q1, cleaners (+32.3\%) and production-line feeders (+29.6\%) account for 65\% of the group's increase. In Q5, office assistants, 41\% of the group's hires, grew 5.6\%; telemarketing operators fell 17.3\% and systems analysts 23.0\%. At ages 22 to 25, the declines are larger: office assistants, $-9.4\%$; telemarketing, $-33.5\%$; systems analysts, $-21.2\%$. In the aggregate, therefore, the contrast combines strong growth in a few manual occupations with a slowdown in office occupations; at ages 22 to 25, there is an absolute decline in the main exposed families.
+
+\begin{table*}[tb]\caption{CLT hires in the five CBO families with the most hires in P0, in each group: hires in P0 and P4 (thousands), change and share of the group's change (\%). Because the total change in Q5 is small (+95 thousand hires), the shares of its families exceed 100\% or are negative. All ages.}\label{tab:familias}
+\begin{ruledtabular}
+\begin{tabular}{llrrrr}
+Group & Family (most frequent occupation) & P0 & P4 & Change & Share of change \\
+\colrule
+\input{tabelas_en/tab_familias}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Concentration, minimum wage, outsourcing and working from home}
+
+The analyses in this subsection come from amendments 3.8 and 3.9, written after the ninth and tenth review rounds, and are exploratory (Table~\ref{tab:e38}).
+
+\emph{Concentration.} In the aggregate, the divergence depends on few families. Removing the five Q1 families with the most hires (cleaners, production-line feeders, construction laborers, loaders and bricklayers) reduces it to $-6.0\%$ (n.s.); removing the five largest in Q5 does not ($-13.5\%$). Removed in order of influence, three families cut the contrast in half, and seven cancel it (37\% of hires). With equal weight per family, the all-ages divergence is $-2.4\%$ (n.s.). At ages 22 to 25, the pattern is more widespread: without the five largest families on each side, it stays at $-15.0\%$ (\emph{bootstrap} CI from $-26.6\%$ to $-1.7\%$); 15 families are needed to cancel it; with equal weight per family, $-9.6\%$ (CI from $-20.5\%$ to $+3.2\%$). Weighting occupations by the 2021 stock, rather than by P0 hires, increases the divergence ($-15.2\%$ and $-19.4\%$). This estimand is the mean of the growth factors of each group's occupations, weighted by contracts, and coincides exactly with a PPML of $y_{o,t}/y_{o,\mathrm{P0}}$ with the same fixed effects and these weights; occupations without hires in P0 are left out. By this estimand, it does not come from very high-turnover, low-employment occupations.
+
+\emph{Minimum wage and outsourcing.} The real increase in the minimum wage from 2023 raised entry wages in occupations where they are close to the floor, which may change the supply of candidates and turnover in these occupations and, through that channel, their hires. In the Novo CAGED microdata for P0 (amendment 3.9), 53\% of Q1 hires and 51\% of Q5 hires paid up to 1.25 minimum wages; exposure to the minimum is similar in both groups. Controlling for the share of hires up to 1.25 minimum wages, the divergence stays at $-13.2\%$ (and at $-13.4\%$ with the share up to 1.10). Among occupations in which more than half of hires paid up to 1.25 minimum wages, it is $-15.7\%$; in the others, $-10.8\%$ (p-value of 0.052 in that stratum; the difference between strata was not tested). At ages 22 to 25, $-18.3\%$ and $-17.7\%$, both significant. The checks with the share of hires near the minimum do not indicate that this mechanism explains a relevant part of the divergence, without excluding other effects of wage policy. Without hires in CNAE Section N (administrative services and outsourcing), it is $-11.2\%$.
+
+\emph{Working from home in practice.} PNAD Contínua asks where the person usually works. Among employees with a signed work card, 2.7\% worked in their own home in P0 (5.9\% in Q5 and 0.2\% in Q1; in P4, 5.5\% and 0.1\%). Carrying the PNAD occupation measure over to the CBO, 65\% of Q5 hires are in occupations in which fewer than 5\% of employees work from home, such as office assistants and administrative assistants. In these occupations, the divergence persists: $-10.5\%$ at all ages and $-14.7\%$ at ages 22 to 25. With the linear control for the share working from home and its change, it falls to $-6.1\%$ (n.s.), with the same extrapolation problem as the control for potential telework. In the same sample, the uncontrolled contrast is $-12.6\%$ ($-17.4\%$ at ages 22 to 25): with the control, the estimate falls by half and loses significance, and, under the rule of amendment 3.2, the reading is the same as for potential telework. The stratum of occupations with almost no work from home is a separate result, which shows the divergence also where working from home is rare; together, the two results do not allow one to say whether telework in practice explains the divergence. The measure does not capture hybrid arrangements that are mostly on-site.
+
+\emph{Common support and prediction.} Within three teleworkability bands, the two most exposed deciles had 3.6\% fewer hires than the others at all ages (CI from $-12.1\%$ to $+5.6\%$) and 5.5\% fewer at ages 22 to 25, not significant; with five bands, $-1.6\%$ and $-1.0\%$. In cross-validation by family, adding the ILO score to digitalization and telework does not reduce the prediction error for each occupation's hiring growth (it increases it by 1.5\%; with only Q1 and Q5 occupations, by 20.3\%, a sign of overfitting with few families). With these measures and this number of occupations, the score adds no detectable predictive power; the two results do not demonstrate that it has no association of its own.
+
+\emph{Formal stock: four measures.} The stock sources disagree. For the ratio between Q5 and Q1 formal stocks, cumulative CAGED net hiring gives $-11.8\%$ from P0 to P4; RAIS, $-4.9\%$ from 2021 to 2025 across all establishment sizes and $-3.1\%$ in establishments with 50 or more employees; and PNAD, $+4.5\%$ among formal workers from P0 to P4 and $+1.4\%$ (CI: $-3.3\%$ to $+6.3\%$) among private-sector employees with a signed work card. PNAD counts people, and CAGED and RAIS count contracts, over different windows. The transition to eSocial affects the RAIS comparison across years, and the diagnosis by establishment size (amendment 3.10) does not confirm that larger establishments were less affected: in 2022 and 2023, the excess of the RAIS stock change over CAGED net hiring averaged 6.1\% of the stock in establishments with 50 or more employees, against 2.7\% in smaller ones, and it differed between Q1 and Q5. The diagnosis is descriptive: establishment size comes from different dates in the two sources, and establishments that change stratum enter the residual. In larger establishments, the CLT stock grew 29.1\% in Q1 and 25.1\% in Q5 from 2021 to 2025, a fall in the ratio of about 0.8\% per year; from 2019 to 2021, the fall was 1.9\% per year, but it spans the pandemic (the ratio fell by about 6.3\% in 2020 and rose 2.7\% in 2021) and is not a trend. In short, the measures do not agree; in larger RAIS establishments and in PNAD, there is no sign of a relative job loss comparable to that in hires, but the RAIS break prevents a firm reading.
+
+\begin{table*}[tb]\caption{Exploratory analyses of amendments 3.8 and 3.9. Divergence in hires (Q5 relative to Q1, P0 to P4), in \%, with 95\% interval and p-value. In the first row, interval and p-value by clustered \emph{score bootstrap}; in the weighting and family-removal rows, interval by family \emph{bootstrap} and p-value from the \emph{bootstrap} standard error; in the others, PPML with errors clustered by family.}\label{tab:e38}
+\begin{ruledtabular}
+\begin{tabular}{lcrcr}
+Specification & All ages & $p$ & 22--25 & $p$ \\
+\colrule
+\input{tabelas_en/tab_e38}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Discussion}
+
+What the article establishes is a descriptive fact: since 2022, CLT hires grew less in occupations with greater potential exposure to AI than in less exposed ones, also within sectors, divisions and states. What it does not establish is the origin of this difference. The series suggests a decline before the release of ChatGPT; in the accounting decomposition, most of the difference lies in the separations component of the least exposed group and, in the aggregate, depends on the growth of a few families of manual occupations. The exposure score almost coincides with the index of the importance of computers prior to generative AI and with the possibility of telework; with these controls, the estimates become imprecise, with intervals that admit both no residual divergence and one of 20\% or more, and the score does not improve the prediction of each occupation's hiring growth. With these data, the association of AI exposure as such cannot be separated from these features. This limit belongs to the design; it is not one more robustness test.
+
+This limit is also a result. AI exposure indices are built from occupations' tasks, and the tasks that generative AI can perform (reading, writing, organizing information, serving customers by computer) are the same ones that, before it, defined digitized, teleworkable office work. In Brazil, where these occupations form a block well separated from manual and on-site occupations, the ILO index works almost as a measure of this divide. Studies that compare occupations by exposure, at least in Brazil, may be comparing the trajectories of these two kinds of work, which were already different before 2022. The open question is whether AI is changing the trajectory of these occupations or whether they already had a trajectory of their own, which is now read as an effect of AI. The tests in this article (prior linear trend, cycle, credit, minimum wage, outsourcing, composition, working from home) did not find a single explanation for the divergence, but neither can they separate it from the features that accompany exposure, and the monthly series does not support a reading centered on the release.
+
+\emph{Does the U.S. pattern appear in Brazil?} In part (Table~\ref{tab:eua}). As in the United States, the most exposed occupations hired relatively less, and, at ages 22 to 25, the decline comes from fewer net hires, not from more separations. Of the three patterns on which the U.S. reading rests, one recurs and two are weaker in the Brazilian data. Concentration among young workers is not confirmed: the estimated divergence also appears at ages 26 to 40 (significant up to age 30 with the \emph{score bootstrap}), and the direct test across ages is inconclusive for ages 22 to 25, without ruling out a relevant additional divergence in this band; for ages 26 to 30, it depends on the estimand. What remains open is whether there was an additional divergence among young workers and how large it was. The teleworkability control (amendment 3.2, exploratory), which barely changes the U.S. estimate, reduces the Brazilian one from $-18.3\%$ to $-8.2\%$ at ages 22 to 25, with little common support between the groups. Under an alternative ranking of occupations by AI usage per worker, with the U.S. study's division by employment, the Brazilian divergence in hires also appears ($-16.2\%$ at ages 22 to 25); the measure uses Brazilian weights, goes through crosswalks and leaves out occupations without recorded usage, and the similarity with the United States is one of direction. In both countries, a prior feature of occupations cuts the estimate in half: there, schooling; here, the index of the importance of computers. The caveats the authors record for the United States, prior trends and occupational features, weigh more heavily in the Brazilian data. The comparison requires care: the U.S. study measures the stock of employees in a sample of firms, and this one measures hires in the universe of CLT employment; the numbers are not directly comparable; what is compared are the responses of two different estimands to similar, but not identical, controls.
+
+\begin{table*}[tb]\caption{The patterns that support the reading of the U.S. study~\cite{r1} and what the Brazilian data show. United States: regression coefficients for the change in employment (stock) at ages 22 to 25, Q5 relative to Q1, Nov 2022 to Jun 2026, on a difference scale (Table 1 and sections 2 to 4 of the study). Brazil: relative change in the ratio of growth factors of hires at ages 22 to 25, Q5 relative to Q1, P0 to P4, unless otherwise indicated. The units are not directly comparable.}\label{tab:eua}
+\begin{ruledtabular}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{6.0cm}}
+Pattern & United States & Brazil \\
+\colrule
+Concentration among young workers & No comparable difference among experienced workers & Estimated divergence also at ages 26 to 40 (significant up to 30 with the \emph{bootstrap}); direct test inconclusive \\
+Telework control (amendment 3.2) & $-0.179$ without control; $-0.173$ with teleworkability; $-0.152$ with remote or hybrid work offered in job postings (Lambert and Schindler) & $-18.3\%$ without control; $-8.2\%$ with teleworkability (n.s.), with little common support \\
+Prior occupational feature & Schooling: $-0.18$ to $-0.09$ & Importance of computers (O*NET): $-18.3\%$ to $-9.1\%$ (n.s.) \\
+AI usage measure (Anthropic) & Usage per worker (usage share divided by employment): similar result & Usage per worker (amendment 3.11, exploratory): $-16.2\%$ (CI: $-25.9\%$ to $-5.2\%$), with other occupation groups and without occupations lacking recorded usage \\
+Channel among young workers & Rates: fewer hires, not more separations & Change in flows: lower net hiring, not more separations \\
+Channel in the aggregate & (not decomposed) & 70\% of the difference in the separations component (accounting identity) \\
+Prior trend & In Nov 2022, relative position back to the 2018--2019 level & Earlier decline suggested, of uncertain size \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+In Brazil, the occupations most exposed to AI are almost all office work that could be done from home, and, with public data, the two cannot be separated. There are two possible interpretations. In the first, the divergence reflects a cycle specific to office work after the pandemic (strong hiring in the base year, reorganization of remote work, high interest rates), unrelated to AI. In the second, which remains a hypothesis, AI affects tasks that also make an occupation teleworkable (reading, writing, organizing information), and the control removes part of what one wanted to measure. The data in this article do not decide between them. The replacement of CLT contracts by CNPJ arrangements, consistent with PNAD, is an additional explanation for part of the missing hires. In the counts, about 70\% of the divergence tracks the growth of separations in the least exposed group, and the stock sources disagree; in larger RAIS establishments and in PNAD, there is no relative job loss comparable to that in hires. This admits several explanations: firms filling fewer new vacancies because AI raised the productivity of those already employed; workers changing jobs less in a field where prospects have become uncertain; more turnover in manual occupations; or changes in these occupations unrelated to AI.
+
+The comparison with the literature depends on the design. Brynjolfsson, Chandar and Chen measure the stock of employees on payrolls, by age~\cite{r1}. Duque measures, in PNAD, the probability of being employed and earnings, with a predicted exposure for each person based on an ILO index, and finds estimated associations concentrated at ages 18 to 29~\cite{r14}. This article directly measures flows into and out of CLT employment, with a different cut of exposure (quintiles of occupations) and of age. The results do not contradict each other: a narrower entry door can reduce the employment probability of young people without reducing the aggregate formal stock of exposed occupations.
+
+Three patterns are consistent with a role for the technology, without proving it, and all of them also fit the office-work reading. The divergence is larger in large establishments, where adoption of digital tools tends to be faster; there, Q5 hires fell 20.6\%. It is larger among hires with a completed college degree, but this contrast comes mostly from Q1 growth from a small base, and the hypothesis that these hires fill the most exposed roles within each occupation is not observed. And, in an exploratory analysis, it is concentrated in occupations where AI use is more about automation than augmentation, the same pattern found in the United States~\cite{r1}.
+
+\textbf{Limitations:}
+\begin{itemize}
+\item The public microdata do not identify persons or firms; the comparison is between occupations within sectors, not within the same firm.
+\item Exposure is potential. There is no public measure of AI adoption by firm; the published sector statistics (PINTEC Semestral, which covers manufacturing with 100 or more employees, and TIC Empresas) do not reach most Q5 hires with the necessary detail, and were not used.
+\item The pre-release window is short and coincides with CAGED's coverage transition; the trend scenario does not rule out explanations that predate AI. The long RAIS window (2015 to 2021) gets around this limit but does not reach the base year: the 2022 RAIS has a coverage break, and the link between the two series depends on the 2020 and 2021 overlap. Individual transitions in the PNAD panel are left for future work.
+\item AI exposure, prior digitalization and teleworkability almost coincide in the extreme occupations; the design does not separate the three. Working from home in practice (PNAD) is rare, and the data do not allow one to say whether it explains the divergence; the measure does not capture hybrid arrangements; the PNAD telework supplement is left for future work.
+\item In Novo CAGED, almost all hires come with an unknown transaction type; fixed-term and open-ended contracts cannot be separated in hires.
+\item Q1 and Q5 hires are concentrated in few occupational families (effective number of 13.6; in the \emph{bootstrap} score, from 2.6 to 5.0 depending on the age band). In the aggregate, the divergence depends on five manual Q1 families; with equal weight per family, it is not significant. The p-values, asymptotic or by \emph{bootstrap}, assume independent families, and shocks common to families linked to the same activity would make them optimistic.
+\item The start date depends on the seasonal reference; with any reference, the series does not support a reading centered on the release.
+\item The 2025 ILO index is applied to the whole period, which assumes stable tasks within occupations and may incorporate post-2022 knowledge of what AI does.
+\item Apart from the main test, the sector comparison and the test across ages (pre-specified after the initial exploration), the analyses are exploratory; the credit channel was tested with only twelve activities, and professional experience (instead of age) was not tested.
+\item Simultaneous, uneven shocks across occupations (interest rates, apprenticeship, platform work, supply of graduates) may confound the comparison. Also not tested were the migration of customer service to other codes, to outsourcing outside Section N or to hiring as a legal entity; the change in the composition of entry cohorts (schooling, time since graduation); and the increase in short contracts, which raises flows without increasing the number of people hired. Not tested were the PNAD transitions panel, the supply of graduates (Higher Education Census), MEI and SLU openings and platform work.
+\item Hires and separations are contract transactions, not people; the same person may appear more than once. CAGED and PNAD have different coverage, and the formal stock implied by CAGED grows in the opposite direction to that of PNAD. Hiring wages describe who was hired, not the wage response of each worker.
+\item The result depends on how AI usage is computed: with the AEI usage share without division by employment, the divergence at ages 22 to 25 is $-2.6\%$, not significant; with usage per worker, as in the U.S. study, $-16.2\%$, and with observed exposure, $-21.2\%$. The usage measures form occupation groups that differ from the ILO ones, and the employment used in the division is that of the United States.
+\item The cycle model with IBC-Br uses eleven months in P4, because the October 2026 figure had not been released.
+\item The direct tests across breakdowns and the comparison between automation and augmentation were done after the protocol freeze and are exploratory.
+\item In the initial exploration, before the frozen protocol, an indexing error produced estimates with no divergence; the error is described in the repository and does not affect the definitive run, whose identity with the ratio of totals was verified.
+\end{itemize}
+
+\section{Conclusions}
+
+\begin{itemize}
+\item The U.S. pattern appears in Brazil only in part: the most exposed occupations hired relatively less, also under an exploratory ranking by AI usage per worker built as in the U.S. study, but two features that support the U.S. reading are not confirmed. The direct test does not show a larger divergence among young workers than among adults, although it does not rule one out, and the estimate falls with the teleworkability control, with little common support.
+\item Descriptive fact: between Nov 2021--Oct 2022 and Nov 2025--Oct 2026, CLT hires grew 18.2\% in the occupations least exposed to generative AI and 2.4\% in the most exposed, a divergence of 13.4\% (95\% CI by \emph{score bootstrap}: 3.9\% to 22.5\%); at ages 22 to 25, 17.8\%, with an absolute decline of 11.5\% in the most exposed (6.2\% per inhabitant of the age band). At ages 14 to 17, the divergence is positive, but it depends on a single family (office clerks and administrative assistants) and is not treated as significant.
+\item About 70\% of the difference tracks the separations component, which grew much more in the least exposed group; it is an accounting identity, consistent with more replacement hiring, which the data do not observe directly.
+\item In the aggregate, the divergence depends on the growth of a few families of manual Q1 occupations; at ages 22 to 25, it is more widespread, with an absolute decline in the main exposed families.
+\item The monthly series suggests a decline before the release of ChatGPT, of uncertain size and dependent on the seasonal reference; the divergence keeps deepening after late 2022. Later persistence is not, by itself, evidence of AI.
+\item The divergence appears within sectors, CNAE divisions and states, without CNAE Section N (administrative services and outsourcing), with stock weights, against another reference group and with AEI usage per worker; only with the usage share without division by employment is it not significant.
+\item In Brazil, AI exposure almost coincides with an index of the importance of computers prior to generative AI and with the possibility of telework; the study identifies a contrast between occupational profiles, not an association of AI exposure as such. AI exposure indices may be measuring occupational features that predate the technology itself.
+\item The formal stock measures disagree with one another; in larger RAIS establishments and in PNAD, there is no relative job loss comparable to that in hires, but the RAIS break prevents a firm reading.
+\item A cycle model calibrated before 2022 reproduces 10\% to 35\% of the divergence without a trend (with a trend estimated including the pandemic, 65\% to 70\% at all ages, and forecasts of the opposite sign without the pandemic), with a large historical error. In the checks performed, neither credit dependence (twelve activities) nor the share of hires near the minimum wage explains a relevant part of it, without excluding other channels.
+\item The study documents divergence among young workers but does not show that it is more intense in this age band: the direct test is inconclusive for ages 22 to 25, and the conclusion for ages 26 to 30 depends on the estimand.
+\end{itemize}
+
+\section*{Transparency note and use of artificial intelligence}
+The author defined the question, approved each protocol decision and is responsible for the content. The code, the estimates and the first draft were produced with assistance from Claude (Anthropic, Opus 5.5 model), which also produced this translation from the Portuguese original. The protocol went through four rounds of methodological review with AI support (GPT 6.2 Sol Medium model), and the article through a fifth and a sixth round with the same model (the sixth, requested as a blind reading, was carried out in the same conversation as the previous ones and is not independent), through a seventh, an eighth and a ninth, blind (GPT 6.2, in temporary conversations, with only the article and the protocol), and through a tenth, also blind (Gemini Neon, high effort, with the same request), followed by an addendum in which the two models discussed each other's reviews, and through an eleventh, a twelfth, a thirteenth and a fourteenth, blind (Claude Opus 5.5, medium effort; GPT 6.2; GPT 6.2 Sol, medium effort, in the last two), with the article, the protocol and the supplementary material; Claude's review recorded that it is not independent of the model used in the drafting; there was no assessment by independent human reviewers. The author is a lawyer and writes in a personal capacity; the text does not represent any institution.
+
+\section*{Data and code availability}
+Code, protocol (versions 1 to 3.1, consolidated version 3.11 and amendments 3.2 to 3.11), results appendix, reviews, freeze manifest with the SHA-256 of each input, correspondence tables and results: \url{https://github.com/willianwistuba/ia-trabalho-br}. The Novo CAGED, RAIS and PNAD Contínua microdata, already converted, are in the releases of the same repository; the original sources are public~\cite{r6,r7,r9}. The protocol and the supplementary material are in Portuguese.
+
+\section*{Conflict of interest}
+The author declares no conflicts of interest. The work received no funding. This article has not been peer reviewed.
+
+\section*{How to cite}
+{\small CUNHA, Willian Wistuba Melo da. Occupations exposed to generative AI and formal employment in Brazil: hires and separations from 2022 to 2026. Research article, 10 Dec. 2026. Available at: \url{https://github.com/willianwistuba/ia-trabalho-br}.}
+
+\begin{thebibliography}{99}
+\bibitem{r1} E. Brynjolfsson, B. Chandar and R. Chen, \emph{Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence}, Stanford Digital Economy Lab (August 2026 version). \href{https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf}{\nolinkurl{digitaleconomy.stanford.edu}}
+\bibitem{r14} D. Duque, Inteligência artificial generativa e mercado de trabalho no Brasil: evidências iniciais sobre ocupação e renda, Blog do Ibre, FGV (Apr. 27, 2026). \href{https://blogdoibre.fgv.br/posts/inteligencia-artificial-generativa-e-mercado-de-trabalho-no-brasil-evidencias-iniciais-sobre}{\nolinkurl{blogdoibre.fgv.br}}
+\bibitem{r15} D. Acemoglu, D. Autor, J. Hazell and P. Restrepo, Artificial intelligence and jobs: evidence from online vacancies, J.\ Labor Econ.\ \textbf{40}, S293 (2022). \href{https://doi.org/10.1086/718327}{\nolinkurl{doi.org/10.1086/718327}}
+\bibitem{r16} A. Humlum and E. Vestergaard, Large Language Models, Small Labor Market Effects, NBER Working Paper 33777 (2025 version). \href{https://doi.org/10.3386/w33777}{\nolinkurl{doi.org/10.3386/w33777}}
+\bibitem{r19} A. Humlum and E. Vestergaard, Still waters, rapid currents: early labor market transformation under generative AI, Brookings (Oct. 6, 2026). \href{https://www.brookings.edu/articles/still-waters-rapid-currents-early-labor-market-transformation-under-generative-ai/}{\nolinkurl{brookings.edu}}
+\bibitem{r20} M. Gimbel, M. Kinder, J. Kendall and M. Lee, Evaluating the Impact of AI on the Labor Market: Current State of Affairs, The Budget Lab at Yale (Oct. 1, 2025). \href{https://budgetlab.yale.edu/research/evaluating-impact-ai-labor-market-current-state-affairs}{\nolinkurl{budgetlab.yale.edu}}
+\bibitem{r21} F. de Holanda Barbosa Filho, J. Feijó and P. Peruchetti, Inteligência artificial e mercado de trabalho, Blog do Ibre, FGV (Feb. 5, 2026). \href{https://blogdoibre.fgv.br/posts/inteligencia-artificial-e-mercado-de-trabalho-0}{\nolinkurl{blogdoibre.fgv.br}}
+\bibitem{r6} Ministry of Labor and Employment (Brazil), Novo CAGED microdata, PDET. \href{https://pdet.mte.gov.br/microdados-rais-e-caged}{\nolinkurl{pdet.mte.gov.br}}
+\bibitem{r7} Ministry of Labor and Employment (Brazil), RAIS microdata (employment contracts), PDET. \href{https://pdet.mte.gov.br/microdados-rais-e-caged}{\nolinkurl{pdet.mte.gov.br}}
+\bibitem{r8} Ministry of Labor and Employment (Brazil), RAIS 2022: aumento de cobertura e consequências para a série histórica (2023). \href{https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/estatisticas-trabalho/rais/rais-2022/apresentacao_rais-2022_nota_tecnica.pdf}{\nolinkurl{gov.br/trabalho-e-emprego}}
+\bibitem{r9} IBGE, Pesquisa Nacional por Amostra de Domicílios Contínua, quarterly microdata. \href{https://ftp.ibge.gov.br/Trabalho_e_Rendimento/Pesquisa_Nacional_por_Amostra_de_Domicilios_continua/}{\nolinkurl{ftp.ibge.gov.br}}
+\bibitem{r2} P. Gmyrek, J. Berg, K. Kamiński, F. Konopczyński, A. Ładna, B. Nafradi, K. Rosłaniec and M. Troszyński, \emph{Generative AI and Jobs: A Refined Global Index of Occupational Exposure}, ILO Working Paper 140 (ILO, Geneva, 2025). \href{https://www.ilo.org/sites/default/files/2025-05/WP140_web.pdf}{\nolinkurl{ilo.org}}
+\bibitem{r3} T. Eloundou, S. Manning, P. Mishkin and D. Rock, GPTs are GPTs: Labor market impact potential of LLMs, Science \textbf{384}, 1306 (2024). \href{https://doi.org/10.1126/science.adj0998}{\nolinkurl{doi.org/10.1126/science.adj0998}}
+\bibitem{r4} K. Handa \emph{et al.}, Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations, arXiv:2503.04761 (2025); data at \href{https://huggingface.co/datasets/Anthropic/EconomicIndex}{\nolinkurl{huggingface.co/datasets/Anthropic/EconomicIndex}}
+\bibitem{r5} H. B. G. Ganzeboom and D. J. Treiman, \emph{International Stratification and Mobility File: Conversion Tools}. \href{http://www.harryganzeboom.nl/ismf/index.htm}{\nolinkurl{harryganzeboom.nl/ismf}}
+\bibitem{r17} V. M. Peixoto, \emph{ocupacoesBR}: conversions between Brazilian and international occupational classifications, R package version 0.8.2 (CRAN). \href{https://cran.r-project.org/package=ocupacoesBR}{\nolinkurl{cran.r-project.org/package=ocupacoesBR}}
+\bibitem{r10} J. M. C. Santos Silva and S. Tenreyro, The log of gravity, Rev.\ Econ.\ Stat.\ \textbf{88}, 641 (2006). \href{https://doi.org/10.1162/rest.88.4.641}{\nolinkurl{doi.org/10.1162/rest.88.4.641}}
+\bibitem{r18} A. Fischer \emph{et al.}, \emph{pyfixest}: fast estimation of fixed-effects models in Python. \href{https://github.com/py-econometrics/pyfixest}{\nolinkurl{github.com/py-econometrics/pyfixest}}
+\bibitem{r27} P. Kline and A. Santos, A score based approach to wild bootstrap inference, J.\ Econom.\ Methods \textbf{1}, 23 (2012). \href{https://doi.org/10.1515/2156-6674.1006}{\nolinkurl{doi.org/10.1515/2156-6674.1006}}
+\bibitem{r11} S. Holm, A simple sequentially rejective multiple test procedure, Scand.\ J.\ Stat.\ \textbf{6}, 65 (1979).
+\bibitem{r12} D. Lakens, Equivalence tests, Soc.\ Psychol.\ Personal.\ Sci.\ \textbf{8}, 355 (2017). \href{https://doi.org/10.1177/1948550617697177}{\nolinkurl{doi.org/10.1177/1948550617697177}}
+\bibitem{r13} J. Roth, Pretest with caution: event-study estimates after testing for parallel trends, Am.\ Econ.\ Rev.\ Insights \textbf{4}, 305 (2022). \href{https://doi.org/10.1257/aeri.20210236}{\nolinkurl{doi.org/10.1257/aeri.20210236}}
+\bibitem{r22} J. I. Dingel and B. Neiman, How many jobs can be done at home?, J.\ Public Econ.\ \textbf{189}, 104235 (2020). \href{https://doi.org/10.1016/j.jpubeco.2020.104235}{\nolinkurl{doi.org/10.1016/j.jpubeco.2020.104235}}
+\bibitem{r23} National Center for O*NET Development, O*NET 25.0 Database, Work Activities (Aug. 2020). \href{https://www.onetcenter.org/db_releases.html}{\nolinkurl{onetcenter.org/db_releases.html}}
+\bibitem{r24} Banco Central do Brasil, Credit operations balance by economic activity, Time Series Management System (SGS). \href{https://www3.bcb.gov.br/sgspub/}{\nolinkurl{www3.bcb.gov.br/sgspub}}
+\bibitem{r25} IBGE, Quarterly National Accounts, SIDRA table 1846. \href{https://sidra.ibge.gov.br/tabela/1846}{\nolinkurl{sidra.ibge.gov.br/tabela/1846}}
+\bibitem{r26} Banco Central do Brasil, Central Bank Economic Activity Index (IBC-Br), SGS series 24363. \href{https://www3.bcb.gov.br/sgspub/}{\nolinkurl{www3.bcb.gov.br/sgspub}}
+\bibitem{r28} Anthropic, Labor market impacts of AI: A new measure and early evidence (Mar. 5, 2026). \href{https://www.anthropic.com/research/labor-market-impacts}{\nolinkurl{anthropic.com/research/labor-market-impacts}}
+\bibitem{r29} U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, national estimates, May 2024. \href{https://www.bls.gov/oes/tables.htm}{\nolinkurl{bls.gov/oes/tables.htm}}
+\end{thebibliography}
+\end{document}

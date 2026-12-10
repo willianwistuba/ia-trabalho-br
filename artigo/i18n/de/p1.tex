@@ -1,0 +1,119 @@
+\documentclass[aps,pre,twocolumn,nofootinbib,floatfix,preprintnumbers,10pt]{revtex4-2}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{textcomp}
+\usepackage[ngerman]{babel}
+\usepackage{mathptmx}\usepackage{amsmath,amssymb}\usepackage{microtype}\usepackage{array}\usepackage{graphicx}
+\usepackage{xcolor}\definecolor{fraccent}{HTML}{1D3FD8}\definecolor{frhot}{HTML}{E8480C}\definecolor{frink}{HTML}{111318}
+\usepackage{pgfplots}\pgfplotsset{compat=1.16}\usetikzlibrary{babel}
+\usepackage{hyperref}\usepackage{orcidlink}
+\hypersetup{colorlinks=true,urlcolor=fraccent,linkcolor=fraccent,citecolor=fraccent,
+  pdfauthor={Willian Wistuba Melo da Cunha},pdftitle={Gegenüber generativer KI exponierte Berufe und formelle Beschäftigung in Brasilien: Einstellungen und Abgänge von 2022 bis 2026},
+  pdfkeywords={generative künstliche Intelligenz; Arbeitsmarkt; Novo CAGED; berufliche Exposition; Digitalisierung; Telearbeit},pdflang={de}}
+\AtBeginDocument{\renewcommand{\figurename}{Abb.}\renewcommand{\tablename}{Tabelle}%
+  \renewcommand{\refname}{Literatur}\renewcommand{\abstractname}{Zusammenfassung}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\preprint{Forschungsartikel}
+\title{Gegenüber generativer KI exponierte Berufe und formelle Beschäftigung in Brasilien:\\ Einstellungen und Abgänge von 2022 bis 2026}
+\author{Willian Wistuba Melo da Cunha\,\orcidlink{0009-0008-2875-6607}}
+\affiliation{Eigenständige Forschung, ohne institutionelle Anbindung}
+
+\begin{abstract}
+Eine Stanford-Studie mit US-Lohnabrechnungsdaten hält ihre Ergebnisse für vereinbar mit der Hypothese, dass generative künstliche Intelligenz begonnen hat, die Beschäftigung junger Menschen in den am stärksten exponierten Berufen zu beeinflussen. Dieser Artikel prüft, ob dasselbe Muster in der formellen Beschäftigung Brasiliens auftritt, anhand von Novo CAGED, RAIS und PNAD Contínua. Die Studie ist deskriptiv: Sie vergleicht Berufe nach dem Index der potenziellen Exposition der ILO und misst nicht die Einführung von KI. Zwischen Nov.\ 2021--\allowbreak{}Okt.\ 2022 und Nov.\ 2025--\allowbreak{}Okt.\ 2026 stiegen die Einstellungen im am wenigsten exponierten Quintil um 18,2\% und im am stärksten exponierten um 2,4\%, eine Divergenz von 13,4\%; bei den 22- bis 25-Jährigen von 17,8\%. Die Intervalle hängen an wenigen Berufsfamilien und setzen unabhängige Familien voraus (95\%-KI für die Gesamtheit per geclustertem \emph{Score-Bootstrap}: 3,9\% bis 22,5\%). Das Muster tritt auf, auch bei einer alternativen Ordnung der Berufe nach der KI-Nutzung je Beschäftigten, die wie in der US-Studie konstruiert ist ($-16{,}2\%$ bei 22 bis 25 Jahren, in einer explorativen Analyse), doch zwei Merkmale, die die US-Lesart stützen, bestätigen sich nicht: Der direkte Test zeigt keine größere Divergenz bei Jungen als bei Erwachsenen, schließt sie aber nicht aus, und die Schätzung halbiert sich oder sinkt stärker, wenn für die Telearbeitsfähigkeit kontrolliert wird, die wenig gemeinsamen Träger hat. Etwa 70\% der Differenz folgen der Abgangskomponente: In der am wenigsten exponierten Gruppe wuchsen die Einstellungen zusammen mit den Abgängen, was mit mehr Ersatzeinstellungen vereinbar ist. Im Aggregat erklären wenige Familien manueller Berufe einen Großteil der Differenz. Die Monatsreihe deutet darauf hin, dass die Divergenz vor der Veröffentlichung von ChatGPT begann, und der Expositionsindex ordnet die Berufe fast so wie ein in den USA vor der generativen KI gemessener Index der Bedeutung des Computers bei der Arbeit (Korrelation von 0,87). Die Maße des formellen Beschäftigungsbestands weichen voneinander ab und zeigen in den größeren Betrieben und in der PNAD keinen relativen Beschäftigungsverlust, der dem bei den Einstellungen vergleichbar wäre. Die brasilianischen Daten erlauben es nicht, die Divergenz der generativen KI zuzuschreiben, und KI-Expositionsindizes könnten Merkmale messen, die älter sind als die Technologie selbst.
+\\[4pt]\noindent\textbf{Schlüsselwörter:} generative künstliche Intelligenz; Arbeitsmarkt; Novo CAGED; berufliche Exposition; Digitalisierung; Telearbeit.
+\\[2pt]\noindent\textbf{ORCID:} \href{https://orcid.org/0009-0008-2875-6607}{0009-0008-2875-6607}
+\\[2pt]\noindent\textbf{Kontakt:} \href{mailto:willian.wistuba@gmail.com}{willian.wistuba@gmail.com}
+\\[2pt]\noindent\textbf{Veröffentlicht:} 10.~Dezember 2026. Version 1. Nicht begutachtet. Aus dem portugiesischen Original übersetzt.
+\\[2pt]\noindent\textbf{Code und Daten:} \href{https://github.com/willianwistuba/ia-trabalho-br}{github.com/willianwistuba/ia-trabalho-br}
+\end{abstract}
+\maketitle
+
+\section{Einleitung}
+
+Die Verbreitung der Sprachmodelle seit Ende 2022 hat eine alte Frage der Arbeitsökonomik neu eröffnet: Ersetzt Technologie Arbeitskräfte, oder verändert sie die Art, wie sie arbeiten? Mit US-Lohnabrechnungsdaten dokumentieren Brynjolfsson, Chandar und Chen, dass die Beschäftigung der 22- bis 25-Jährigen in den gegenüber generativer KI am stärksten exponierten Berufen um 19\% unter dem Niveau liegt, das sie erreicht hätte, wenn sie der ihrer weniger exponierten Kollegen gefolgt wäre, ohne vergleichbaren Unterschied bei den Erfahreneren, und dass sich der Rückgang auf Berufe konzentriert, in denen die KI-Nutzung zur Automatisierung neigt~\cite{r1}. Die Autoren stellen diese Fakten als deskriptive Indikatoren und nicht als kausale Schätzungen dar und schließen, dass sie mit der Hypothese vereinbar sind, dass generative KI begonnen hat, die Beschäftigung von Berufseinsteigern zu beeinflussen~\cite[S.~31]{r1}. Die Studie selbst verzeichnet die öffentliche Sorge, die dieser Frage Gewicht gibt, nämlich dass KI Berufseinsteiger ersetzen könnte~\cite[S.~2]{r1}, und hält fest, dass die idealen Daten für ihre Untersuchung hochfrequente Mikrodaten der gesamten Beschäftigung mit Alter und Beruf wären~\cite[S.~29]{r1}. Die US-Lesart stützt sich auf drei Muster: Die Differenz konzentriert sich auf junge Beschäftigte, und die Erfahrenen dienen als Vergleichsgruppe; sie übersteht die Kontrolle für Telearbeit; und sie zeigt sich auch mit Maßen der tatsächlichen KI-Nutzung. In Brasilien schätzte Duque im Blog do Ibre (FGV) mit der PNAD Contínua von 2022 bis 2025 einen Rückgang der Beschäftigungswahrscheinlichkeit und des Einkommens, konzentriert auf die 18- bis 29-Jährigen, ausgehend von der vorhergesagten Exposition jeder Person~\cite{r14}.
+
+Die internationale Evidenz ist gemischt. Mit Stellenanzeigen stellten Acemoglu, Autor, Hazell und Restrepo fest, dass KI-exponierte Betriebe die ausgeschriebenen Stellen in Funktionen ohne KI-Bezug verringerten, ohne nachweisbaren aggregierten Effekt auf Berufsebene im Zeitraum und Design ihrer Studie~\cite{r15}. Mit dänischen Verwaltungsdaten, verknüpft mit Erhebungen zur Einführung, schätzten Humlum und Vestergaard präzise Nulleffekte auf Löhne und Arbeitsstunden~\cite{r16} und beobachteten, dass Unternehmen, die Chatbots einführten, den Rückgang der Einstiegsstellen in exponierten Berufen nicht erklären~\cite{r19}. In den USA fand das Monitoring des Budget Lab in Yale bis Oktober 2025 keinen Zusammenhang zwischen Expositionsmaßen und Veränderungen auf dem aggregierten Arbeitsmarkt~\cite{r20}. In Brasilien maßen Barbosa Filho, Feijó und Peruchetti die potenzielle Exposition der Berufe mit dem ILO-Index~\cite{r21}.
+
+Die Studien aus Stanford und vom Ibre messen anderes als diese Arbeit. Die US-Studie verfolgt den Bestand an Beschäftigten in Lohnabrechnungen; die des Ibre den Erwerbsstatus und das Einkommen von Personen in der Haushaltserhebung. Für die formelle Beschäftigung kommt Novo CAGED den Daten nahe, die die US-Studie als ideal beschreibt: Es erfasst \emph{jede} Einstellung und \emph{jeden} Abgang formell (nach CLT) Beschäftigter, Monat für Monat, mit Beruf, Alter und Art des Abgangs. Es erlaubt, Zu- und Abgänge der formellen Beschäftigung direkt zu beobachten. Eine motivierende Hypothese, keine Prämisse, ist, dass sich ein Effekt auf die Jüngsten zuerst bei den Einstellungen zeigen würde; KI kann auch erfahrene Beschäftigte oder die Zusammensetzung der Tätigkeiten betreffen. Die Verfügbarkeit eines Werkzeugs (die Veröffentlichung von ChatGPT) ist auch nicht gleichbedeutend mit seiner Einführung durch Unternehmen oder der Intensität seiner Nutzung. Einstellungen sind Vorgänge, keine Personen: Dieselbe Person kann mehrmals im Jahr eingestellt werden.
+
+Dieser Artikel prüft, ob das US-Muster in Brasilien auftritt und ob sich die drei Muster, die jene Lesart stützen, hier wiederholen. Die im Protokoll vor der endgültigen Auswertung festgelegte Frage lautet: Entwickelten sich zwischen 2022 und 2026 die formellen (CLT-)Einstellungen in Berufen mit höherer potenzieller Exposition gegenüber generativer KI in Brasilien anders als die Einstellungen in weniger exponierten Berufen? War dieser Unterschied bei jungen Beschäftigten größer, und zeigt er sich auch in Vergleichen innerhalb desselben Sektors?
+
+\section{Daten und Maße}
+
+\subsection{Quellen}
+
+Die Hauptergebnisgröße sind die Einstellungen in Novo CAGED~\cite{r6}, von Jan.\ 2020 bis Okt.\ 2026, nach Bezugsmonat des Vorgangs (fristgerechte und verspätete Meldungen werden addiert, stornierte abgezogen). Der Nettozugang im Nov.\ 2022 reproduziert die vom Arbeitsministerium veröffentlichte Zahl ($+135.495$). Die RAIS~\cite{r7} liefert die Gewichte der Expositionsgruppen (aktive CLT-Beschäftigungsverhältnisse am 31.12.2021) und eine ergänzende Bestandsanalyse. Die RAIS-Reihe hat 2022 und 2023 einen Erfassungsbruch, als kleine Unternehmen zum eSocial wechselten~\cite{r8}; deshalb dient sie nicht als Hauptergebnisgröße. Die PNAD Contínua~\cite{r9} (2019Q1 bis 2026Q3) erfasst informell Beschäftigte und Selbstständige.
+
+\begin{table}[tb]\caption{Was jede Quelle beobachtet und was sie stützt.}\label{tab:est}
+\begin{ruledtabular}
+\begin{tabular}{lll}
+Quelle & Einheit & Stützt \\
+\colrule
+Novo CAGED & Vorgang & Zu- und Abgänge \\
+RAIS & Verhältnis & Gewichte; Zugänge bis 2021 \\
+PNAD Contínua & Person (Stichpr.) & Erwerbstätige; CNPJ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Keine der drei Quellen misst die Einführung von KI, und keine verfolgt in den öffentlichen Mikrodaten dieselbe Person oder dasselbe Unternehmen über die Zeit (Tabelle~\ref{tab:est}).
+
+\subsection{KI-Exposition}
+
+Das Hauptmaß ist die mittlere Expositionsnote des ILO-Index von 2025, nach ISCO-08-Berufsgattung~\cite{r2}. Die Note ist der Mittelwert der Expositionsnoten der Tätigkeiten des Berufs und kein Anteil automatisierbarer Tätigkeiten: Sie ist ein Merkmal des Berufs und kein Maß für die Nutzung der Technologie. Zum Vergleich mit der US-Studie werden auch das $\beta$-Maß von Eloundou et al.~\cite{r3} und die beobachtete Nutzung im Anthropic Economic Index (AEI)~\cite{r4} verwendet. Die Änderung 3.11 konstruiert zudem das Nutzungsmaß im Format der US-Studie, indem der Anteil der Gespräche durch die Beschäftigung jedes Berufs in den USA geteilt wird (OEWS, Mai 2024)~\cite{r29}. Ein viertes Anthropic-Maß, die beobachtete Exposition, das die theoretische Leistungsfähigkeit der Modelle mit der beruflichen Nutzung von Claude verbindet und Automatisierungsnutzungen stärker gewichtet~\cite{r28}, wurde seit der ersten Datenerhebung berechnet und unter den Sensitivitätsanalysen berichtet, war aber im Protokoll nicht vorgesehen. Die Maße stimmen überein: Die beschäftigungsgewichtete Rangkorrelation zwischen ILO und Eloundou beträgt 0,86; zwischen den vier Maßen der Version 3.1 0,78 bis 0,86.
+
+\subsection{Von der CBO zur ISCO-08}
+
+Die offizielle Umsteigetabelle des Arbeitsministeriums (CBO 2002 zu ISCO-88) und die Brücke von Ganzeboom und Treiman (ISCO-88 zu ISCO-08)~\cite{r5,r17} decken 94,3\% der CLT-Beschäftigungsverhältnisse von 2021 ab. Die Tabelle stammt von 2002, und die CBO erhielt danach neue Familien: Lehrkräfte der Sekundarstufe II, Busfahrer, Schulaufsichten und andere. Für 93 Berufe wurde eine ergänzende Zuordnung erstellt, Beruf für Beruf gegen die offiziellen Titel der CBO und der ISCO-08 geprüft, und fünf Verpackungsberufe, deren Brücke in einer Gruppe ohne ILO-Note endete, wurden korrigiert. Die endgültige Abdeckung beträgt 99,50\% der 40,18 Millionen CLT-Verhältnisse (Tabelle~\ref{tab:cob}). Eine automatische Regel (der häufigste ISCO-08-Code in der CBO-Untergruppe) wurde getestet und für die Hauptanalyse verworfen: Bei Berufen mit bekannter Zuordnung weist sie 32\% der Verhältnisse das falsche Quintil zu.
+
+\begin{table}[tb]\caption{Abdeckung der Zuordnung CBO 2002 zu ISCO-08, in am 31.12.2021 aktiven CLT-Beschäftigungsverhältnissen (RAIS).}\label{tab:cob}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Ebene & Verhältnisse & \% \\
+\colrule
+Offizielle Tabelle, exakter Beruf & 31.386.368 & 78,11 \\
+CBO-Präfixe (Familie und Untergruppen) & 6.519.270 & 16,22 \\
+Korrektur von Zielen ohne Note & 243.674 & 0,61 \\
+Ergänzende Zuordnung & 1.831.908 & 4,56 \\
+\textbf{Mit Expositionsnote} & \textbf{39.981.220} & \textbf{99,50} \\
+Ohne Zuordnung & 200.510 & 0,50 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Gruppen, Altersgruppen und Zeiträume}
+
+Die Berufe werden nach der ILO-Note geordnet und in fünf Gruppen mit jeweils etwa 20\% der CLT-Verhältnisse von 2021 geteilt (19,4\% bis 20,9\%). Berufe mit gleicher Note bleiben in derselben Gruppe. Das Quintil 1 (Q1) umfasst unter den größten Berufen Reinigungskräfte, Maschinenbeschicker in der Produktion und Bauhilfsarbeiter; das Quintil 5 (Q5) Bürohilfskräfte, Verwaltungsassistenten, Empfangskräfte und Telefonverkäufer. Die Altersgruppen reichen von 14--17 bis 50 Jahre und älter (acht Gruppen). Die Daten werden in 12-Monats-Blöcken von November bis Oktober summiert: P0 (Nov.\ 2021 bis Okt.\ 2022) ist die Basis, das letzte Jahr vor ChatGPT; P4 (Nov.\ 2025 bis Okt.\ 2026) ist der Zeitraum des Haupttests.
+
+\section{Methode}
+
+\subsection{Modell und Interpretation des Koeffizienten}
+
+Für jede Altersgruppe wird per Poisson-Pseudo-Maximum-Likelihood mit fixen Effekten (PPML)~\cite{r10,r18} das Modell
+\begin{equation}
+\mathbb{E}[y_{o,t}] = \exp\Big(\alpha_o + \gamma_t + \sum_{q=2}^{5}\sum_{t\neq \mathrm{P0}} \beta_{q,t}\, \mathbb{1}\{q(o)=q\}\,\mathbb{1}\{t\}\Big)
+\end{equation}
+geschätzt, wobei $y_{o,t}$ die Einstellungen im Beruf $o$ im Zeitraum $t$ sind. Bei vollständigen Interaktionen und balanciertem Panel reproduziert der interessierende Koeffizient exakt das Wachstumsverhältnis der Summen:
+\begin{equation}
+e^{\hat\beta_{5,\mathrm{P4}}} = \frac{A_{5,\mathrm{P4}}/A_{5,\mathrm{P0}}}{A_{1,\mathrm{P4}}/A_{1,\mathrm{P0}}}.
+\end{equation}
+Diese Gleichheit wurde in allen Schätzungen geprüft. Das nationale Modell passt also nichts an: Es reproduziert den Kontrast der Summen und fügt die Inferenz hinzu, mit nach CBO-Familie geclusterten Fehlern. Die Stichprobe umfasst 560 Familien (das Protokoll nennt 621, alle mit Beschäftigung im Jahr 2021), aber nur die 161 mit Berufen aus Q1 oder Q5 tragen zum Kontrast bei, weil die Quintile 2 bis 4 eigene Interaktionen haben. Da CAGED ein nahezu vollständiges Register ist, messen die Intervalle keinen Stichprobenfehler: Sie drücken die Variation der Schocks zwischen Berufsfamilien aus, die als Stichprobe möglicher Verläufe behandelt werden. Der beobachtete Kontrast ist eine Statistik der registrierten Grundgesamtheit und hat keinen Stichprobenfehler. Die Intervalle setzen ein Modell voraus, in dem jede Berufsfamilie eigene, zwischen Familien unabhängige Schocks erhält, und sind als inferenzielle Sensitivität gegenüber diesem Modell zu lesen, nicht als Verallgemeinerung auf eine größere Grundgesamtheit; bei einer effektiven Zahl von 13,6 Familien beruhen sie auf wenigen Einheiten; die Spezifikationsunsicherheit (Expositionsmaß, Kontrollen, Zeitfenster) wird gesondert in den Robustheitsabschnitten behandelt. Ein kleiner p-Wert besagt, dass die Divergenz im Verhältnis zu dieser Variation groß ist, nicht, dass KI sie verursacht hat. Da sich die Einstellungen auf wenige Familien konzentrieren, wiederholt die Änderung 3.8 die Inferenz für die acht Altersgruppen per geclustertem \emph{Score-Bootstrap} (Kline und Santos~\cite{r27}) mit Webb-Gewichten und 9.999 Replikationen, und der Text übernimmt die Holm-Entscheidungen dieses Verfahrens, wenn sie von den asymptotischen abweichen.
+
+\subsection{Inferenz und Entscheidungsregeln}
+
+Der Haupttest ist $\hat\beta_{5,\mathrm{P4}}$ in den acht Altersgruppen, mit Holm-Korrektur über diese acht Tests~\cite{r11}. Das Ergebnis für alle Altersgruppen ist aggregiert und gehört nicht zu dieser Familie; für es wird der rohe p-Wert berichtet. In den Untergliederungen wird Holm auf die Kategorien jeder Dimension angewandt. Eine Divergenz wird festgestellt, wenn der adjustierte p-Wert unter 0,05 liegt. Die Daten gelten als Ausschluss einer Divergenz von 10\% oder mehr (Verhältnis zwischen 0,90 und 1,10, also $\beta$ zwischen $\ln 0{,}9$ und $\ln 1{,}1$), wenn der Äquivalenztest mit zwei einseitigen Tests~\cite{r12}, ebenfalls Holm-adjustiert, Effekte außerhalb von $\pm 10\%$ verwirft. Die Marge ist operativ und wurde vor der Auswertung im Protokoll festgelegt: Bei 22 bis 25 Jahren entsprechen 10\% etwa 84 Tausend Einstellungen pro Jahr im am stärksten exponierten Quintil. Außerhalb dieser Fälle ist das Ergebnis nicht schlüssig.
+
+\subsection{Innerhalb des Sektors, zwischen Altersgruppen und vor der Veröffentlichung}
+
+Der Vergleich innerhalb des Sektors verwendet die Einheit Beruf $\times$ CNAE-Abschnitt, mit fixen Effekten für Beruf $\times$ Abschnitt und Abschnitt $\times$ Zeitraum; die 19 Abschnitte mit mindestens tausend Einstellungen aus Q1 und Q5 im Basisjahr umfassen 99,99\% der Einstellungen. Der direkte Test zwischen Altersgruppen verwendet nur Q1 und Q5, nur P0 und P4 und die Gruppe der 31- bis 49-Jährigen als Referenz, mit fixen Effekten für Beruf $\times$ Zeitraum, Altersgruppe $\times$ Zeitraum und Beruf $\times$ Altersgruppe. Der Trend vor der Veröffentlichung wird auf Quartalszählungen von 2021Q1 bis 2022Q3 geschätzt, mit fixen Effekten für Beruf $\times$ Quartal des Jahres und Kalenderquartal; die Extrapolation ($16\hat\delta$) ist ein Szenario, mit einem Familien-\emph{Bootstrap}-Intervall (999 Replikationen)~\cite{r13}.
+
+Um Kategorien einer Untergliederung (Geschlecht, Betriebsgröße, Bildung, Region) zu vergleichen, wird eine dreifache Differenz nur mit Q1 und Q5, P0 und P4 geschätzt, in der Einheit Beruf $\times$ Kategorie, mit fixen Effekten für Beruf $\times$ Kategorie, Beruf $\times$ Zeitraum und Kategorie $\times$ Zeitraum. Der Koeffizient vergleicht die beiden Kategorien innerhalb desselben Berufs. Diese Tests wurden nach dem Einfrieren festgelegt und sind explorativ.
+
+\subsection{Gradient und Telearbeit (Änderung 3.2)}
+
+Zwei ergänzende Analysen wurden in einer Änderung des Protokolls beschrieben, die vor der Auswertung versioniert wurde. Die erste veröffentlicht die bereits geschätzten Koeffizienten der Quintile 2 bis 4 als Beschreibung des Gradienten. Die zweite prüft eine alternative Erklärung: Das am stärksten exponierte Quintil ist großenteils Büroarbeit, und das Basisjahr erfasst die Erholung nach der Pandemie. Das Maß ist der Index von Dingel und Neiman~\cite{r22}, der angibt, ob ein Beruf von zu Hause ausgeübt werden kann, über dieselbe Zuordnungskette wie die US-Maße auf die CBO übertragen; er deckt 85\% der Verhältnisse mit Note ab. Das Hauptmodell erhält Interaktionen zwischen dem telearbeitsfähigen Anteil des Berufs, $\tau_o$, und jedem Zeitraum und wird mit dem Modell ohne Kontrolle in derselben Stichprobe verglichen; als Sensitivität werden fixe Effekte für $\tau_o$-Band $\times$ Zeitraum verwendet. Die Änderung legte die Lesart fest: Verlöre die Divergenz an Signifikanz und sänke sie um die Hälfte oder mehr, würde der Artikel sagen, dass ein relevanter Teil von ihr der Telearbeit folgt.
+
+\subsection{Protokoll}
+
+Das Protokoll (Version 3.1), der Code und der SHA-256-Wert jeder Eingangsdatei wurden vor der endgültigen Auswertung eingefroren. Das Protokoll durchlief vier Runden methodischer Prüfung mit KI-Unterstützung und der Artikel zwei weitere mit demselben Modell; die sechste wurde als Blindlektüre angefordert, aber im selben Gespräch wie die vorherigen Runden durchgeführt und ist daher nicht unabhängig. Die siebte und achte Runde waren tatsächlich blind: temporäre Gespräche mit GPT 6.2, nur mit Artikel und Protokoll. Die neunte (GPT 6.2) und die zehnte (Gemini Neon, hoher Aufwand) waren ebenfalls blind, in neuen Gesprächen, mit derselben Anfrage; ein Nachtrag dokumentiert die Diskussion der beiden Modelle über ihre jeweiligen Gutachten. Die elfte (Claude Opus 5.5, mittlerer Aufwand), die zwölfte (GPT 6.2), die dreizehnte und die vierzehnte (GPT 6.2 Sol, mittlerer Aufwand) waren blind, mit Artikel, Protokoll und Begleitmaterial.
+
+Der Status der Ergebnisse ist unterschiedlich. Gegenüber der endgültigen Auswertung, nach der ersten Exploration, vorab festgelegt sind der Haupttest, der Vergleich innerhalb des Sektors und der direkte Test zwischen Altersgruppen, fixiert in Version 3.1; auch diese wurden nach einer ersten, im Protokoll beschriebenen Exploration der Daten eingefroren und sind nicht unabhängig von ihr. Alles aus den Änderungen (Gradient, Telearbeit, langes Zeitfenster, alternative Erklärungen, Digitalisierung) ist explorativ: Es wurde festgelegt, nachdem die Hauptergebnisse bekannt waren. Die Spezifikation und die Lesart vor der Auswertung festzuhalten, erlaubt es, die Entscheidungen und spätere Abweichungen zu überprüfen, macht diese Analysen aber nicht zu konfirmatorischen Tests, und adjustierte p-Werte korrigieren nicht die Wahl der Fragen. Die ergänzenden Analysen stehen in zehn Änderungen (3.2 bis 3.11), jede vor der Auswertung im Repositorium versioniert. In Version 3.1 vorab festgelegte Ausgaben, die nicht in den Text passen (90\%- und Bonferroni-Intervalle, Äquivalenztests mit Margen von 10\% und 5\%, minimale nachweisbare Effekte, Zuordnungssensitivitäten, Auszubildende, intermittent Beschäftigte, Berufe ohne Ereignisse und Diagnose des RAIS-Bruchs), finden sich im Begleitmaterial (Ergebnisanhang), ebenfalls im Repositorium verfügbar. Drei Abweichungen bei der Durchführung beeinflussen die Lesart und erscheinen in den entsprechenden Abschnitten: Die Holm-Korrektur der Auswertung bezog die Gesamtheit unter die Tests ein und gruppierte in den Untergliederungen nach Kategorie (die Tabellen verwenden die Familien des Protokolls, und keine Entscheidung der acht Altersgruppen ändert sich); die Einstellungslöhne ziehen später stornierte Meldungen nicht ab; und der Test der alternativen Zuordnungen tauscht sieben Berufe. Alle stehen im Durchführungsprotokoll, und die Ergebnistabellen werden von einer einzigen Routine aus den hinterlegten Dateien erzeugt.

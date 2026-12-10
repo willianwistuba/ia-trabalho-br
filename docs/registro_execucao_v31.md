@@ -150,3 +150,7 @@ Emenda versionada no commit `58a56e9`, antes das análises, depois da décima pr
 ## 14ª revisão cega (9/12/2026)
 
 76. **Correções de texto, sem análise nova.** Parecer em `docs/revisoes/revisao_14_cega_gpt_6_2_sol_medio.md` (GPT 6.2 Sol, esforço médio); triagem em `docs/revisoes/revisao_14_triagem.md`. Nenhum número do artigo mudou; corrigidas a ordem dos limites de dois intervalos e várias formulações mais fortes que a evidência. O protocolo 3.11 registra agora, no estado da execução, o desvio de 14 a 17 anos e as trocas de correspondência não executadas.
+
+## Traduções e preprint (10/12/2026)
+
+77. **Versões em inglês, espanhol, alemão e francês.** Data de publicação fixada em 10/12/2026 e contato em willian.wistuba@gmail.com. As traduções (`artigo/i18n/<idioma>/p1.tex` a `p4.tex`) foram feitas com Claude Opus 5.5 a partir do texto em português já fechado, sem mudança de conteúdo; `artigo/i18n/montar.py` monta `artigo/IATB-01_<idioma>.tex` e gera as tabelas traduzidas (`artigo/tabelas_<idioma>/`) a partir das mesmas saídas de `artigo/tabelas/`, trocando só rótulos e separadores numéricos. Os números de cada versão foram conferidos contra a inglesa por script. Os cinco PDFs compilam sem caixas estouradas nem referências indefinidas. O envio ao Zenodo passa a ser como *preprint*, com o protocolo 3.11 e o material suplementar anexados (userscript 1.1.0).

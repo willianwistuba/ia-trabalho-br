@@ -1,12 +1,14 @@
 // ==UserScript==
 // @name         Zenodo Envio com Um Toque (Exposição à IA e emprego no Brasil)
 // @namespace    ia-trabalho-br
-// @version      1.0.0
-// @description  Cria o rascunho completo de o artigo sobre exposição à IA generativa e emprego no Brasil no Zenodo (metadados nos 5 idiomas + 5 PDFs, conferidos por SHA-256) com um toque e publica com um segundo toque. Usa a sua sessão logada; não precisa de token.
+// @version      1.1.0
+// @description  Cria o rascunho completo do preprint sobre exposição à IA generativa e emprego no Brasil no Zenodo (metadados nos 5 idiomas, 5 PDFs do artigo, protocolo e material suplementar, conferidos por SHA-256) com um toque e publica com um segundo toque. Usa a sua sessão logada; não precisa de token.
 // @match        https://zenodo.org/*
 // @run-at       document-idle
 // @grant        GM_xmlhttpRequest
 // @connect      raw.githubusercontent.com
+// @updateURL    https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/main/zenodo/iatb-zenodo.user.js
+// @downloadURL  https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/main/zenodo/iatb-zenodo.user.js
 // ==/UserScript==
 
 (function () {
@@ -16,14 +18,14 @@
   // 1. CONFIGURAÇÃO PADRÃO (editável no painel, em "Ajustes")
   // =================================================================
   const INDEX = 'https://raw.githubusercontent.com/willianwistuba/ia-trabalho-br/main/zenodo/iatb.json';
-  const CFG_KEY = 'iatb_cfg_v1';           // chave própria: não interfere no script do Física Revisitada
+  const CFG_KEY = 'iatb_cfg_v2';           // chave própria (v2: tipo padrão passou a preprint; ajustes antigos não valem)
   const DEFAULTS = {
     mainLang: 'en',                         // idioma principal: título, resumo e palavras-chave
     givenName: 'Willian',
     familyName: 'Wistuba Melo da Cunha',
     orcid: '0009-0008-2875-6607',
     affiliation: '',                        // sem vínculo institucional: vai sem afiliação
-    resourceType: 'publication-workingpaper',
+    resourceType: 'publication-preprint',
     license: 'cc-by-4.0',
     version: 'v1',
     allKeywords: false,
@@ -102,6 +104,12 @@
       bins[l] = buf;
       say(`   ${fileKey(note, l)} baixado e conferido (${Math.round(buf.byteLength / 1024)} KB)`);
     }
+    for (const x of extrasOf(note)) {
+      const buf = await getRemote(x.url, true);
+      if ((await sha256hex(buf)) !== x.sha256) throw new Error(`O arquivo ${x.key} baixado não confere com o índice (SHA-256 diferente). Gere o índice de novo.`);
+      bins['extra:' + x.key] = buf;
+      say(`   ${x.key} baixado e conferido (${Math.round(buf.byteLength / 1024)} KB)`);
+    }
     return bins;
   }
 
@@ -112,6 +120,7 @@
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const langsOf = (note) => INDEX_DATA.langs_order.filter((l) => note.langs[l]);
   const fileKey = (note, l) => `${note.slug}_${l.toUpperCase()}.pdf`;
+  const extrasOf = (note) => note.extras || [];
   const main = (note) => (note.langs[cfg.mainLang] ? cfg.mainLang : langsOf(note)[0]);
   const others = (note) => langsOf(note).filter((l) => l !== main(note));
 
@@ -143,7 +152,7 @@
       resource_type: { id: cfg.resourceType },
       title: M.title,
       additional_titles: others(note).map((l) => ({ title: note.langs[l].title, type: { id: 'translated-title' }, lang: { id: note.langs[l].iso } })),
-      publication_date: keepDate || today(),
+      publication_date: keepDate || note.date || today(),
       creators: [creator],
       description: descr(note, m),
       additional_descriptions: others(note).map((l) => ({ description: descr(note, l), type: { id: 'abstract' }, lang: { id: note.langs[l].iso } })),
@@ -195,12 +204,14 @@
   // 5. AÇÕES
   // =================================================================
   async function putFiles(id, note, bins) {
-    await api('POST', `/api/records/${id}/draft/files`, langsOf(note).map((l) => ({ key: fileKey(note, l) })));
-    for (const l of langsOf(note)) {
-      const k = encodeURIComponent(fileKey(note, l));
-      await api('PUT', `/api/records/${id}/draft/files/${k}/content`, bins[l], { binary: true });
+    const items = langsOf(note).map((l) => [fileKey(note, l), bins[l]])
+      .concat(extrasOf(note).map((x) => [x.key, bins['extra:' + x.key]]));
+    await api('POST', `/api/records/${id}/draft/files`, items.map(([key]) => ({ key })));
+    for (const [key, buf] of items) {
+      const k = encodeURIComponent(key);
+      await api('PUT', `/api/records/${id}/draft/files/${k}/content`, buf, { binary: true });
       await api('POST', `/api/records/${id}/draft/files/${k}/commit`);
-      say(`   ${fileKey(note, l)} enviado`);
+      say(`   ${key} enviado`);
     }
   }
 
@@ -221,7 +232,7 @@
     const prevDoi = prevDoiFor(note);
     if (note.part > 1 && !prevDoi) say(`Aviso: o artigo ${note.part - 1} ainda não está publicado; este envio vai sem o vínculo "Continues".`, 'warn');
 
-    say('1/4 Baixando e conferindo os PDFs...');
+    say('1/4 Baixando e conferindo os arquivos...');
     const bins = await fetchPdfs(note);   // confere tudo antes de criar qualquer coisa no Zenodo
 
     const metadata = buildMetadata(note, prevDoi);
@@ -231,7 +242,7 @@
     const id = rec.id;
     say(`Rascunho #${id} criado.`);
 
-    say('3/4 Subindo os PDFs...');
+    say('3/4 Subindo os arquivos...');
     await putFiles(id, note, bins);
 
     say('4/4 Gravando a pré-visualização e conferindo o rascunho...');
@@ -330,6 +341,7 @@
     info.innerHTML = '';
     info.appendChild(el('div', { className: 'i-title', textContent: n.langs[main(n)].title }));
     info.appendChild(el('div', { textContent: `Idiomas no índice: ${langsOf(n).map((l) => l.toUpperCase()).join(', ')} · commit ${INDEX_DATA.commit.slice(0, 7)}` }));
+    info.appendChild(el('div', { textContent: `Tipo: ${cfg.resourceType === 'publication-preprint' ? 'Preprint' : cfg.resourceType} · anexos extras: ${extrasOf(n).length}` }));
     if (!n.pronto) info.appendChild(el('div', { className: 'i-warn', textContent: `Faltam: ${n.faltam.map((l) => l.toUpperCase()).join(', ')}` }));
     if (st.pub) info.appendChild(el('div', {}, ['Publicado: ', el('a', { href: `/records/${st.pub.id}`, textContent: st.doi || `#${st.pub.id}`, target: '_blank' })]));
     if (st.draft) info.appendChild(el('div', {}, ['Rascunho: ', el('a', { href: `/uploads/${st.draft.id}`, textContent: 'abrir', target: '_blank' }), ' · ', el('a', { href: `/records/${st.draft.id}?preview=1`, textContent: 'pré-visualizar', target: '_blank' })]));
@@ -417,7 +429,7 @@
     [['publication-workingpaper', 'Tipo: Working paper'], ['publication-preprint', 'Tipo: Preprint'], ['publication-article', 'Tipo: Journal article'], ['publication-report', 'Tipo: Report']]
       .forEach(([v, t]) => rt.appendChild(el('option', { value: v, textContent: t })));
     rt.value = cfg.resourceType;
-    rt.onchange = () => { cfg.resourceType = rt.value; saveCfg(); };
+    rt.onchange = () => { cfg.resourceType = rt.value; saveCfg(); showInfo(); };
     const kw = el('input', { type: 'checkbox', checked: cfg.allKeywords });
     kw.onchange = () => { cfg.allKeywords = kw.checked; saveCfg(); };
     const pd = el('input', { type: 'checkbox', checked: cfg.publishDirect });

@@ -1,0 +1,174 @@
+
+\section{Results}
+
+\subsection{Trajectories}
+
+Fig.~\ref{fig:traj} shows hires as an index. Across all ages, Q1 hires grew by 18.2\% from P0 to P4, and Q5 hires by 2.4\%: a difference of 15.8 percentage points in growth rates, or $-13.4\%$ in the ratio of growth factors ($1.024/1.182 - 1$). At ages 22 to 25, Q5 hires \emph{fell} by 11.5\% in absolute terms (from 782 thousand to 692 thousand per year), while Q1 hires rose by 7.6\%. The population aged 22 to 25 decreased by 5.7\% between 2021Q4--2022Q3 and 2025Q4--2026Q3 (PNAD Contínua, windows ending in September); per inhabitant of the age band, the Q5 decline is 6.2\%, and Q1 rises by 14.1\%. The ratio between the groups does not depend on this adjustment, because the population is the same for both. The separation appears already in P1 and persists; the monthly series suggests a decline before the release of ChatGPT, of uncertain size (subsection on the start date).
+
+\begin{figure}[tb]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.6cm,
+  symbolic x coords={P0,P1,P2,P3,P4},xtick=data,
+  ylabel={Hires (P0 = 100)},ymin=84,ymax=124,
+  grid=major,grid style={line width=.2pt,draw=gray!30},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1,at={(0.02,0.98)},anchor=north west},legend columns=2]
+\addplot[color=fraccent,very thick,mark=*] coordinates {(P0,100) (P1,102.8) (P2,114.7) (P3,119.2) (P4,118.2)};
+\addlegendentry{Q1, all ages}
+\addplot[color=frhot,very thick,mark=square*] coordinates {(P0,100) (P1,94.3) (P2,102.1) (P3,104.7) (P4,102.4)};
+\addlegendentry{Q5, all ages}
+\addplot[color=fraccent,thick,dashed,mark=o] coordinates {(P0,100) (P1,101.1) (P2,111.6) (P3,112.3) (P4,107.6)};
+\addlegendentry{Q1, 22--25}
+\addplot[color=frhot,thick,dashed,mark=square] coordinates {(P0,100) (P1,91.5) (P2,95.7) (P3,94.0) (P4,88.5)};
+\addlegendentry{Q5, 22--25}
+\end{axis}\end{tikzpicture}
+\caption{Formal (CLT) hires as an index (P0 = 100) in the least exposed quintile (Q1, blue) and the most exposed one (Q5, orange), at all ages (solid lines) and at ages 22 to 25 (dashed). Twelve-month periods, November to October; P0 = Nov 2021 to Oct 2022. Source: Novo CAGED.}\label{fig:traj}
+\end{figure}
+
+\subsection{National and within-sector divergence}
+
+Table~\ref{tab:principal} reports the main test. With asymptotic errors, the divergence is significant, after Holm correction over the eight age bands, from 22 to 40: $-17.8\%$ at ages 22 to 25 and $-18.2\%$ at 26 to 30. In the aggregate, it is $-13.4\%$ (raw p-value of 0.002). In the bands aged 41 or older and 18 to 21, the result is inconclusive. At ages 14 to 17, the sign reverses (+22.9\%, adjusted $p$ of 0.10). In no band do the data rule out divergences of 10\%: the minimum detectable effect, with 80\% power, is 12 to 26 log points in the individual test. With the clustered \emph{score bootstrap}, the p-values change (larger in almost all bands), and the rule in the text adopts them: the divergence remains significant after Holm at ages 22 to 25 (adjusted $p$ of 0.004; 95\% CI from $-26.7\%$ to $-9.5\%$) and 26 to 30 (0.012), but no longer at 31 to 40 (0.10); in the aggregate, the p-value is 0.014 (CI from $-22.5\%$ to $-3.9\%$). At ages 14 to 17, the \emph{score bootstrap} gives a smaller p-value than the asymptotic one (0.002 after Holm), but the result does not hold up: the reversal depends on a single Q5 family, office clerks and administrative assistants (4110), whose hires in this band went from 175 thousand to 244 thousand; without it, the divergence drops to $+9.8\%$, with a p-value of 0.49. Because almost all of the score's weight is on the same side and the effective number of families is about four, the bootstrap's random sign flips rarely reproduce the observed value, and the p-value becomes too small. The reversal is treated as not significant, a recorded deviation from the rule of amendment 3.8, which would adopt the \emph{bootstrap} value. The same diagnosis for the other bands is in section 8 of the supplementary material: at ages 22 to 30 and in the aggregate, the score is also concentrated in four to five effective families, and the \emph{bootstrap} p-values are approximations; the divergence at ages 22 to 25, however, survives removing the five largest families of each group.
+
+\begin{table}[tb]\caption{Divergence in hires, Q5 relative to Q1, from P0 to P4: relative change in \%, asymptotic 95\% interval, p-values adjusted by Holm over the eight age bands with asymptotic errors ($p_{\mathrm{H}}$) and by clustered \emph{score bootstrap} ($p_{\mathrm{B}}$; for ages 14 to 17, see the text), and the same comparison within sector. P-values with three decimals below 0.1 and two above. $^{a}$All ages: aggregate result, outside the Holm family; raw p-value.}\label{tab:principal}
+\begin{ruledtabular}
+\begin{tabular}{lrcrrr}
+Age & Change & 95\% CI & $p_{\mathrm{H}}$ & $p_{\mathrm{B}}$ & Sector \\
+\colrule
+\input{tabelas_en/tab_principal}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The within-sector comparison changes the picture little (last column of Table~\ref{tab:principal} and Fig.~\ref{fig:coef}). In the aggregate, the contrast is $-13.4\%$ in the common-support sample and $-14.4\%$ with sector fixed effects. The divergence is therefore not explained only by shocks common to each CNAE section, such as a bad year for retail or a good year for construction. Shocks that hit occupations within the same section differently, for reasons unrelated to AI, remain possible.
+
+\begin{figure}[tb]\centering
+\begin{tikzpicture}\begin{axis}[width=\columnwidth,height=5.4cm,
+  symbolic x coords={14--17,18--21,22--25,26--30,31--34,35--40,41--49,50+},xtick=data,
+  x tick label style={font=\scriptsize,rotate=30,anchor=east},
+  ylabel={$\hat\beta_{5,\mathrm{P4}}$},ymin=-0.32,ymax=0.42,
+  grid=major,grid style={line width=.2pt,draw=gray!30},
+  y tick label style={/pgf/number format/fixed},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,draw=none,fill=white,fill opacity=0.9,text opacity=1,at={(0.98,0.98)},anchor=north east}]
+\addplot[color=fraccent,only marks,mark=*,error bars/.cd,y dir=both,y explicit] coordinates {
+ (14--17,0.206) +- (0,0.181) (18--21,-0.080) +- (0,0.125) (22--25,-0.196) +- (0,0.092) (26--30,-0.201) +- (0,0.089)
+ (31--34,-0.152) +- (0,0.092) (35--40,-0.139) +- (0,0.086) (41--49,-0.058) +- (0,0.107) (50+,-0.087) +- (0,0.175)};
+\addlegendentry{National}
+\addplot[color=frhot,only marks,mark=square*,mark options={xshift=4pt},error bars/.cd,y dir=both,y explicit] coordinates {
+ (14--17,0.192) +- (0,0.196) (18--21,-0.098) +- (0,0.137) (22--25,-0.184) +- (0,0.097) (26--30,-0.208) +- (0,0.075)
+ (31--34,-0.167) +- (0,0.070) (35--40,-0.147) +- (0,0.071) (41--49,-0.083) +- (0,0.080) (50+,-0.145) +- (0,0.107)};
+\addlegendentry{Within sector}
+\addplot[color=gray,dashed,thin] coordinates {(14--17,0) (50+,0)};
+\end{axis}\end{tikzpicture}
+\caption{Q5 coefficient in P4 (log difference relative to Q1 and to P0), by age band, with asymptotic, pointwise 95\% intervals (no correction for multiple comparisons): national comparison (blue) and within CNAE section (orange). Source: Novo CAGED.}\label{fig:coef}
+\end{figure}
+
+\subsection{Is the divergence larger among young workers?}
+
+The answer depends on the age band (Table~\ref{tab:idade}). The direct test compares, between Q5 and Q1, the change in the ratio between the hires of each band and those of the 31 to 49 band. For ages 22 to 25, the contrast is $-3.0\%$, with an interval from $-11.7\%$ to $+6.6\%$: the result is inconclusive and does not rule out an additional divergence of more than 10\% in this band. For ages 26 to 30, the model rules out differences of 10\% or more relative to the reference (adjusted $p$ of 0.047 in the equivalence test), but this conclusion depends on the estimand: in the ratio of totals with family \emph{bootstrap}, the same contrast is $-6.8\%$ (CI from $-12.8\%$ to $-3.4\%$), which excludes zero and does not exclude $-10\%$. The two estimands differ because the model uses occupation $\times$ band fixed effects and weights occupations by the hires of both bands, whereas the ratio of totals sums the hires of each group. At ages 18 to 21 and from 50 onward, the results are also inconclusive. The exception is the 14 to 17 band, in which Q5 hires grew 45\% more than in the reference. Apprenticeship accounts for part of this: redone only with non-apprentice hires, the same direct test gives $+26.2\%$ ($p < 0.001$), against $+45.2\%$ with them; in the band's national contrast, the divergence falls from $+22.9\%$ to $+6.6\%$ ($p = 0.52$). The test does not show a larger divergence among the youngest workers, but absence of significance is not evidence of absence: at ages 22 to 25, an additional difference of more than 10\% cannot be ruled out. The answer also depends on the reference band. In the ratio of totals with family \emph{bootstrap} (amendment 3.8), the additional difference at ages 22 to 25 is $-6.4\%$ against 31 to 49 (CI from $-18.8\%$ to $+1.2\%$), $-4.3\%$ against 31 to 34, $-12.9\%$ against 41 to 49 (CI from $-26.3\%$ to $-3.9\%$) and $-10.3\%$ against 50 or older (inconclusive). Only the contrast against 41 to 49 excludes zero; against 50 or older, the interval runs from $-29.9\%$ to $+2.9\%$, and, against 31 to 34, failing to reject the hypothesis does not demonstrate equality. These alternative references were chosen after the results and have no multiplicity correction. Within sector, the band aged 50 or older also shows a significant divergence ($-13.5\%$; Holm $p$ 0.031). The study documents a divergence present among young workers, but it does not show that it is especially intense in this band. Moreover, age is not the same as being early in one's career; the public microdata do not allow recent experience to be measured.
+
+\begin{table}[tb]\caption{Direct test across ages: differential change (Q5 relative to Q1, from P0 to P4) in the ratio between the hires of the band and those of the 31 to 49 band. Change in \%, 95\% interval and Holm-adjusted p-values (five contrasts) of the difference test and of the equivalence test with a $\pm 10\%$ margin.}\label{tab:idade}
+\begin{ruledtabular}
+\begin{tabular}{lrcrr}
+Age & Change & 95\% CI & $p_{\mathrm{diff}}$ & $p_{\mathrm{equiv}}$ \\
+\colrule
+\input{tabelas_en/tab_idade}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Hires, separations and turnover}
+
+Q5 separations also grew less than Q1 separations: $-9.9\%$ in the aggregate (raw p-value of 0.029) and $-13.3\%$ at ages 26 to 30 (adjusted $p$ of 0.019). By type, the difference lies in quits ($-20.2\%$, adjusted $p$ of 0.015) and in the end of fixed-term contracts ($-12.4\%$; 0.004). In dismissals without cause there is no divergence ($+1.5\%$, 95\% CI from $-8.5\%$ to $+12.7\%$). As rates over the fixed CLT stock of 12/31/2021 (which measure transactions per base contract, not turnover over each year's stock), Q5 hires at ages 22 to 25 went from 0.69 to 0.61 per contract per year, while Q1 hires went from 1.04 to 1.12. In the counts, the overall picture is consistent with lower mobility in exposed occupations: fewer entries and fewer voluntary exits. With each year's stock estimated from CAGED net hiring, however, the hiring rates of the two groups barely diverge (subsection on amendment 3.5), and part of the difference in counts may come from unequal employment growth. Fewer quits may also reflect fewer outside opportunities or more insecurity.
+
+\subsection{Stock and informality (PNAD)}
+
+PNAD measures something else: the stock of employed people, formal and informal, not the flows of CLT contracts. With inference based on the sample design, the number of employed people in Q5 grew more than in Q1 from P0 to P4: $+6.7\%$ in total (95\% CI: $+3.1\%$ to $+10.4\%$) and $+1.4\%$ among informal workers (not significant). Among formal workers, the aggregate difference is $+4.5\%$ (pointwise 95\% CI from $+0.6\%$ to $+8.6\%$; raw p-value of 0.024, outside the correction by age band). Among formal workers aged 22 to 25, it is $-2.4\%$, with an interval from $-10.9\%$ to $+7.0\%$, which admits both a decline and an increase. In the aggregate, PNAD shows no relative loss of employed people in exposed occupations; among formal workers aged 22 to 25, the result is inconclusive. In the same comparison, private-sector employees with a signed work card did not grow relatively more in Q5 ($+1.4\%$; CI: $-3.3\%$ to $+6.3\%$), but employers and self-employed workers with a CNPJ (business registration) grew 17.1\% more (CI: $+7.0\%$ to $+28.1\%$; raw p-value of 0.0006). The result describes a change in the composition of the employed in these occupations. Under the rule fixed in amendment 3.3, it is consistent with replacing part of CLT hiring with hiring as a legal entity, which remains a hypothesis: the same increase may come from entrepreneurship, formalization of self-employed workers or tax changes. By age band, no difference survives the Holm correction. PNAD does not follow individual trajectories and therefore does not allow one to state whether there were transitions into informality.
+
+\subsection{Hiring wages}
+
+The real median hiring wage in Q5 grew 3.0\% to 4.6\% less than in Q1 in the bands from age 22 onward, all significant after Holm; at ages 18 to 21, 1.3\% less. The proportional divergence is larger in hires than in the median wage of those hired; the comparison does not decompose the adjustment between quantity and price. The median reflects who was hired and may change with the composition of hires. It uses on-time and late declarations, without subtracting those excluded later.
+
+\subsection{Heterogeneity}
+
+Table~\ref{tab:het} reports the divergence by breakdown, with Holm within each dimension. The point estimates are generally larger in larger establishments (from $+1.8\%$ and $-3.5\%$ in those with up to 9 employees to $-27.3\%$ in those with one thousand or more) and with the schooling of those hired ($-4.7\%$ up to primary education and $-33.8\%$ with a completed college degree), and they are larger among women and in the Southeast. The levels of each group change the reading of some breakdowns. Among hires with a completed college degree, Q1 grew 43.5\% from a small base (55 thousand hires in P0, against 885 thousand in Q5), and Q5 fell 5.0\%: the divergence of $-33.8\%$ comes mostly from Q1. In establishments with one thousand or more employees, by contrast, Q5 fell 20.6\% and Q1 rose 9.1\%.
+
+\begin{table}[tb]\caption{Divergence in hires (Q5 relative to Q1, P0 to P4, all ages), by breakdown. Change in \% and Holm-adjusted p-value within each dimension; pairs separated by semicolons.}\label{tab:het}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Breakdown & Change & $p_{\mathrm{Holm}}$ \\
+\colrule
+\input{tabelas_en/tab_het}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The direct tests in Table~\ref{tab:hetdir}, which compare categories within the same occupation, confirm these differences after Holm: $-27.0\%$ for a completed college degree relative to secondary, $-15.9\%$ for establishments with one thousand or more employees relative to those with up to 9, $-8.8\%$ for women relative to men and $-9.3\%$ for the Southeast relative to the other regions. These tests were defined after the freeze, and the size and region contrasts were chosen after seeing Table~\ref{tab:het}; they are exploratory.
+
+\begin{table}[tb]\caption{Direct difference between categories (exploratory): ratio between the Q5 $\times$ Q1 divergence in the first category and in the second, within the same occupation, all ages. Change in \%, 95\% interval and Holm-adjusted p-value over the six contrasts.}\label{tab:hetdir}
+\begin{ruledtabular}
+\begin{tabular}{lrcr}
+Contrast & Change & 95\% CI & $p_{\mathrm{Holm}}$ \\
+\colrule
+\input{tabelas_en/tab_hetdir}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Automation and augmentation}
+
+Among occupations with above-median AI usage, those in the top third for automation had a relative decline of 15\% in hires (all ages), and those in the top third for augmentation, practically none ($-1\%$). The direct difference between the two groups is $-14.1\%$ (95\% CI: $-19.6\%$ to $-8.2\%$). This result is exploratory and does not identify a mechanism: the usage modes of a model in 2025 do not measure adoption by Brazilian firms, and the two groups may differ in sector, skill and telework.
+
+\subsection{Robustness}
+
+At ages 22 to 25, the divergence lies between $-14.3\%$ and $-21.2\%$ in almost all variants (Table~\ref{tab:rob}; observed exposure, which gives the $-21.2\%$ bound, was not in the protocol). The exception is Anthropic's observed \emph{usage} measure: $-2.6\%$, with a raw p-value of 0.50. This measure is the share of Claude conversations linked to each occupation's tasks, without dividing by the occupation's employment; the U.S. study divides this share by each occupation's employment and treats occupations without recorded usage as a separate category~\cite{r1}, so the two measures are not equivalent. It forms a Q5 with a different composition: only 35\% of the contracts in the ILO Q5 remain in the observed-usage Q5, and 50\% move to Q4. With the measure in the U.S. format (amendment 3.11, exploratory, with a reading rule fixed before running), the divergence at ages 22 to 25 is $-16.2\%$ (95\% CI: $-25.9\%$ to $-5.2\%$; raw p-value of 0.005), and $-14.9\%$ at all ages. This measure also forms groups that differ from the ILO ones: 37\% of the contracts in the ILO Q5 remain in its Q5, and occupations without recorded usage (27\% of contracts in the ILO Q1, none in Q5) are left out of the quintiles. Under the fixed rule, with the U.S. study's per-worker usage measure the divergence also appears; the $-2.6\%$ result came from the way the measure was computed, not from usage as such. The test of alternative correspondences swaps only the seven medium-confidence occupations that have an explicit alternative. Late revisions of declarations do not change the result: over the same nine months, the version with three months of revision and the complete one differ by at most 0.005 log points across age bands.
+
+\begin{table}[tb]\caption{Robustness of the divergence in hires at ages 22 to 25 (Q5 relative to Q1, P0 to P4): change in \% and raw p-value. The last two rows use the same nine months (November to July), with complete revision and with three months of revision.}\label{tab:rob}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Variant & Change & $p$ \\
+\colrule
+\input{tabelas_en/tab_rob}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Gradient and telework}
+
+The divergence does not grow step by step with exposure (Table~\ref{tab:grad}). Q2 also diverges from Q1 ($-9.2\%$ at all ages), Q3 stays close to zero and Q4 has a positive, imprecise estimate. The contrast is concentrated in the most exposed quintile.
+
+\begin{table}[tb]\caption{Descriptive gradient: change in the hires of each quintile relative to Q1, from P0 to P4, with 95\% interval.}\label{tab:grad}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+Quintile & All ages & 22--25 \\
+\colrule
+\input{tabelas_en/tab_gradiente}
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The telework control changes the picture (Table~\ref{tab:tele}). In the same sample, the estimated divergence at all ages decreases from $-12.8\%$ to $-1.0\%$; at ages 22 to 25, from $-18.3\%$ to $-8.2\%$, and it loses significance. Losing significance does not demonstrate absence of a difference: the intervals with the control are wide and admit divergences of more than 15\%. With fixed effects by telework band, the result is the same. The telework coefficient in P4 is $-0.157$ (SE 0.059): in the model, a one-point difference in the index (from not at all to fully teleworkable) corresponds to hiring growth about 14.5\% lower, holding AI exposure constant. The index measures the possibility of working from home, based on features that predate generative AI, not telework as practiced; the coefficient is not an effect of telework. The reason is that the two measures almost coincide at the extremes: the mean teleworkable share is 80\% in Q5 and 1\% in Q1 (weighted rank correlation of 0.47 between telework and the ILO score across all occupations). Overlap is almost nil at the extremes: 99.6\% of Q5 contracts are in occupations with $\tau_o \ge 0.5$, and none of Q1. Within groups of similar work, the comparison weakens: among occupations with $\tau_o \ge 0.5$ (10.2 million contracts), those with exposure above the group median had $4.8\%$ fewer hires (n.s.), with $-10.4\%$ at ages 26 to 30 (adjusted $p$ of 0.064); among non-teleworkable occupations, no difference. Under the rule fixed in the amendment, a relevant part of the divergence tracks telework, and common support is too small to separate the two measures.
+
+\begin{table*}[tb]\caption{Divergence in hires (Q5 relative to Q1, P0 to P4) without and with a control for the occupation's teleworkable share, in the same sample (85\% of contracts with a score). Change in \%, 95\% interval and Holm-adjusted p-value over the eight age bands (all ages: raw p-value).}\label{tab:tele}
+\begin{ruledtabular}
+\begin{tabular}{lcrcrcr}
+Age & No control & $p$ & $\tau_o \times$ period & $p$ & $\tau_o$ bands & $p$ \\
+\colrule
+\input{tabelas_en/tab_tele}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Other alternative explanations}
+
+Table~\ref{tab:alt} brings together the tests of amendments 3.3 and 3.4, all with a reading rule fixed before running. The divergence does not depend on Q1 as the reference: against Q3, it is $-11.4\%$ at all ages and $-13.6\%$ at ages 22 to 25. Q1 growth came mainly from administrative services (section N, 33\% of the increase), manufacturing and construction, and from the Southeast (52\%); Q4 was the fastest-growing quintile (32\%). Removing any occupation, one at a time, leaves the divergence between $-10.7\%$ and $-15.1\%$; without telemarketing or without the five largest Q5 occupations, it remains significant at ages 22 to 34. At ages 35 to 40, without the five largest (office assistant, administrative assistant, receptionist, outbound telemarketing operator and administrative supervisor), the adjusted p-value is 0.053: under the rule of amendment 3.3, the result for this band depends on few occupations. Summing hires by CBO family, which would absorb migrations between close codes, does not change the result. In the comparison within CNAE division (73 divisions, 99.5\% of hires), the divergence is slightly larger. Controlling for the growth of hires in the base year does not change it either; since this control contains P0, it is read as a bound.
+
+\begin{table*}[tb]\caption{Alternative explanations: divergence in hires (Q5 relative to the reference group, P0 to P4). Change in \% and Holm-adjusted p-value over the eight age bands (all ages: raw p-value).}\label{tab:alt}
+\begin{ruledtabular}
+\begin{tabular}{lrrrr}
+ & \multicolumn{2}{c}{All ages} & \multicolumn{2}{c}{22--25} \\
+Variant & Change & $p$ & Change & $p$ \\
+\colrule
+\input{tabelas_en/tab_alt}
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
